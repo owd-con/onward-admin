@@ -1,0 +1,12 @@
+# generate-page
+⚠️ Note: Only for the onward project. Using it outside requires customizing the script.
+
+## usage example
+### GENERATE page
+npm run generate:page unauthorized login Login
+npm run generate:page authorized dashboard DashboardPage
+npm run generate:page -- authorized --path dashboard/setting --name DashboardSettingPage
+
+### GENERATE SERVICES
+npm run generate:api users GET /user
+npm run generate:api users PUT /user/:id with-slice

@@ -1,0 +1,51 @@
+import { usergroupApi } from "./usergroup/api";
+import { configureStore, type Middleware } from "@reduxjs/toolkit";
+import { persistStore, persistReducer } from "redux-persist";
+import storage from "redux-persist/lib/storage";
+import rootReducer from "./reducer";
+
+import { authApi } from "./auth/api";
+import { usersApi } from "./users/api";
+import { profileApi } from "./profile/api";
+import { tableApi } from "./table/api";
+
+const persistConfig = {
+  key: "root",
+  storage,
+  blacklist: [
+    "_persist",
+    "authApi",
+    "usersApi",
+    "profileApi",
+    "tableApi",
+    "usergroupApi",
+  ],
+  debug: true,
+};
+
+const persistedReducer = persistReducer(persistConfig, rootReducer);
+
+const apiMiddleware: Middleware[] = [
+  authApi.middleware,
+  usersApi.middleware,
+  profileApi.middleware,
+  tableApi.middleware,
+  usergroupApi.middleware,
+];
+
+const store = configureStore({
+  reducer: persistedReducer,
+  devTools: import.meta.env.DEV,
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware({
+      immutableCheck: false,
+      serializableCheck: false,
+    }).concat(apiMiddleware),
+});
+
+const persistor = persistStore(store);
+
+export { store, persistor };
+
+export type RootState = ReturnType<typeof store.getState>;
+export type AppDispatch = typeof store.dispatch;
