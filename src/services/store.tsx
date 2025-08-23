@@ -1,4 +1,3 @@
-import { usergroupApi } from "./usergroup/api";
 import { configureStore, type Middleware } from "@reduxjs/toolkit";
 import { persistStore, persistReducer } from "redux-persist";
 import storage from "redux-persist/lib/storage";
@@ -8,6 +7,11 @@ import { authApi } from "./auth/api";
 import { usersApi } from "./users/api";
 import { profileApi } from "./profile/api";
 import { tableApi } from "./table/api";
+import { usergroupApi } from "./usergroup/api";
+import { subscribeApi } from './subscribe/api';
+import { areaApi } from './area/api';
+import { companiesApi } from './companies/api';
+
 
 const persistConfig = {
   key: "root",
@@ -26,12 +30,15 @@ const persistConfig = {
 const persistedReducer = persistReducer(persistConfig, rootReducer);
 
 const apiMiddleware: Middleware[] = [
-  authApi.middleware,
+authApi.middleware,
   usersApi.middleware,
   profileApi.middleware,
   tableApi.middleware,
   usergroupApi.middleware,
-];
+  subscribeApi.middleware,
+  areaApi.middleware,
+  companiesApi.middleware,
+]
 
 const store = configureStore({
   reducer: persistedReducer,

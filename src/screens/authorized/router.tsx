@@ -28,6 +28,7 @@ const AuthorizedRouter = () => {
   const UserState = useSelector((state: RootState) => state.auth?.session);
 
   const menuItems: MenuItem[] = [
+
     {
       label: "Dashboard",
       onClick: () => navigation("/dashboard"),
@@ -38,7 +39,22 @@ const AuthorizedRouter = () => {
       onClick: () => navigation("/users"),
       active: !!useMatch("/users"),
     },
-  ];
+    {
+      label: "Waiting List",
+      onClick: () => navigation("/waiting-list"),
+      active: !!useMatch("/waiting-list")
+    },
+    {
+      label: "Carrier",
+      onClick: () => navigation("/carrier"),
+      active: !!useMatch("/carrier")
+    },
+    {
+      label: "Shipper",
+      onClick: () => navigation("/shipper"),
+      active: !!useMatch("/shipper")
+    },
+];
 
   return (
     <div className="flex w-full h-screen overflow-hidden">
