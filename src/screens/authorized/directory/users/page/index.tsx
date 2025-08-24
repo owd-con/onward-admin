@@ -1,8 +1,9 @@
 import { useMemo } from "react";
-import { FiPlus } from "react-icons/fi";
-
+import { CirclePlus }  from "lucide-react";
 import useTable from "@/services/table/hooks";
 import { Button, useEnigmaUI } from "@/components";
+import {PageHeader, PageBody} from "@/components/layout";
+
 import createTableConfig from "../component/table.config";
 import FormSection from "../component/form";
 import TableFilter from "../component/table.filter";
@@ -38,9 +39,8 @@ const UsersPage = () => {
   };
 
   return (
-    <div className="p-6 space-y-4 max-h-screen">
-      <div className="card bg-base-100 card-border border-base-300 w-full p-4 rounded-lg flex place-items-center place-content-between">
-        {/* <div className="">User</div> */}
+    <div className="max-h-screen">
+      <PageHeader title="Users">
         <Table.Tools downloadable>
           <Button
             size="sm"
@@ -49,18 +49,20 @@ const UsersPage = () => {
             className="hover:!text-white"
             onClick={handleOpen}
           >
-            <FiPlus />
+            <CirclePlus size={18} />
             Create
           </Button>
 
           <TableFilter table={Table} />
         </Table.Tools>
-      </div>
+      </PageHeader>
 
-      <div className="card bg-base-100 card-border border-base-300 w-full">
-        <Table.Render />
-        <Table.Pagination />
-      </div>
+      <PageBody>
+        <div className="card bg-base-100 card-border border-base-300 w-full">
+          <Table.Render />
+          <Table.Pagination />
+        </div>
+      </PageBody>
     </div>
   );
 };

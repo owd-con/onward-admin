@@ -28,7 +28,7 @@ import {
   BellRing,
   DatabaseZap,
   MessageSquareMore,
-  BookUser
+  BookUser,
 } from "lucide-react";
 import { Avatar, Menu, type MenuItem, Tooltip } from "@/components";
 import type { RootState } from "@/services/reducer";
@@ -215,7 +215,6 @@ const AuthorizedRouter = () => {
 
   return (
     <div className="flex w-full h-screen overflow-hidden">
-      {/* Left sidebar */}
       <aside className="w-24 bg-secondary border-r border-white lg:flex flex-col">
         <div className="flex flex-col items-center mt-4">
           <Avatar placeholder size="sm" mask="circle">
@@ -223,8 +222,7 @@ const AuthorizedRouter = () => {
           </Avatar>
         </div>
 
-        {/* Menu centered vertically */}
-        <div className="flex-1 flex items-center justify-center">
+        <div className="flex flex-1 items-center justify-center">
           <ul className="space-y-4">
             {menuOverview.map((item, idx) => (
               <li key={idx}>

@@ -9,11 +9,11 @@ table td:last-child {
 }
 
 .table {
-  @apply text-xs;
+  @apply text-xs text-gray-500;
 }
 
 .table thead th {
-  @apply bg-base-200 sticky top-0 z-10 py-3 font-semibold tracking-wider text-gray-600 uppercase shadow-xl;
+  @apply bg-base-200 sticky top-0 z-10 py-5 font-semibold tracking-wider text-gray-600 uppercase shadow-xl border-b border-base-300 text-xs;
 }
 
 @media print {
@@ -27,18 +27,18 @@ table td:last-child {
 .table thead th.sorting_desc {
   @apply cursor-pointer;
 }
-
+/* Sorting arrow wrappers */
 .table thead th.sorting::before,
 .table thead th.sorting_asc::before,
 .table thead th.sorting_desc::before {
   content: '';
   position: absolute;
-  z-index: 10;
-  top: 12px;
-  right: 8px;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-8px);
   border-width: 4px;
-  border-color: transparent;
   border-style: solid;
+  border-color: transparent;
   border-bottom-color: theme('colors.gray.400');
 }
 
@@ -47,12 +47,12 @@ table td:last-child {
 .table thead th.sorting_desc::after {
   content: '';
   position: absolute;
-  z-index: 10;
-  top: 22px;
-  right: 8px;
+  top: 50%;
+  right: 10px;
+  transform: translateY(2px);
   border-width: 4px;
-  border-color: transparent;
   border-style: solid;
+  border-color: transparent;
   border-top-color: theme('colors.gray.400');
 }
 
@@ -62,6 +62,10 @@ table td:last-child {
 
 .table thead th.sorting_desc::after {
   border-top-color: theme('colors.gray.800');
+}
+
+.table td {
+  @apply border-y border-base-300/70;
 }
 
 .table th.center,
@@ -81,7 +85,7 @@ table td:last-child {
 
 .table-hover tbody tr:hover td,
 .table-hover tbody tr:hover th {
-  @apply cursor-pointer;
+  @apply cursor-pointer bg-base-200/90 text-gray-600;
 }
 
 /* Striped */
