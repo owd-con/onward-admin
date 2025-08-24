@@ -16,6 +16,40 @@
   default: true;
   prefersdark: false;
   color-scheme: "light";
+  --color-base-100: oklch(98% 0.003 247.858);
+  --color-base-200: oklch(96% 0.007 247.896);
+  --color-base-300: oklch(92% 0.006 264.531);
+  --color-base-300-shadow: oklch(92% 0.006 264.531);
+  --color-base-content: oklch(43% 0 0);
+  --color-primary: oklch(0.596 0.1274 163.23);
+  --color-primary-content: oklch(100% 0 0);
+  --color-secondary: oklch(0.378 0.073 168.94);
+  --color-secondary-content: oklch(100% 0 0);
+  --color-accent: oklch(0.6461 0.1943 41.12);
+  --color-accent-content: oklch(100% 0 0);
+  --color-neutral: oklch(43% 0 0);
+  --color-neutral-content: oklch(98% 0.002 247.839);
+  --color-info: oklch(0.5461 0.2152 262.88);
+  --color-info-content: oklch(97% 0.013 236.62);
+  --color-success: oklch(65% 0.1274 163.23);
+  --color-success-content: oklch(98% 0.014 180.72);
+  --color-warning: oklch(79% 0.184 86.047);
+  --color-warning-content: oklch(98% 0.026 102.212);
+  --color-error: oklch(63% 0.237 25.331);
+  --color-error-content: oklch(97% 0.013 17.38);
+  --radius-selector: 1rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 1;
+}
+
+@plugin "daisyui/theme" {
+  name: "onwardxx";
+  color-scheme: "light";
   --color-base-100: oklch(1 0 0);
   --color-base-200: oklch(0.968 0.006 257.12);
   /* --color-base-300: oklch(0.937 0.008 257.1); */

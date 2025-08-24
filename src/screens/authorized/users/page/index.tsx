@@ -39,7 +39,7 @@ const UsersPage = () => {
 
   return (
     <div className="p-6 space-y-4 max-h-screen">
-      <div className="bg-white w-full p-4 rounded-lg flex place-items-center place-content-between">
+      <div className="card bg-base-100 card-border border-base-300 w-full p-4 rounded-lg flex place-items-center place-content-between">
         {/* <div className="">User</div> */}
         <Table.Tools downloadable>
           <Button
@@ -57,7 +57,7 @@ const UsersPage = () => {
         </Table.Tools>
       </div>
 
-      <div className="h-full w-full overflow-auto bg-white p-4 rounded-lg">
+      <div className="card bg-base-100 card-border border-base-300 w-full">
         <Table.Render />
         <Table.Pagination />
       </div>
