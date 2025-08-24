@@ -21,4 +21,5 @@ export interface MenuProps {
   className?: string;
   activeClass?: string;
   inactiveClass?: string;
+  icon?:true | false;
 }

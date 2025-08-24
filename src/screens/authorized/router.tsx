@@ -5,9 +5,7 @@ import {
   useMatch,
   useNavigate,
 } from "react-router-dom";
-import { Avatar, Menu, type MenuItem, Tooltip } from "../../components";
 import { useSelector } from "react-redux";
-import type { RootState } from "../../services/reducer";
 import {
   ShieldCheck,
   UserRound,
@@ -30,12 +28,16 @@ import {
   BellRing,
   DatabaseZap,
   MessageSquareMore,
+  BookUser
 } from "lucide-react";
+import { Avatar, Menu, type MenuItem, Tooltip } from "@/components";
+import type { RootState } from "@/services/reducer";
 
 const pages = import.meta.glob<{ default: RouteConfig[] }>(
-  "./*/_subrouter.tsx",
+  "./**/*_subrouter.*",
   { eager: true }
 );
+
 const routes: RouteConfig[] = Object.values(pages).flatMap(
   (mod) => mod.default || []
 );
@@ -94,22 +96,37 @@ const AuthorizedRouter = () => {
       onClick: () => navigation("/action/verifications"),
       active: !!useMatch("/action/verifications"),
       icon: <ShieldCheck size={18} />,
+    }
+  ];
+
+  const menuDirectory: MenuItem[] = [
+    {
+      label: "Carriers",
+      onClick: () => navigation("/directory/carrier"),
+      active: !!useMatch("/directory/carrier"),
+      icon: <BookA size={18} />,
+    },
+    {
+      label: "Shippers",
+      onClick: () => navigation("/directory/shipper"),
+      active: !!useMatch("/directory/shipper"),
+      icon: <BookA size={18} />,
     },
     {
       label: "Waiting List",
-      onClick: () => navigation("/action/waiting-list"),
-      active: !!useMatch("/action/waiting-list"),
+      onClick: () => navigation("/directory/waiting-list"),
+      active: !!useMatch("/directory/waiting-list"),
       icon: <BookCheck size={18} />,
+    },
+    {
+      label: "Users",
+      onClick: () => navigation("/directory/user"),
+      active: !!useMatch("/directory/user"),
+      icon: <UserRound size={18} />,
     },
   ];
 
   const menuMaster: MenuItem[] = [
-    {
-      label: "Companies",
-      onClick: () => navigation("/master/shipper"),
-      active: !!useMatch("/master/shipper"),
-      icon: <BookA size={18} />,
-    },
     {
       label: "Services",
       onClick: () => navigation("/master/services"),
@@ -128,23 +145,12 @@ const AuthorizedRouter = () => {
       active: !!useMatch("/master/places"),
       icon: <MapPinHouse size={18} />,
     },
-    {
-      label: "Pricings",
-      onClick: () => navigation("/master/pricings"),
-      active: !!useMatch("/master/pricings"),
-      icon: <ChartBarDecreasing size={18} />,
-    },
+
     {
       label: "Banks",
       onClick: () => navigation("/master/banks"),
       active: !!useMatch("/master/banks"),
       icon: <Landmark size={18} />,
-    },
-    {
-      label: "Users",
-      onClick: () => navigation("/master/users"),
-      active: !!useMatch("/master/users"),
-      icon: <UserRound size={18} />,
     },
     {
       label: "Usergroups",
@@ -169,11 +175,24 @@ const AuthorizedRouter = () => {
       children: menuTransaction,
     },
     {
+      label: "Pricings",
+      onClick: () => navigation("/pricings"),
+      active: !!useMatch("/pricings"),
+      icon: <ChartBarDecreasing size={18} />,
+    },
+    {
       label: "Need Action",
       onClick: () => navigation("/actions"),
       active: !!useMatch("/actions/*"),
       icon: <BellRing size={20} />,
       children: menuAction,
+    },
+    {
+      label: "Directory",
+      onClick: () => navigation("/directory/carrier"),
+      active: !!useMatch("/directory/*"),
+      icon: <BookUser size={20} />,
+      children: menuDirectory,
     },
     {
       label: "Master Data",
@@ -197,7 +216,7 @@ const AuthorizedRouter = () => {
   return (
     <div className="flex w-full h-screen overflow-hidden">
       {/* Left sidebar */}
-      <aside className="w-18 bg-secondary border-r border-white lg:flex flex-col">
+      <aside className="w-24 bg-secondary border-r border-white lg:flex flex-col">
         <div className="flex flex-col items-center mt-4">
           <Avatar placeholder size="sm" mask="circle">
             {UserState?.user?.username[0]}
@@ -209,9 +228,9 @@ const AuthorizedRouter = () => {
           <ul className="space-y-4">
             {menuOverview.map((item, idx) => (
               <li key={idx}>
-                <Tooltip label={item.label} position="right" variant="neutral">
+                <Tooltip label={item.label ?? ""} position="right" variant="neutral">
                   <button
-                    onClick={item.onClick}
+                    onClick={() => item.onClick?.(item)}
                     className={`flex items-center cursor-pointer text-white justify-center p-2 rounded-md w-full transition-colors
                       ${item.active ? "bg-primary text-white" : "hover:bg-primary/50"}`}
                   >
@@ -222,13 +241,22 @@ const AuthorizedRouter = () => {
             ))}
           </ul>
         </div>
+
+        <div className="flex flex-col items-center mb-4">
+          <Avatar placeholder size="sm" mask="circle">
+            {UserState?.user?.username[0]}
+          </Avatar>
+        </div>
       </aside>
 
       {/* Submenu aside (only shown when active item has children) */}
       {activeParentMenu && (
-        <aside className="w-64 bg-base-100 border-r border-base-300 shadow hidden lg:flex flex-col">
+        <aside className="w-64 bg-base-100 border-r border-base-300 shadow hidden lg:flex flex-col px-2 py-4">
+          <span className="text-base-content text-xs uppercase font-semibold tracking-[.6px] mb-4">
+             {activeParentMenu?.label}
+          </span>
           <Menu
-            items={activeParentMenu.children}
+            items={activeParentMenu.children ?? []}
             className="bg-transparent w-full gap-2"
             activeClass="bg-base-200"
             size="md"

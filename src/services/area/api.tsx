@@ -6,7 +6,7 @@ export const areaApi = createApi({
   baseQuery,
   endpoints: (builder) => ({
     getArea: builder.query({
-      query: (params) => ({ url: "/location/area/find", method: "GET", params }),
+      query: (params) => ({ url: "/location/area", method: "GET", params }),
     }),
   }),
 });
