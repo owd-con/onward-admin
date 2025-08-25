@@ -1,24 +1,26 @@
-import { combineReducers } from "@reduxjs/toolkit";
+import { combineReducers } from '@reduxjs/toolkit';
+import { chatApi } from './chat/api';
+import { chatReducer } from './chat/slice';
 
-import { authApi } from "./auth/api";
-import { usersApi } from "./users/api";
-import { profileApi } from "./profile/api";
-import { tableApi } from "./table/api";
-import { usergroupApi } from "./usergroup/api";
-import { subscribeApi } from './subscribe/api';
 import { areaApi } from './area/api';
-import { companiesApi } from './companies/api';
-import { serviceApi } from './service/api';
-import { categoriesApi } from './categories/api';
+import { authApi } from './auth/api';
 import { bankApi } from './bank/api';
+import { categoriesApi } from './categories/api';
+import { companiesApi } from './companies/api';
+import { profileApi } from './profile/api';
+import { serviceApi } from './service/api';
+import { subscribeApi } from './subscribe/api';
+import { tableApi } from './table/api';
+import { usergroupApi } from './usergroup/api';
+import { usersApi } from './users/api';
 
-import { authReducer } from "./auth/slice";
-import { formReducer } from "./form/slice";
-import { tableReducer } from "./table/slice";
+import { authReducer } from './auth/slice';
+import { formReducer } from './form/slice';
+import { tableReducer } from './table/slice';
 
 // gabungkan semua API slice reducers
 const apiReducers = {
-[authApi.reducerPath]: authApi.reducer,
+  [authApi.reducerPath]: authApi.reducer,
   [usersApi.reducerPath]: usersApi.reducer,
   [profileApi.reducerPath]: profileApi.reducer,
   [tableApi.reducerPath]: tableApi.reducer,
@@ -26,6 +28,7 @@ const apiReducers = {
   [subscribeApi.reducerPath]: subscribeApi.reducer,
   [areaApi.reducerPath]: areaApi.reducer,
   [companiesApi.reducerPath]: companiesApi.reducer,
+  [chatApi.reducerPath]: chatApi.reducer,
   [serviceApi.reducerPath]: serviceApi.reducer,
   [categoriesApi.reducerPath]: categoriesApi.reducer,
   [bankApi.reducerPath]: bankApi.reducer,
@@ -35,6 +38,7 @@ const sliceReducers = {
   form: formReducer,
   auth: authReducer,
   table: tableReducer,
+  chat: chatReducer,
 };
 
 // gabungkan semua reducer

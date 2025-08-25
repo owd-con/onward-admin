@@ -1,38 +1,32 @@
-import { configureStore, type Middleware } from "@reduxjs/toolkit";
-import { persistStore, persistReducer } from "redux-persist";
-import storage from "redux-persist/lib/storage";
-import rootReducer from "./reducer";
+import { configureStore, type Middleware } from '@reduxjs/toolkit';
+import { persistReducer, persistStore } from 'redux-persist';
+import storage from 'redux-persist/lib/storage';
+import { chatApi } from './chat/api';
+import rootReducer from './reducer';
 
-import { authApi } from "./auth/api";
-import { usersApi } from "./users/api";
-import { profileApi } from "./profile/api";
-import { tableApi } from "./table/api";
-import { usergroupApi } from "./usergroup/api";
-import { subscribeApi } from './subscribe/api';
 import { areaApi } from './area/api';
-import { companiesApi } from './companies/api';
-import { serviceApi } from './service/api';
-import { categoriesApi } from './categories/api';
+import { authApi } from './auth/api';
 import { bankApi } from './bank/api';
+import { categoriesApi } from './categories/api';
+import { companiesApi } from './companies/api';
+import { profileApi } from './profile/api';
+import { serviceApi } from './service/api';
+import { subscribeApi } from './subscribe/api';
+import { tableApi } from './table/api';
+import { usergroupApi } from './usergroup/api';
+import { usersApi } from './users/api';
 
 const persistConfig = {
-  key: "root",
+  key: 'root',
   storage,
-  blacklist: [
-    "_persist",
-    "authApi",
-    "usersApi",
-    "profileApi",
-    "tableApi",
-    "usergroupApi",
-  ],
+  blacklist: ['_persist', 'authApi', 'usersApi', 'profileApi', 'tableApi', 'usergroupApi'],
   debug: true,
 };
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);
 
 const apiMiddleware: Middleware[] = [
-authApi.middleware,
+  authApi.middleware,
   usersApi.middleware,
   profileApi.middleware,
   tableApi.middleware,
@@ -40,10 +34,11 @@ authApi.middleware,
   subscribeApi.middleware,
   areaApi.middleware,
   companiesApi.middleware,
+  chatApi.middleware,
   serviceApi.middleware,
   categoriesApi.middleware,
-  bankApi.middleware
-]
+  bankApi.middleware,
+];
 
 const store = configureStore({
   reducer: persistedReducer,
@@ -57,7 +52,7 @@ const store = configureStore({
 
 const persistor = persistStore(store);
 
-export { store, persistor };
+export { persistor, store };
 
 export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;

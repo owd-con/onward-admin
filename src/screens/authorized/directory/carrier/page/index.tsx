@@ -1,24 +1,18 @@
-import { useMemo } from "react";
-import { useNavigate } from "react-router-dom";
+import { useMemo } from 'react';
+import { FiPlus } from 'react-icons/fi';
 
-import { CirclePlus }  from "lucide-react";
-import { Button, useEnigmaUI } from "@/components";
-import {PageHeader, PageBody} from "@/components/layout";
-
-import createTableConfig from "../component/table/config";
-import FormSection from "../component/form";
-import useTable from "@/services/table/hooks";
+import { Button, useEnigmaUI } from '@/components';
+import useTable from '@/services/table/hooks';
+import FormSection from '../component/form';
+import createTableConfig from '../component/table/config';
 
 const CarrierPage = () => {
-  const navigate = useNavigate();
-
   const { openModal, closeModal } = useEnigmaUI();
 
   const tableConfig = useMemo(() => {
     return createTableConfig({
       onClick: (v) => {
-        const value = v as { id: string | number };
-        navigate(`/directory/carrier/${value?.id}`);
+        console.log(v);
       },
       onReload: () => {
         Table.boot();
@@ -26,11 +20,11 @@ const CarrierPage = () => {
     });
   }, []);
 
-  const Table = useTable("carrier", tableConfig);
+  const Table = useTable('carrier', tableConfig);
 
   const handleOpen = () => {
     openModal({
-      id: "create-carrier",
+      id: 'create-carrier',
       content: (
         <FormSection
           onClose={() => {
@@ -43,28 +37,21 @@ const CarrierPage = () => {
   };
 
   return (
-    <div className="max-h-screen">
-      <PageHeader title="Carrier">
+    <div className="p-6 space-y-4 max-h-screen">
+      <div className="bg-white w-full p-4 rounded-lg flex place-items-center place-content-between">
+        {/* <div className="">User</div> */}
         <Table.Tools downloadable>
-          <Button
-            size="sm"
-            variant="info"
-            styleType="soft"
-            className="hover:!text-white"
-            onClick={handleOpen}
-          >
-            <CirclePlus size={18} />
+          <Button size="sm" variant="info" styleType="soft" className="hover:!text-white" onClick={handleOpen}>
+            <FiPlus />
             Create
           </Button>
         </Table.Tools>
-      </PageHeader>
+      </div>
 
-      <PageBody>
-        <div className="card bg-base-100 card-border border-base-300 w-full">
-          <Table.Render />
-          <Table.Pagination />
-        </div>
-      </PageBody>
+      <div className="h-full w-full overflow-auto bg-white p-4 rounded-lg">
+        <Table.Render />
+        <Table.Pagination />
+      </div>
     </div>
   );
 };
