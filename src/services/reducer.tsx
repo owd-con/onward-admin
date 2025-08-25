@@ -8,6 +8,8 @@ import { usergroupApi } from "./usergroup/api";
 import { subscribeApi } from './subscribe/api';
 import { areaApi } from './area/api';
 import { companiesApi } from './companies/api';
+import { serviceApi } from './service/api';
+import { categoriesApi } from './categories/api';
 
 import { authReducer } from "./auth/slice";
 import { formReducer } from "./form/slice";
@@ -22,7 +24,10 @@ const apiReducers = {
   [usergroupApi.reducerPath]: usergroupApi.reducer,
   [subscribeApi.reducerPath]: subscribeApi.reducer,
   [areaApi.reducerPath]: areaApi.reducer,
-  [companiesApi.reducerPath]: companiesApi.reducer
+  [companiesApi.reducerPath]: companiesApi.reducer,
+  [serviceApi.reducerPath]: serviceApi.reducer,
+  [categoriesApi.reducerPath]: categoriesApi.reducer
+
 };
 
 const sliceReducers = {

@@ -11,6 +11,8 @@ import { usergroupApi } from "./usergroup/api";
 import { subscribeApi } from './subscribe/api';
 import { areaApi } from './area/api';
 import { companiesApi } from './companies/api';
+import { serviceApi } from './service/api';
+import { categoriesApi } from './categories/api';
 
 
 const persistConfig = {
@@ -38,6 +40,8 @@ authApi.middleware,
   subscribeApi.middleware,
   areaApi.middleware,
   companiesApi.middleware,
+  serviceApi.middleware,
+  categoriesApi.middleware
 ]
 
 const store = configureStore({
