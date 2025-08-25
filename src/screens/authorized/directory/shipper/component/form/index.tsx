@@ -278,14 +278,14 @@ const FormSection = ({
               error={(FormState?.errors?.phone || FormState?.errors?.['user.phone'])  as string | undefined}
             />
 
-           <RegionSelect label="Province" initValue={selectedProvince} placeholder="search provice name" required  value={selectedProvince} onChange={handleProviceChange} subtype="province" autoload />
+            <RegionSelect label="Province" initValue={selectedProvince} placeholder="search provice name" required  value={selectedProvince} onChange={handleProviceChange} subtype="province" autoload />
 
-           <RegionSelect label="Regency" initValue={selectedRegency} placeholder="search regency name" required  disabled={!selectedProvince} value={selectedRegency} onChange={handleRegencyChange} subtype="regency" parent_id={selectedProvince?.value?.id ? String(selectedProvince?.value?.id) : undefined} autoload />
+            <RegionSelect label="Regency" initValue={selectedRegency} placeholder="search regency name" required  disabled={!selectedProvince} value={selectedRegency} onChange={handleRegencyChange} subtype="regency" parent_id={selectedProvince?.value?.id ? String(selectedProvince?.value?.id) : undefined} autoload />
 
-           <RegionSelect label="District" initValue={selectedDistrict}  placeholder="search district name" required  disabled={!selectedRegency} value={selectedDistrict} onChange={handleDistrictChange} subtype="district" parent_id={selectedRegency?.value?.id ? String(selectedRegency?.value?.id) : undefined} autoload />
+            <RegionSelect label="District" initValue={selectedDistrict}  placeholder="search district name" required  disabled={!selectedRegency} value={selectedDistrict} onChange={handleDistrictChange} subtype="district" parent_id={selectedRegency?.value?.id ? String(selectedRegency?.value?.id) : undefined} autoload />
 
-           <RegionSelect label="Village" initValue={selectedVillage} placeholder="search village name" required  disabled={!selectedDistrict} value={selectedVillage} onChange={handleVillageChange} subtype="village" parent_id={selectedDistrict?.value?.id ? String(selectedDistrict?.value?.id) : undefined} autoload
-            error={(FormState?.errors?.region_id || FormState?.errors?.['region_id'])  as string | undefined} />
+            <RegionSelect label="Village" initValue={selectedVillage} placeholder="search village name" required  disabled={!selectedDistrict} value={selectedVillage} onChange={handleVillageChange} subtype="village" parent_id={selectedDistrict?.value?.id ? String(selectedDistrict?.value?.id) : undefined} autoload
+              error={(FormState?.errors?.region_id || FormState?.errors?.['region_id'])  as string | undefined} />
 
             <Input
               label="Address"

@@ -7,8 +7,6 @@ import {
   Select,
 } from "@/components";
 
-import CategorySelect from "@/components/select-remote/category";
-
 interface TableFilterProps {
   table: {
     boot(): unknown;
@@ -17,9 +15,6 @@ interface TableFilterProps {
 }
 
 const TableFilter = ({ table }: TableFilterProps) => {
-  type ParentValue = { id: string | number; [key: string]: any };
-
-  const [selectedParent, setSelectedParent] = useState<{label: string; value: ParentValue;} | null>(null);
   const [payment_type, setPaymentType] = useState<string>("");
 
   const handleClear = () => {

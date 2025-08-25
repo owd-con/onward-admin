@@ -6,11 +6,11 @@ import {
   Input,
   Modal,
   Select,
-  type SelectOption,
 } from "@/components";
 import { useUsergroup } from "@/services/usergroup/hooks";
-import { useArea } from "@/services/area/hooks";
 import { useCompanies } from "@/services/companies/hooks";
+import RegionSelect from "@/components/select-remote/region";
+
 import type { RootState } from "@/services/store";
 import { type CarrierData, type UserFormState, type EntitiesOptions, type TopOptions, defaultEntitiesOptions,  defaultTopOptions} from "../type";
 
@@ -38,7 +38,6 @@ const FormSection = ({
     password: '',
     confirm_password: ''
   });
-  const [optionsRegion, setOptionsRegion] = useState<Array<SelectOption>>([]);
 
   const [ug, setUg] = useState<string>("");
   const [name, setName] = useState<string>("");
@@ -47,10 +46,8 @@ const FormSection = ({
   const [industry, setIndustry] = useState<string>("");
   const [phone, setPhone] = useState<string>("");
   const [address, setAddress] = useState<string>("");
-  const [region, setRegion] = useState<string>("");
   const [top, setTop] = useState<number>(0);
 
-  const { getArea, getAreaResult } = useArea();
   const { getUsergroup, getUsergroupResult} = useUsergroup();
 
   const {
@@ -80,7 +77,7 @@ const FormSection = ({
       industry,
       phone,
       address,
-      region_id: region,
+      region_id: selectedVillage?.value?.id ? String(selectedVillage?.value?.id) : "",
       terms_of_payment: top,
     };
 
@@ -99,38 +96,101 @@ const FormSection = ({
   };
 
   useEffect(() => {
-    getArea({});
-
     getUsergroup({search: 'carrier'});
   }, []);
 
   useEffect(() => {
-    if (getAreaResult?.isSuccess) {
-      const u: SelectOption[] = [
-        {
-          label: "Choose One",
-          value: "",
-          disabled: true,
-        },
-      ];
-
-      getAreaResult?.data?.data?.forEach(
-        (e: { name: string; id: string }) => {
-          u.push({
-            label: e?.name,
-            value: e?.id,
-          });
-        }
-      );
-
-      setOptionsRegion(u);
-    }
-
     if (getUsergroupResult?.isSuccess) {
       setUg(getUsergroupResult?.data?.data?.[0].id)
     }
 
-  }, [getAreaResult, getUsergroupResult]);
+  }, [getUsergroupResult]);
+
+  type AreaValue = { id: string | number; [key: string]: any };
+
+  const [selectedProvince, setSelectedProvince] = useState<{
+    label: string;
+    value: AreaValue;
+  } | null>(null);
+
+  const [selectedRegency, setSelectedRegency] = useState<{
+    label: string;
+    value: AreaValue;
+  } | null>(null);
+
+  const [selectedDistrict, setSelectedDistrict] = useState<{
+    label: string;
+    value: AreaValue;
+  } | null>(null);
+
+  const [selectedVillage, setSelectedVillage] = useState<{
+    label: string;
+    value: AreaValue;
+  } | null>(null);
+
+  const handleProviceChange = (value: { label: string; value: object } | null) => {
+    if (
+      value &&
+      value.value &&
+      typeof value.value === "object" &&
+      "id" in value.value
+    ) {
+      setSelectedProvince({
+        label: value.label,
+        value: value.value as AreaValue,
+      });
+    } else {
+      setSelectedProvince(null);
+    }
+    setSelectedRegency(null);
+    setSelectedDistrict(null);
+    setSelectedVillage(null);
+  };
+
+  const handleRegencyChange = (value: { label: string; value: object } | null) => {
+      if (
+        value &&
+        value.value &&
+        typeof value.value === "object" &&
+        "id" in value.value
+      ) {
+        setSelectedRegency({
+          label: value.label,
+          value: value.value as AreaValue,
+        });
+        setSelectedDistrict({
+          label: "",
+          value: { id: "" }
+        });
+      } else {
+        setSelectedRegency(null);
+        setSelectedDistrict(null);
+      }
+      setSelectedVillage(null);
+    };
+
+  const handleDistrictChange = (value: { label: string; value: object } | null) => {
+    if (value && value.value && typeof value.value === "object" && "id" in value.value) {
+      setSelectedDistrict({
+        label: value.label,
+        value: value.value as AreaValue,
+      });
+    } else {
+      setSelectedDistrict(null);
+    }
+    setSelectedVillage(null);
+  };
+
+  const handleVillageChange = (value: { label: string; value: object } | null) => {
+    if (value && value.value && typeof value.value === "object" && "id" in value.value) {
+      setSelectedVillage({
+        label: value.label,
+        value: value.value as AreaValue,
+      });
+    } else {
+      setSelectedVillage(null);
+    }
+  };
 
   useEffect(() => {
     if (createCompaniesResult?.isSuccess || updateCompaniesResult?.isSuccess) {
@@ -145,8 +205,18 @@ const FormSection = ({
       setIndustry(data?.industry);
       setPhone(data?.phone);
       setAddress(data?.address);
-      setRegion(data?.region?.id);
       setTop(data?.terms_of_payment);
+
+      if (data?.region) {
+        const region = data?.region;
+
+        if(region.subtype === 'village') {
+          setSelectedProvince({ label: region.administrative_area?.province, value: {id: region.administrative_area?.province_id} });
+          setSelectedRegency({ label: region.administrative_area?.regency, value: {id: region.administrative_area?.regency_id} });
+          setSelectedDistrict({ label: region.administrative_area?.district, value: {id: region.administrative_area?.district_id} });
+          setSelectedVillage({ label: region.name, value: region });
+        }
+      }
     }
   }, [data]);
 
@@ -209,15 +279,14 @@ const FormSection = ({
               error={(FormState?.errors?.phone || FormState?.errors?.['user.phone'])  as string | undefined}
             />
 
-            <Select
-              label="Region"
-              className="capitalize"
-              required
-              options={optionsRegion}
-              value={region}
-              onChange={(e) => setRegion(e?.target?.value)}
-              error={FormState?.errors?.region_id as string | undefined}
-            />
+            <RegionSelect label="Province" initValue={selectedProvince} placeholder="search provice name" required  value={selectedProvince} onChange={handleProviceChange} subtype="province" autoload />
+
+            <RegionSelect label="Regency" initValue={selectedRegency} placeholder="search regency name" required  disabled={!selectedProvince} value={selectedRegency} onChange={handleRegencyChange} subtype="regency" parent_id={selectedProvince?.value?.id ? String(selectedProvince?.value?.id) : undefined} autoload />
+
+            <RegionSelect label="District" initValue={selectedDistrict}  placeholder="search district name" required  disabled={!selectedRegency} value={selectedDistrict} onChange={handleDistrictChange} subtype="district" parent_id={selectedRegency?.value?.id ? String(selectedRegency?.value?.id) : undefined} autoload />
+
+            <RegionSelect label="Village" initValue={selectedVillage} placeholder="search village name" required  disabled={!selectedDistrict} value={selectedVillage} onChange={handleVillageChange} subtype="village" parent_id={selectedDistrict?.value?.id ? String(selectedDistrict?.value?.id) : undefined} autoload
+              error={(FormState?.errors?.region_id || FormState?.errors?.['region_id'])  as string | undefined} />
 
             <Input
               label="Address"

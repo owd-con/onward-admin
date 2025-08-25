@@ -10,8 +10,6 @@ import {
 } from "@/components";
 import { useBank } from "@/services/bank/hooks";
 import type { RootState } from "@/services/store";
-import CategorySelect from "@/components/select-remote/category";
-
 import type { BankData } from "./type";
 
 interface FormSectionProps {
