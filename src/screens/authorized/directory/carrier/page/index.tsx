@@ -1,10 +1,10 @@
-import { useMemo } from "react";
-import { FiPlus } from "react-icons/fi";
+import { useMemo } from 'react';
+import { FiPlus } from 'react-icons/fi';
 
-import { Button, useEnigmaUI } from "@/components";
-import createTableConfig from "../component/table.config";
-import FormSection from "../component/form";
-import useTable from "@/services/table/hooks";
+import { Button, useEnigmaUI } from '@/components';
+import useTable from '@/services/table/hooks';
+import FormSection from '../component/form';
+import createTableConfig from '../component/table.config';
 
 const CarrierPage = () => {
   const { openModal, closeModal } = useEnigmaUI();
@@ -20,11 +20,11 @@ const CarrierPage = () => {
     });
   }, []);
 
-  const Table = useTable("carrier", tableConfig);
+  const Table = useTable('carrier', tableConfig);
 
   const handleOpen = () => {
     openModal({
-      id: "create-carrier",
+      id: 'create-carrier',
       content: (
         <FormSection
           onClose={() => {
@@ -41,13 +41,7 @@ const CarrierPage = () => {
       <div className="bg-white w-full p-4 rounded-lg flex place-items-center place-content-between">
         {/* <div className="">User</div> */}
         <Table.Tools downloadable>
-          <Button
-            size="sm"
-            variant="info"
-            styleType="soft"
-            className="hover:!text-white"
-            onClick={handleOpen}
-          >
+          <Button size="sm" variant="info" styleType="soft" className="hover:!text-white" onClick={handleOpen}>
             <FiPlus />
             Create
           </Button>
