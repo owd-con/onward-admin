@@ -4,13 +4,13 @@ import config from "@/services/table/const";
 import { dateFormat } from "@/utils/common";
 import TableActions from "./table.action";
 import type { WaitingListData } from "./type";
+import { CheckCircle, XCircle } from "lucide-react";
 
 const createTableConfig = ({
   onReload,
   filter,
 }: {
   onReload: () => void;
-  onClick: (v: unknown) => void;
   filter?: Record<string, unknown>;
 }) => ({
   ...config,
@@ -20,9 +20,8 @@ const createTableConfig = ({
     company_name: {
       title: "Company Name",
       sortable: true,
-      headerClass: "!text-xs",
       component: (row: { company_name: string }) => (
-        <div className="text-xs font-normal tracking-wide normal-case flex flex-col">
+        <div className="text-sm font-normal tracking-wide normal-case capitalize">
           <span>{row?.company_name || "-"}</span>
         </div>
       ),
@@ -31,9 +30,8 @@ const createTableConfig = ({
     company_type: {
       title: "Company Type",
       sortable: false,
-      headerClass: "!text-xs",
       component: (row: { company_type: string }) => (
-        <div className="text-xs font-normal tracking-wide capitalize flex flex-col">
+        <div className="text-sm font-normal tracking-wide normal-case capitalize">
           <span>{row?.company_type} </span>
         </div>
       ),
@@ -42,9 +40,8 @@ const createTableConfig = ({
     name: {
       title: "Name",
       sortable: true,
-      headerClass: "!text-xs",
       component: (row: { name: string }) => (
-        <div className="text-xs font-normal tracking-wide normal-case flex flex-col">
+        <div className="text-sm font-normal tracking-wide normal-case capitalize">
           <span>{row?.name || "-"}</span>
         </div>
       ),
@@ -52,9 +49,8 @@ const createTableConfig = ({
 
     email: {
       title: "Email",
-      headerClass: "!text-xs",
       component: (row: { email: string }) => (
-        <div className="text-xs font-normal tracking-wide normal-case flex flex-col">
+        <div className="text-sm font-normal tracking-wide normal-case">
           <span>{row?.email || "-"}</span>
         </div>
       ),
@@ -62,9 +58,8 @@ const createTableConfig = ({
 
     phone: {
       title: "Phone",
-      headerClass: "!text-xs",
       component: (row: { phone: string }) => (
-        <div className="text-xs font-normal tracking-wide normal-case flex flex-col">
+        <div className="text-sm font-normal tracking-wide normal-case">
           <span>{row?.phone || "-"}</span>
         </div>
       ),
@@ -72,12 +67,15 @@ const createTableConfig = ({
 
     is_verified: {
       title: "Verified",
-      sortable: true,
       headerClass: "!text-center",
       class: "!text-center",
       component: (row: { is_verified: boolean }) => (
-        <div className="text-xs font-normal place-items-center tracking-wide capitalize">
-          {row?.is_verified ? <FaCheck className="text-primary"/> : '-'}
+        <div className="flex justify-center items-center">
+          {row.is_verified ? (
+            <CheckCircle className="w-4 h-4 text-success" />
+          ) : (
+            <XCircle className="w-4 h-4 text-error" />
+          )}
         </div>
       ),
     },
@@ -85,12 +83,11 @@ const createTableConfig = ({
     created_at: {
       title: "Created At",
       sortable: true,
-      headerClass: "!text-xs",
+      headerClass: "!text-center",
+      class: "!text-center",
       component: (row: { created_at: string, created_by: string }) => (
-        <div className="text-xs font-normal tracking-wide capitalize flex flex-col">
-          <span className="font-semibold">{row?.created_by}</span>
-          <span>{dateFormat(row?.created_at)}</span>
-
+        <div className="text-sm font-normal tracking-wide capitalize">
+          {row?.created_at ? dateFormat(row.created_at) : "—"}
         </div>
       ),
     },

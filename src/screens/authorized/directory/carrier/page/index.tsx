@@ -4,7 +4,7 @@ import { FiPlus } from 'react-icons/fi';
 import { Button, useEnigmaUI } from '@/components';
 import useTable from '@/services/table/hooks';
 import FormSection from '../component/form';
-import createTableConfig from '../component/table.config';
+import createTableConfig from '../component/table/config';
 
 const CarrierPage = () => {
   const { openModal, closeModal } = useEnigmaUI();

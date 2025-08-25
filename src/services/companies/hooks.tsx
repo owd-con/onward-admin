@@ -2,6 +2,7 @@ import { useDispatch } from "react-redux";
 import { useFormActions } from "../form/hooks";
 import {
   useLazyGetCompaniesQuery,
+  useLazyShowCompaniesQuery,
   useCreateCompaniesMutation,
   useUpdateCompaniesMutation,
   useVerifyCompaniesMutation,
@@ -13,6 +14,7 @@ export const useCompanies = () => {
 
   const { failureWithTimeout } = useFormActions();
   const [triggerGetCompanies, getCompaniesResult] = useLazyGetCompaniesQuery();
+  const [triggerShowCompanies, showCompaniesResult] = useLazyShowCompaniesQuery();
   const [createCompaniesMutation, createCompaniesResult] = useCreateCompaniesMutation();
   const [updateCompaniesMutation, updateCompaniesResult] = useUpdateCompaniesMutation();
   const [verifyCompaniesMutation, verifyCompaniesResult] = useVerifyCompaniesMutation();
@@ -27,6 +29,17 @@ export const useCompanies = () => {
       }
     }
   };
+
+  const showCompanies = async (id: string) => {
+    try {
+      await triggerShowCompanies({ id }).unwrap();
+    } catch (error) {
+      if (import.meta.env.DEV) {
+        console.error('error:', error);
+      }
+    }
+  };
+
   const createCompanies = async (payload: object) => {
     try {
       await createCompaniesMutation(payload).unwrap();
@@ -80,6 +93,8 @@ export const useCompanies = () => {
   return {
     getCompanies,
     getCompaniesResult,
+    showCompanies,
+    showCompaniesResult,
     createCompanies,
     createCompaniesResult,
     updateCompanies,

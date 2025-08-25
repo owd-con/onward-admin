@@ -187,7 +187,7 @@ const AuthorizedRouter = () => {
     },
     {
       label: 'Master Data',
-      onClick: () => navigation('/master/users'),
+      onClick: () => navigation('/master/services'),
       active: !!useMatch('/master/*'),
       icon: <DatabaseZap size={20} />,
       children: menuMaster,

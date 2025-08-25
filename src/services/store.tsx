@@ -6,8 +6,11 @@ import rootReducer from './reducer';
 
 import { areaApi } from './area/api';
 import { authApi } from './auth/api';
+import { bankApi } from './bank/api';
+import { categoriesApi } from './categories/api';
 import { companiesApi } from './companies/api';
 import { profileApi } from './profile/api';
+import { serviceApi } from './service/api';
 import { subscribeApi } from './subscribe/api';
 import { tableApi } from './table/api';
 import { usergroupApi } from './usergroup/api';
@@ -32,6 +35,9 @@ const apiMiddleware: Middleware[] = [
   areaApi.middleware,
   companiesApi.middleware,
   chatApi.middleware,
+  serviceApi.middleware,
+  categoriesApi.middleware,
+  bankApi.middleware,
 ];
 
 const store = configureStore({

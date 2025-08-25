@@ -1,33 +1,33 @@
 import { useEffect } from "react";
 import { Button, Divider, Modal } from "@/components";
-import { useCompanies } from "@/services/companies/hooks";
-import type { ShipperData } from "./type";
+import { useCategories } from "@/services/categories/hooks";
+import type { CategoryData } from "./type";
 
 interface DeleteFormProps {
-  data?: ShipperData;
+  data?: CategoryData;
   onClose: () => void;
 }
 
 const DeleteForm: React.FC<DeleteFormProps> = ({ data, onClose }) => {
-  const { removeCompanies, removeCompaniesResult } = useCompanies();
+  const { removeCategories, removeCategoriesResult } = useCategories();
 
   const onSubmit = async () => {
     if (!data?.id) return;
     const payload = {};
-    removeCompanies({ id: data.id, payload });
+    removeCategories({ id: data.id, payload });
   };
 
   useEffect(() => {
-    if (removeCompaniesResult?.isSuccess) {
+    if (removeCategoriesResult?.isSuccess) {
       onClose();
     }
-  }, [removeCompaniesResult]);
+  }, [removeCategoriesResult]);
 
   return (
     <Modal.Wrapper open onClose={() => onClose()}>
       <Modal.Header>
         <span className="relative before:h-1 before:w-15 before:!bg-error before:absolute before:-bottom-2">
-          Delete Shipper
+          Delete Categories
         </span>
       </Modal.Header>
       <Divider />
@@ -38,13 +38,13 @@ const DeleteForm: React.FC<DeleteFormProps> = ({ data, onClose }) => {
           variant="error"
           shape="wide"
           onClick={onSubmit}
-          isLoading={removeCompaniesResult?.isLoading}
+          isLoading={removeCategoriesResult?.isLoading}
         >
           Confirm
         </Button>
         <Button
           onClick={() => onClose()}
-          disabled={removeCompaniesResult?.isLoading}
+          disabled={removeCategoriesResult?.isLoading}
         >
           Cancel
         </Button>

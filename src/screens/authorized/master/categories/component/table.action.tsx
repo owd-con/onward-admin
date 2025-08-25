@@ -1,12 +1,11 @@
-import { Button, Dropdown, useEnigmaUI } from "@/components";
 import { MdMoreVert } from "react-icons/md";
+import { Button, Dropdown, useEnigmaUI } from "@/components";
 import FormSection from "./form";
-import type { CarrierData } from "./type";
+import type { CategoryData } from "./type";
 import DeleteForm from "./delete";
-import VerifyForm from "./verify";
 
 interface TableActionsProps {
-  row: CarrierData; // Replace 'any' with a more specific type if available
+  row: CategoryData; // Replace 'any' with a more specific type if available
   reload?: () => void;
 }
 
@@ -15,7 +14,7 @@ const TableActions = ({ row, reload }: TableActionsProps) => {
 
   const handleOpen = () => {
     openModal({
-      id: "edit-carrier",
+      id: "edit-categories",
       content: (
         <FormSection
           data={row}
@@ -28,24 +27,9 @@ const TableActions = ({ row, reload }: TableActionsProps) => {
     });
   };
 
-  const handleVerify = () => {
-    openModal({
-      id: "verify-carrier",
-      content: (
-        <VerifyForm
-          data={row}
-          onClose={() => {
-            closeModal();
-            reload?.();
-          }}
-        />
-      ),
-    });
-  };
-
   const handleDelete = () => {
     openModal({
-      id: "remove-carrier",
+      id: "remove-categories",
       content: (
         <DeleteForm
           data={row}
@@ -75,14 +59,6 @@ const TableActions = ({ row, reload }: TableActionsProps) => {
           >
             Update
           </Dropdown.Item>
-          {!row?.is_verified && (
-            <Dropdown.Item
-              className="text-xs capitalize font-normal text-success"
-              onSelect={handleVerify}
-            >
-              Verifikasi
-            </Dropdown.Item>
-          )}
           <Dropdown.Item
             className="text-xs capitalize font-normal text-error"
             onSelect={handleDelete}

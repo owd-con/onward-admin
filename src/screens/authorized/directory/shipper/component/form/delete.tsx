@@ -1,33 +1,34 @@
 import { useEffect } from "react";
 import { Button, Divider, Modal } from "@/components";
 import { useCompanies } from "@/services/companies/hooks";
-import type { CarrierData } from "./type";
+import type { ShipperData } from "../type";
 
-interface VerifyFormProps {
-  data?: CarrierData;
+interface DeleteFormProps {
+  data?: ShipperData;
   onClose: () => void;
+  onSuccess: () => void;
 }
 
-const VerifyForm: React.FC<VerifyFormProps> = ({ data, onClose }) => {
-  const { verifyCompanies, verifyCompaniesResult } = useCompanies();
+const DeleteForm: React.FC<DeleteFormProps> = ({ data, onSuccess, onClose }) => {
+  const { removeCompanies, removeCompaniesResult } = useCompanies();
 
   const onSubmit = async () => {
     if (!data?.id) return;
     const payload = {};
-    verifyCompanies({ id: data.id, payload });
+    removeCompanies({ id: data.id, payload });
   };
 
   useEffect(() => {
-    if (verifyCompaniesResult?.isSuccess) {
-      onClose();
+    if (removeCompaniesResult?.isSuccess) {
+      onSuccess();
     }
-  }, [verifyCompaniesResult]);
+  }, [removeCompaniesResult]);
 
   return (
     <Modal.Wrapper open onClose={() => onClose()}>
       <Modal.Header>
-        <span className="relative before:h-1 before:w-15 before:!bg-success before:absolute before:-bottom-2">
-          Verify Dokumen Carrier
+        <span className="relative before:h-1 before:w-15 before:!bg-error before:absolute before:-bottom-2">
+          Delete Shipper
         </span>
       </Modal.Header>
       <Divider />
@@ -38,13 +39,13 @@ const VerifyForm: React.FC<VerifyFormProps> = ({ data, onClose }) => {
           variant="error"
           shape="wide"
           onClick={onSubmit}
-          isLoading={verifyCompaniesResult?.isLoading}
+          isLoading={removeCompaniesResult?.isLoading}
         >
           Confirm
         </Button>
         <Button
           onClick={() => onClose()}
-          disabled={verifyCompaniesResult?.isLoading}
+          disabled={removeCompaniesResult?.isLoading}
         >
           Cancel
         </Button>
@@ -53,4 +54,4 @@ const VerifyForm: React.FC<VerifyFormProps> = ({ data, onClose }) => {
   );
 };
 
-export default VerifyForm;
+export default DeleteForm;

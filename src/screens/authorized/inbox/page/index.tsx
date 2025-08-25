@@ -1,6 +1,7 @@
 // pages/InboxPage.tsx
 import type { ThreadID, ThreadItem } from '@/services/chat/types';
 import type { RootState } from '@/services/store';
+import { MessageSquare } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { ThreadList } from '../components/thread';
@@ -18,10 +19,19 @@ const InboxPage = () => {
 
   const rightPane = useMemo(() => {
     if (!activeThreadId) {
-      return <div className="text-neutral-500">Select a conversation</div>;
+      return (
+        <div className="flex flex-col items-center justify-center h-full w-full text-neutral-500 space-y-3">
+          <MessageSquare className="w-34 h-34 opacity-40" />
+          <div className="text-lg font-medium">Select a conversation</div>
+        </div>
+      );
     }
     if (!activeThread) {
-      return <div className="text-neutral-500">Loading conversation…</div>;
+      return (
+        <div className="flex flex-col items-center justify-center h-full w-full text-neutral-500 space-y-3">
+          <div className="text-lg">Loading conversation…</div>
+        </div>
+      );
     }
     return <ThreadDetail threadId={activeThreadId} />;
   }, [activeThreadId, activeThread]);

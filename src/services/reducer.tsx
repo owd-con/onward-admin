@@ -4,8 +4,11 @@ import { chatReducer } from './chat/slice';
 
 import { areaApi } from './area/api';
 import { authApi } from './auth/api';
+import { bankApi } from './bank/api';
+import { categoriesApi } from './categories/api';
 import { companiesApi } from './companies/api';
 import { profileApi } from './profile/api';
+import { serviceApi } from './service/api';
 import { subscribeApi } from './subscribe/api';
 import { tableApi } from './table/api';
 import { usergroupApi } from './usergroup/api';
@@ -26,6 +29,9 @@ const apiReducers = {
   [areaApi.reducerPath]: areaApi.reducer,
   [companiesApi.reducerPath]: companiesApi.reducer,
   [chatApi.reducerPath]: chatApi.reducer,
+  [serviceApi.reducerPath]: serviceApi.reducer,
+  [categoriesApi.reducerPath]: categoriesApi.reducer,
+  [bankApi.reducerPath]: bankApi.reducer,
 };
 
 const sliceReducers = {
