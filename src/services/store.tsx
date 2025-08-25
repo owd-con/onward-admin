@@ -13,7 +13,7 @@ import { areaApi } from './area/api';
 import { companiesApi } from './companies/api';
 import { serviceApi } from './service/api';
 import { categoriesApi } from './categories/api';
-
+import { bankApi } from './bank/api';
 
 const persistConfig = {
   key: "root",
@@ -41,7 +41,8 @@ authApi.middleware,
   areaApi.middleware,
   companiesApi.middleware,
   serviceApi.middleware,
-  categoriesApi.middleware
+  categoriesApi.middleware,
+  bankApi.middleware
 ]
 
 const store = configureStore({

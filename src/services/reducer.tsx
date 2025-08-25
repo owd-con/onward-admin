@@ -10,6 +10,7 @@ import { areaApi } from './area/api';
 import { companiesApi } from './companies/api';
 import { serviceApi } from './service/api';
 import { categoriesApi } from './categories/api';
+import { bankApi } from './bank/api';
 
 import { authReducer } from "./auth/slice";
 import { formReducer } from "./form/slice";
@@ -26,8 +27,8 @@ const apiReducers = {
   [areaApi.reducerPath]: areaApi.reducer,
   [companiesApi.reducerPath]: companiesApi.reducer,
   [serviceApi.reducerPath]: serviceApi.reducer,
-  [categoriesApi.reducerPath]: categoriesApi.reducer
-
+  [categoriesApi.reducerPath]: categoriesApi.reducer,
+  [bankApi.reducerPath]: bankApi.reducer,
 };
 
 const sliceReducers = {

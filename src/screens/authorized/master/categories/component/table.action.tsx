@@ -1,11 +1,11 @@
 import { MdMoreVert } from "react-icons/md";
 import { Button, Dropdown, useEnigmaUI } from "@/components";
 import FormSection from "./form";
-import type { ServiceData } from "./type";
+import type { CategoryData } from "./type";
 import DeleteForm from "./delete";
 
 interface TableActionsProps {
-  row: ServiceData; // Replace 'any' with a more specific type if available
+  row: CategoryData; // Replace 'any' with a more specific type if available
   reload?: () => void;
 }
 
@@ -14,7 +14,7 @@ const TableActions = ({ row, reload }: TableActionsProps) => {
 
   const handleOpen = () => {
     openModal({
-      id: "edit-service",
+      id: "edit-categories",
       content: (
         <FormSection
           data={row}
@@ -29,7 +29,7 @@ const TableActions = ({ row, reload }: TableActionsProps) => {
 
   const handleDelete = () => {
     openModal({
-      id: "remove-service",
+      id: "remove-categories",
       content: (
         <DeleteForm
           data={row}
