@@ -24,7 +24,7 @@ const createTableConfig = ({
       title: "Name",
       sortable: true,
       component: (row: { name: string, phone: string }) => (
-        <div className="text-sm font-normal tracking-wide normal-case flex flex-col">
+        <div className="text-sm font-normal tracking-wide flex flex-col">
           <span className="font-semibold capitalize">{row?.name || "-"}</span>
           <span className="text-xs">{row?.phone || "-"}</span>
         </div>
@@ -35,7 +35,7 @@ const createTableConfig = ({
       title: "Brand",
       sortable: true,
       component: (row: { brand: string }) => (
-        <div className="text-sm font-normal tracking-wide normal-case capitalize">
+        <div className="text-sm font-normal tracking-wide capitalize">
           {row?.brand || "-"}
         </div>
       ),
