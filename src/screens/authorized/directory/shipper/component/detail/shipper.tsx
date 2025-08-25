@@ -1,0 +1,28 @@
+import { Divider } from "@/components";
+import InfoList from "./info.list";
+
+interface DetailShipperProps {
+  data: any;
+}
+
+export const DetailShipper = ({
+  data,
+}: DetailShipperProps) => {
+  return (
+    <div>
+        <Divider placement="start" className="font-medium">Informasi Shipper</Divider>
+        <InfoList title="Name" content={data?.name} />
+        <InfoList title="Brand" content={data?.brand || '-'} />
+        <InfoList title="Entities" content={data?.entities ? `Badan Usaha ${data?.entities}` : '-'} />
+        <InfoList title="Industry" content={data?.industry || '-'} />
+        <InfoList title="Phone" content={data?.phone || '-'} />
+        <InfoList title="Address" content={
+            <>
+                <span>{data?.address}</span>
+                <p className="font-normal text-xs">{data?.region?.alias_name || '-'}</p>
+            </>
+        } />
+        <InfoList title="Terms Of Payment" content={data?.terms_of_payment ? `${data?.terms_of_payment} Hari` : '-'} />
+    </div>
+  )
+}

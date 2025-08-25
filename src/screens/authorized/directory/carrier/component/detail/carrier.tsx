@@ -13,6 +13,7 @@ export const DetailCarrier = ({
     <div>
         <Divider placement="start" className="font-medium">Informasi Carrier</Divider>
         <InfoList title="Name" content={data?.name} />
+        <InfoList title="Brand" content={data?.brand || '-'} />
         <InfoList title="Entities" content={data?.entities ? `Badan Usaha ${data?.entities}` : '-'} />
         <InfoList title="Industry" content={data?.industry || '-'} />
         <InfoList title="Phone" content={data?.phone || '-'} />

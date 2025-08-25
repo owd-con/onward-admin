@@ -26,7 +26,7 @@ const createTableConfig = ({
       component: (row: { name: string, phone: string }) => (
         <div className="text-sm font-normal tracking-wide normal-case flex flex-col">
           <span className="font-semibold">{row?.name || "-"}</span>
-          <span>{row?.phone || "-"}</span>
+          <span className="text-xs">{row?.phone || "-"}</span>
         </div>
       ),
     },
@@ -58,7 +58,7 @@ const createTableConfig = ({
       component: (row: { entities: string, industry: string }) => (
         <div className="text-xs font-normal tracking-wide capitalize flex flex-col">
           <span>{row?.industry} </span>
-          <span>{row?.entities ? `Badan Usaha ${row?.entities}`: ''}</span>
+          <span className="text-xs">{row?.entities ? `Badan Usaha ${row?.entities}`: ''}</span>
         </div>
       ),
     },

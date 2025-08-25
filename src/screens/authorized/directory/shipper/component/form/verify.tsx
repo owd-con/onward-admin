@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Button, Divider, Modal } from "@/components";
 import { useCompanies } from "@/services/companies/hooks";
-import type { ShipperData } from "./type";
+import type { ShipperData } from "../type";
 
 interface VerifyFormProps {
   data?: ShipperData;
@@ -35,7 +35,7 @@ const VerifyForm: React.FC<VerifyFormProps> = ({ data, onClose }) => {
       <Divider />
       <Modal.Footer>
         <Button
-          variant="error"
+          variant="success"
           shape="wide"
           onClick={onSubmit}
           isLoading={verifyCompaniesResult?.isLoading}

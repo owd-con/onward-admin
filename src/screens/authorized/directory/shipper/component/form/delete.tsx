@@ -1,14 +1,15 @@
 import { useEffect } from "react";
 import { Button, Divider, Modal } from "@/components";
 import { useCompanies } from "@/services/companies/hooks";
-import type { ShipperData } from "./type";
+import type { ShipperData } from "../type";
 
 interface DeleteFormProps {
   data?: ShipperData;
   onClose: () => void;
+  onSuccess: () => void;
 }
 
-const DeleteForm: React.FC<DeleteFormProps> = ({ data, onClose }) => {
+const DeleteForm: React.FC<DeleteFormProps> = ({ data, onSuccess, onClose }) => {
   const { removeCompanies, removeCompaniesResult } = useCompanies();
 
   const onSubmit = async () => {
@@ -19,7 +20,7 @@ const DeleteForm: React.FC<DeleteFormProps> = ({ data, onClose }) => {
 
   useEffect(() => {
     if (removeCompaniesResult?.isSuccess) {
-      onClose();
+      onSuccess();
     }
   }, [removeCompaniesResult]);
 

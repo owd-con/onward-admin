@@ -1,20 +1,24 @@
 import { useMemo } from "react";
-import { FiPlus } from "react-icons/fi";
+import { useNavigate } from "react-router-dom";
 
-import useTable from "@/services/table/hooks";
+import { CirclePlus }  from "lucide-react";
 import {PageHeader, PageBody} from "@/components/layout";
 import { Button, useEnigmaUI } from "@/components";
+import useTable from "@/services/table/hooks";
 
-import createTableConfig from "../component/table.config";
+import createTableConfig from "../component/table/config";
 import FormSection from "../component/form";
 
 const ShipperPage = () => {
+  const navigate = useNavigate();
+
   const { openModal, closeModal } = useEnigmaUI();
 
   const tableConfig = useMemo(() => {
     return createTableConfig({
       onClick: (v) => {
-        console.log(v);
+        const value = v as { id: string | number };
+        navigate(`/directory/shipper/${value?.id}`);
       },
       onReload: () => {
         Table.boot();
@@ -40,7 +44,7 @@ const ShipperPage = () => {
 
   return (
     <div className="max-h-screen">
-      <PageHeader title="Companies">
+      <PageHeader title="Shipper">
         <Table.Tools downloadable>
           <Button
             size="sm"
@@ -49,7 +53,7 @@ const ShipperPage = () => {
             className="hover:!text-white"
             onClick={handleOpen}
           >
-            <FiPlus />
+            <CirclePlus size={18} />
             Create
           </Button>
         </Table.Tools>
