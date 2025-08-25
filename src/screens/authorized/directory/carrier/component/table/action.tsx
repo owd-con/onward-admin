@@ -1,9 +1,9 @@
 import { Button, Dropdown, useEnigmaUI } from "@/components";
 import { MdMoreVert } from "react-icons/md";
-import FormSection from "./form";
-import type { CarrierData } from "./type";
-import DeleteForm from "./delete";
-import VerifyForm from "./verify";
+import FormSection from "../form";
+import type { CarrierData } from "../type";
+import DeleteForm from "../form/delete";
+import VerifyForm from "../form/verify";
 
 interface TableActionsProps {
   row: CarrierData; // Replace 'any' with a more specific type if available
@@ -49,9 +49,12 @@ const TableActions = ({ row, reload }: TableActionsProps) => {
       content: (
         <DeleteForm
           data={row}
+          onSuccess={() => {
+            reload?.();
+            closeModal();
+          }}
           onClose={() => {
             closeModal();
-            reload?.();
           }}
         />
       ),

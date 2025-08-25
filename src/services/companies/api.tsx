@@ -8,6 +8,9 @@ export const companiesApi = createApi({
     getCompanies: builder.query({
       query: (params) => ({ url: "/companies", method: "GET", params }),
     }),
+    showCompanies: builder.query({
+      query: ({ id }) => ({url: `/companies/${id}`, method: 'GET'}),
+    }),
     createCompanies: builder.mutation({
       query: (payload) => ({ url: "/companies", method: "POST", body: payload }),
     }),
@@ -38,6 +41,7 @@ export const companiesApi = createApi({
 // export hooks RTK Query
 export const {
   useLazyGetCompaniesQuery,
+  useLazyShowCompaniesQuery,
   useCreateCompaniesMutation,
   useUpdateCompaniesMutation,
   useVerifyCompaniesMutation,

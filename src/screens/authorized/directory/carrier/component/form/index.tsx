@@ -12,11 +12,7 @@ import { useUsergroup } from "@/services/usergroup/hooks";
 import { useArea } from "@/services/area/hooks";
 import { useCompanies } from "@/services/companies/hooks";
 import type { RootState } from "@/services/store";
-import type { CarrierData, UserFormState, EntitiesOptions, TopOptions } from "./type";
-import {
-  defaultEntitiesOptions,
-  defaultTopOptions,
-} from "./type";
+import { type CarrierData, type UserFormState, type EntitiesOptions, type TopOptions, defaultEntitiesOptions,  defaultTopOptions} from "../type";
 
 interface FormSectionProps {
   data?: CarrierData;
@@ -46,6 +42,7 @@ const FormSection = ({
 
   const [ug, setUg] = useState<string>("");
   const [name, setName] = useState<string>("");
+  const [brand, setBrand] = useState<string>("");
   const [entities, setEntities] = useState<string>("");
   const [industry, setIndustry] = useState<string>("");
   const [phone, setPhone] = useState<string>("");
@@ -67,6 +64,7 @@ const FormSection = ({
     const payload: {
       type: string;
       name: string;
+      brand: string;
       entities: string;
       industry: string;
       phone: string;
@@ -77,6 +75,7 @@ const FormSection = ({
     } = {
       type: "carrier",
       name,
+      brand,
       entities,
       industry,
       phone,
@@ -176,6 +175,13 @@ const FormSection = ({
               value={name}
               onChange={(v) => setName(v?.target?.value)}
               error={FormState?.errors?.name as string | undefined}
+            />
+
+            <Input
+              label="Brand"
+              value={brand}
+              onChange={(v) => setBrand(v?.target?.value)}
+              error={FormState?.errors?.brand as string | undefined}
             />
 
             <Select
