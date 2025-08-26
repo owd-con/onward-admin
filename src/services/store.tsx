@@ -10,6 +10,8 @@ import { bankApi } from './bank/api';
 import { categoriesApi } from './categories/api';
 import { companiesApi } from './companies/api';
 import { profileApi } from './profile/api';
+import { requestApi } from './request/api';
+import { ordersApi } from './orders/api';
 import { permissionApi } from './permission/api';
 import { serviceApi } from './service/api';
 import { subscribeApi } from './subscribe/api';
@@ -31,6 +33,8 @@ const apiMiddleware: Middleware[] = [
   usersApi.middleware,
   profileApi.middleware,
   tableApi.middleware,
+  requestApi.middleware,
+  ordersApi.middleware,
   usergroupApi.middleware,
   subscribeApi.middleware,
   areaApi.middleware,

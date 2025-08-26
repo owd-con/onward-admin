@@ -45,14 +45,14 @@ const AuthorizedRouter = () => {
   const menuTransaction: MenuItem[] = [
     {
       label: 'Requests',
-      onClick: () => navigation('/requests'),
-      active: !!useMatch('/requests'),
+      onClick: () => navigation('/transactions/requests'),
+      active: !!useMatch('/transactions/requests'),
       icon: <FileSearch size={18} />,
     },
     {
       label: 'Orders',
-      onClick: () => navigation('/orders'),
-      active: !!useMatch('/orders'),
+      onClick: () => navigation('/transactions/orders'),
+      active: !!useMatch('/transactions/orders'),
       icon: <FileCheck2 size={18} />,
     },
     {
@@ -160,7 +160,7 @@ const AuthorizedRouter = () => {
     },
     {
       label: 'Transactions',
-      onClick: () => navigation('/transactions'),
+      onClick: () => navigation('/transactions/requests'),
       active: !!useMatch('/transactions/*'),
       icon: <ArrowLeftRight size={20} />,
       children: menuTransaction,

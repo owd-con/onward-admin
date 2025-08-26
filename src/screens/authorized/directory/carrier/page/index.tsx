@@ -1,18 +1,23 @@
 import { useMemo } from 'react';
-import { FiPlus } from 'react-icons/fi';
+import { useNavigate } from "react-router-dom";
 
+import { CirclePlus }  from "lucide-react";
+import {PageHeader, PageBody} from "@/components/layout";
 import { Button, useEnigmaUI } from '@/components';
 import useTable from '@/services/table/hooks';
+
 import FormSection from '../component/form';
 import createTableConfig from '../component/table/config';
 
 const CarrierPage = () => {
+  const navigate = useNavigate();
   const { openModal, closeModal } = useEnigmaUI();
 
   const tableConfig = useMemo(() => {
     return createTableConfig({
       onClick: (v) => {
-        console.log(v);
+        const value = v as { id: string | number };
+        navigate(`/directory/carrier/${value?.id}`);
       },
       onReload: () => {
         Table.boot();
@@ -37,21 +42,28 @@ const CarrierPage = () => {
   };
 
   return (
-    <div className="p-6 space-y-4 max-h-screen">
-      <div className="bg-white w-full p-4 rounded-lg flex place-items-center place-content-between">
-        {/* <div className="">User</div> */}
+    <div className="max-h-screen">
+      <PageHeader title="Carrier">
         <Table.Tools downloadable>
-          <Button size="sm" variant="info" styleType="soft" className="hover:!text-white" onClick={handleOpen}>
-            <FiPlus />
+          <Button
+            size="sm"
+            variant="info"
+            styleType="soft"
+            className="hover:!text-white"
+            onClick={handleOpen}
+          >
+            <CirclePlus size={18} />
             Create
           </Button>
         </Table.Tools>
-      </div>
+      </PageHeader>
 
-      <div className="h-full w-full overflow-auto bg-white p-4 rounded-lg">
-        <Table.Render />
-        <Table.Pagination />
-      </div>
+      <PageBody>
+        <div className="card bg-base-100 card-border border-base-300 w-full">
+          <Table.Render />
+          <Table.Pagination />
+        </div>
+      </PageBody>
     </div>
   );
 };
