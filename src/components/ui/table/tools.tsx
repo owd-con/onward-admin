@@ -15,7 +15,7 @@ interface TableToolProps {
 }
 
 const TableTool: React.FC<TableToolProps> = ({ name, onSearch, children, downloadable = false, onDownload }) => {
-  const { textSearch, loading } = useSelector((state: RootState) => state?.table?.data[name]);
+  const { textSearch, loading } = useSelector((state: RootState) => state?.table?.data[name]) ?? {};
 
   const [searchTerm, setSearchTerm] = React.useState('');
 
