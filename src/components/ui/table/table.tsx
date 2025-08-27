@@ -1,50 +1,25 @@
-import clsx from "clsx";
-import type { TableProps } from "./types";
-import { Pagination } from "@/components";
-import { Fragment } from "react";
+import { Pagination } from '@/components';
+import clsx from 'clsx';
+import type { TableProps } from './types';
 
-export const Table = <T,>({
-  columns,
-  data,
-  total,
-  loading,
-  page,
-  pageSize,
-  onPageChange,
-  onSort,
-  sort,
-  className,
-}: TableProps<T>) => {
-  const totalPages = Math.ceil(total / pageSize);
-
+export const Table = <T,>({ columns, data, total, loading, page, pageSize, onPageChange, onSort, sort, className }: TableProps<T>) => {
   return (
-    <div className={clsx("w-full overflow-x-auto", className)}>
+    <div className={clsx('w-full overflow-x-auto', className)}>
       <table className="table table-zebra table-pin-rows table-pin-cols min-w-full">
         <thead className="bg-base-200 sticky top-0 z-10">
           <tr>
             {columns.map((col, i) => (
               <th
                 key={i}
-                className={clsx("text-sm font-semibold", col.headerClassName)}
+                className={clsx('text-sm font-semibold', col.headerClass)}
                 onClick={() => {
                   if (!col.sortable || !onSort) return;
-                  const direction =
-                    sort?.accessor === col.accessor && sort?.direction === "asc"
-                      ? "desc"
-                      : "asc";
+                  const direction = sort?.accessor === col.accessor && sort?.direction === 'asc' ? 'desc' : 'asc';
                   onSort(col.accessor, direction);
                 }}
               >
                 {col.label}
-                {col.sortable && (
-                  <span className="ml-1">
-                    {sort?.accessor === col.accessor
-                      ? sort.direction === "asc"
-                        ? "▲"
-                        : "▼"
-                      : "⇅"}
-                  </span>
-                )}
+                {col.sortable && <span className="ml-1">{sort?.accessor === col.accessor ? (sort.direction === 'asc' ? '▲' : '▼') : '⇅'}</span>}
               </th>
             ))}
           </tr>
@@ -66,8 +41,8 @@ export const Table = <T,>({
             data.map((row, i) => (
               <tr key={i}>
                 {columns.map((col, j) => (
-                  <td key={j} className={clsx("text-sm", col.cellClassName)}>
-                    {col.render ? col.render(row) : `${row[col.accessor]}`}
+                  <td key={j} className={clsx('text-sm', col.class)}>
+                    {col.render ? col.render(row) : String(row[col.accessor as keyof T] ?? '')}
                   </td>
                 ))}
               </tr>
@@ -78,14 +53,9 @@ export const Table = <T,>({
 
       <div className="flex items-center justify-between mt-4 px-2 text-sm">
         <div>
-          Showing {(page - 1) * pageSize + 1} -{" "}
-          {Math.min(page * pageSize, total)} of {total}
+          Showing {(page - 1) * pageSize + 1} - {Math.min(page * pageSize, total)} of {total}
         </div>
-        <Pagination
-          currentPage={page}
-          totalPages={total}
-          onChange={onPageChange}
-        />
+        <Pagination currentPage={page} totalPages={total} onChange={onPageChange} />
       </div>
     </div>
   );
