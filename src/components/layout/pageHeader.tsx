@@ -3,7 +3,7 @@ import React from "react";
 interface PageHeaderProps {
   className?: string;
   title?: string;
-  children: React.ReactNode;
+  children?: React.ReactNode;
 }
 
 const PageHeader: React.FC<PageHeaderProps> = ({ title = "", className = "", children }) => {

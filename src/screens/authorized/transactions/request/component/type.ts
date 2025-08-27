@@ -28,6 +28,7 @@ export interface RequestData {
   associated_services?: any;
 
   status: "submmited" | "offered" | "accepted" | "rejected" | "closed";
+  total_offers: number;
   is_shipper_accepted: boolean;
   is_carrier_accepted: boolean;
   by_units: boolean;

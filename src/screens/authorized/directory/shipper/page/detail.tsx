@@ -32,14 +32,14 @@ const DetailPage = () => {
           <Actions data={data} onRefresh={() => id && showCompanies(id)} />
         </PageHeader>
         <PageBody>
-            <div className="card bg-base-100 card-border border-base-300 w-full pr-3 pl-3">
-                <div className="grid md:grid-cols-2 md:gap-3 ">
-                    <DetailShipper data={data} />
-                    <DetailOwnerUser data={data} />
-                </div>
-
-                <DetailDocument data={data} />
+          <div className="card bg-base-100 card-border border-base-300 w-full pr-3 pl-3">
+            <div className="grid md:grid-cols-2 md:gap-3 ">
+              <DetailShipper data={data} />
+              <DetailOwnerUser data={data} />
             </div>
+
+            <DetailDocument data={data} />
+          </div>
         </PageBody>
     </div>
   )
