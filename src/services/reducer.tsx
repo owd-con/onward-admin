@@ -8,8 +8,10 @@ import { bankApi } from './bank/api';
 import { categoriesApi } from './categories/api';
 import { companiesApi } from './companies/api';
 import { profileApi } from './profile/api';
+import { receivableApi } from './receivable/api';
 import { requestApi } from './request/api';
 import { ordersApi } from './orders/api';
+import { paymentApi } from './payment/api';
 import { permissionApi } from './permission/api';
 import { serviceApi } from './service/api';
 import { subscribeApi } from './subscribe/api';
@@ -27,8 +29,10 @@ const apiReducers = {
   [usersApi.reducerPath]: usersApi.reducer,
   [profileApi.reducerPath]: profileApi.reducer,
   [tableApi.reducerPath]: tableApi.reducer,
+  [receivableApi.reducerPath]: receivableApi.reducer,
   [requestApi.reducerPath]: requestApi.reducer,
   [ordersApi.reducerPath]: ordersApi.reducer,
+  [paymentApi.reducerPath]: paymentApi.reducer,
   [usergroupApi.reducerPath]: usergroupApi.reducer,
   [subscribeApi.reducerPath]: subscribeApi.reducer,
   [areaApi.reducerPath]: areaApi.reducer,

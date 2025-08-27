@@ -57,14 +57,14 @@ const AuthorizedRouter = () => {
     },
     {
       label: 'Invoices',
-      onClick: () => navigation('/invoices'),
-      active: !!useMatch('/invoices'),
+      onClick: () => navigation('/transactions/invoices'),
+      active: !!useMatch('/transactions/invoices'),
       icon: <Banknote size={18} />,
     },
     {
       label: 'Payment History',
-      onClick: () => navigation('/payments'),
-      active: !!useMatch('/payments'),
+      onClick: () => navigation('/transactions/payments'),
+      active: !!useMatch('/transactions/payments'),
       icon: <BanknoteArrowDown size={18} />,
     },
   ];

@@ -67,9 +67,16 @@ function TableRender<T>({ name, columns, onSorted, onRowClick }: TableRenderProp
   const Td = ({ field, column, data }: { field: string; column: any; data: T }) => {
     const className = column?.class ?? '';
 
+    // Jika ada flag noRowClick, kita stopPropagation
+    const handleClick = (e: React.MouseEvent) => {
+      if (column?.noRowClick) {
+        e.stopPropagation();
+      }
+    };
+
     if (column?.component && React.isValidElement(column.component(data))) {
       return (
-        <td className={`px-4 py-2 text-sm ${className}`} style={{ width: column?.width }}>
+        <td className={`px-4 py-2 text-sm ${className}`} style={{ width: column?.width }} onClick={handleClick}>
           {column.component(data)}
         </td>
       );
@@ -78,7 +85,7 @@ function TableRender<T>({ name, columns, onSorted, onRowClick }: TableRenderProp
     const value = column?.format_number ? currencyFormat((data as any)[field] || 0) : (data as any)[field];
 
     return (
-      <td className={`px-4 py-2 text-sm ${className}`} style={{ width: column?.width }}>
+      <td className={`px-4 py-2 text-sm ${className}`} style={{ width: column?.width }} onClick={handleClick}>
         {value}
       </td>
     );
