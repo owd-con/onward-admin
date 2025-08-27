@@ -1,39 +1,30 @@
-import { useDispatch, useSelector } from "react-redux";
-import _ from "underscore";
+import { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import _ from 'underscore';
+import type { RootState } from '../reducer';
 
-import { useLazyDownloadTableDataQuery, useLazyGetTableDataQuery } from "./api";
-import {
-  initialized,
-  setFilter,
-  setLimit,
-  setPage,
-  setSearch,
-  setSorting,
-  setTable,
-} from "./slice";
+import TablePagination from '@/components/ui/table/pagination';
+import TableRender from '@/components/ui/table/render';
+import TableTool from '@/components/ui/table/tools';
+import TableWrapper from '@/components/ui/table/wrapper';
 
-import type { RootState } from "../reducer";
-import type { TableState } from "./const";
-import { useEffect } from "react";
-import TableWrapper from "../../components/ui/table/wrapper";
-import TableRender from "../../components/ui/table/render";
-import TablePagination from "../../components/ui/table/pagination";
-import TableTool from "../../components/ui/table/tools";
+import { useLazyDownloadTableDataQuery, useLazyGetTableDataQuery } from './api';
+import type { TableState } from './const';
+import { initialized, setFilter, setLimit, setLoading, setPage, setSearch, setSorting, setTable } from './slice';
 
 const useTable = (name: string, config: any) => {
   const dispatch = useDispatch();
-  const TableState = useSelector(
-    (state: RootState) => state?.table?.data[name]
-  );
+  const TableState = useSelector((state: RootState) => state?.table?.data[name]);
 
   const [triggerFetch] = useLazyGetTableDataQuery();
   const [triggerDownload] = useLazyDownloadTableDataQuery();
 
   const fetchData = async (state: TableState) => {
     try {
+      dispatch(setLoading({ name, loading: true }));
       const res = await triggerFetch({ url: state.url, table: state }).unwrap();
 
-      const isSuccess = res?.message === "success";
+      const isSuccess = res?.message === 'success';
       const data = isSuccess && Array.isArray(res?.data) ? res?.data : [];
       const total = isSuccess && res?.meta?.total;
       const isEmpty = data?.length === 0;
@@ -47,12 +38,13 @@ const useTable = (name: string, config: any) => {
             data,
             total,
             isEmpty,
+            loading: false,
           },
-        })
+        }),
       );
     } catch (err) {
       if (import.meta.env.DEV) {
-        console.error("error:", err);
+        console.error('error:', err);
       }
 
       dispatch(
@@ -63,8 +55,9 @@ const useTable = (name: string, config: any) => {
             data: [],
             total: 0,
             isEmpty: true,
+            loading: false,
           },
-        })
+        }),
       );
     }
   };
@@ -123,7 +116,7 @@ const useTable = (name: string, config: any) => {
 
     let newFilter: Record<string, any> = { ...(TableState.filter || {}) };
 
-    if (typeof field === "object") {
+    if (typeof field === 'object') {
       // bulk update
       newFilter = { ...newFilter, ...field };
     } else {
@@ -136,7 +129,7 @@ const useTable = (name: string, config: any) => {
         name,
         field, // bisa string atau object
         value,
-      })
+      }),
     );
 
     updateAndFetch({ filter: newFilter, page: 1 });
@@ -152,37 +145,15 @@ const useTable = (name: string, config: any) => {
 
     return (
       <TableWrapper>
-        <TableRender
-          name={name}
-          columns={config?.columns}
-          onSorted={onSorted}
-          onRowClick={config?.onRowClick}
-        />
+        <TableRender name={name} columns={config?.columns} onSorted={onSorted} onRowClick={config?.onRowClick} />
       </TableWrapper>
     );
   };
 
-  const Pagination = () => (
-    <TablePagination
-      name={name}
-      onChangePage={onPageChange}
-      onChangeLimit={onLimitChange}
-    />
-  );
+  const Pagination = () => <TablePagination name={name} onChangePage={onPageChange} onChangeLimit={onLimitChange} />;
 
-  const Tools = ({
-    children,
-    downloadable,
-  }: {
-    children?: React.ReactNode;
-    downloadable?: boolean;
-  }) => (
-    <TableTool
-      name={name}
-      onSearch={onSearched}
-      downloadable={downloadable}
-      onDownload={onDownload}
-    >
+  const Tools = ({ children, downloadable }: { children?: React.ReactNode; downloadable?: boolean }) => (
+    <TableTool name={name} onSearch={onSearched} downloadable={downloadable} onDownload={onDownload}>
       {children}
     </TableTool>
   );
