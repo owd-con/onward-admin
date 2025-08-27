@@ -84,8 +84,8 @@ const AuthorizedRouter = () => {
     },
     {
       label: 'Verifications',
-      onClick: () => navigation('/actions/verifications'),
-      active: !!useMatch('/actions/verifications'),
+      onClick: () => navigation('/actions/verification'),
+      active: !!useMatch('/actions/verification'),
       icon: <ShieldCheck size={18} />,
     },
   ];

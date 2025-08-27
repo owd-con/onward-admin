@@ -5,12 +5,11 @@ import {
   Divider,
   Input,
   Modal,
-  Select,
 } from "@/components";
 import { useRefund } from "@/services/refund/hooks";
 
 import type { RootState } from "@/services/store";
-import { RefundData } from "../type";
+import type { RefundData } from "../type";
 
 interface FormSectionProps {
   data?: RefundData;
