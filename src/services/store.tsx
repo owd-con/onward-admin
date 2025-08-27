@@ -15,6 +15,7 @@ import { requestApi } from './request/api';
 import { paymentApi } from './payment/api';
 import { ordersApi } from './orders/api';
 import { permissionApi } from './permission/api';
+import { pricingApi } from './pricing/api';
 import { serviceApi } from './service/api';
 import { subscribeApi } from './subscribe/api';
 import { tableApi } from './table/api';
@@ -47,7 +48,8 @@ const apiMiddleware: Middleware[] = [
   serviceApi.middleware,
   categoriesApi.middleware,
   bankApi.middleware,
-  permissionApi.middleware
+  permissionApi.middleware,
+  pricingApi.middleware,
 ];
 
 const store = configureStore({

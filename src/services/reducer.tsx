@@ -13,6 +13,7 @@ import { requestApi } from './request/api';
 import { ordersApi } from './orders/api';
 import { paymentApi } from './payment/api';
 import { permissionApi } from './permission/api';
+import { pricingApi } from './pricing/api';
 import { serviceApi } from './service/api';
 import { subscribeApi } from './subscribe/api';
 import { tableApi } from './table/api';
@@ -42,6 +43,7 @@ const apiReducers = {
   [categoriesApi.reducerPath]: categoriesApi.reducer,
   [bankApi.reducerPath]: bankApi.reducer,
   [permissionApi.reducerPath]: permissionApi.reducer,
+  [pricingApi.reducerPath]: pricingApi.reducer
 };
 
 const sliceReducers = {
