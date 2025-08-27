@@ -1,11 +1,11 @@
-import { useMemo } from "react";
-import { useNavigate } from "react-router-dom";
+import { useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
 
-import useTable from "@/services/table/hooks";
-import {PageHeader, PageBody} from "@/components/layout";
+import { PageBody, PageHeader } from '@/components/layout';
+import useTable from '@/services/table/hooks';
 
-import createTableConfig from "../component/table/config";
-import TableFilter from "../component/table/filter";
+import createTableConfig from '../component/table/config';
+import TableFilter from '../component/table/filter';
 
 const OrderPage = () => {
   const navigate = useNavigate();
@@ -22,7 +22,7 @@ const OrderPage = () => {
     });
   }, []);
 
-  const Table = useTable("orders", tableConfig);
+  const Table = useTable('orders', tableConfig);
 
   return (
     <div className="max-h-screen">

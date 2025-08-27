@@ -1,83 +1,60 @@
-import { useState } from "react";
-import { IoFunnel } from "react-icons/io5";
+import { useEffect, useMemo, useState } from 'react';
 
-import { type TypeOptions, defaultTypeOptions, SubtypeOptions} from "./type";
+import { Select } from '@/components';
+import TableFilters from '@/components/ui/table/filter';
 
+import { defaultTypeOptions, SubtypeOptions } from './type';
 
-import {
-  Button,
-  Dropdown,
-  Select,
-} from "@/components";
+// TableFilter props: accept any filter shape
+type CommonFilters = {
+  subtype?: string;
+  type?: string;
+};
 
 interface TableFilterProps {
-  typeOptions?: TypeOptions;
   table: {
-    boot(): unknown;
-    filter: (params: { type: string, subtype: string }) => void;
+    filter: (params: Partial<CommonFilters>) => void;
+    State: {
+      loading: boolean;
+      filter: Partial<CommonFilters>;
+    };
   };
 }
 
-const TableFilter = ({
-  table,
-  typeOptions = defaultTypeOptions,
-}: TableFilterProps) => {
-  const [type, setType] = useState<string>("");
-  const [subtype, setSubtype] = useState<string>("");
+const TableFilter: React.FC<TableFilterProps> = ({ table }) => {
+  const current = table.State?.filter ?? {};
+  const [type, setType] = useState<string>('');
+  const [subtype, setSubtype] = useState<string>('');
+
+  useEffect(() => {
+    setType(current.type ?? '');
+    setSubtype(current.subtype ?? '');
+  }, [current.type, current.subtype]);
 
   const handleClear = () => {
-    setType("");
-    setSubtype("");
+    setType('');
+    setSubtype('');
+    table.filter({ type: '', subtype: '' });
   };
 
   const handleFilter = () => {
     table.filter({ type, subtype });
   };
 
+  const isDirty = useMemo(() => {
+    return (subtype || '') !== (current.subtype || '') || (type || '') !== (current.type || '');
+  }, [subtype, type, current]);
+
+  const anyActive = !!(current.subtype || current.type);
+
   return (
-    <div>
-      <Dropdown
-        position="end"
-        trigger={
-          <Button size="sm" styleType="soft">
-            <IoFunnel />
-          </Button>
-        }
-        contentClassName="w-md p-4"
-      >
-        <div>
-          <div className="flex place-items-center place-content-between mb-3">
-            <div className="font-semibold">Filter</div>
-            <div className="gap-2 flex place-items-center">
-              <Button size="sm" styleType="soft" onClick={handleClear}>
-                Clear
-              </Button>
-              <Button variant="primary" size="sm" onClick={handleFilter}>
-                Show
-              </Button>
-            </div>
-          </div>
+    <TableFilters isActive={anyActive} isDirty={isDirty} handleClear={handleClear} handleFilter={handleFilter}>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+        <Select label="Type" className="capitalize" options={defaultTypeOptions.data} value={type} onChange={(e) => setType(e?.target?.value)} />
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-            <Select
-              label="Type"
-              className="capitalize"
-              options={typeOptions.data}
-              value={type}
-              onChange={(e) => setType(e?.target?.value)}
-            />
-
-            <Select
-              label="Subtype"
-              className="capitalize"
-              options={SubtypeOptions}
-              value={subtype}
-              onChange={(e) => setSubtype(e?.target?.value)}
-            />
-          </div>
-        </div>
-      </Dropdown>
-    </div>
+        <Select label="Subtype" className="capitalize" options={SubtypeOptions} value={subtype} onChange={(e) => setSubtype(e?.target?.value)} />
+      </div>
+    </TableFilters>
   );
 };
 

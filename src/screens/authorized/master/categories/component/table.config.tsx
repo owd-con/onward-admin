@@ -1,68 +1,41 @@
-import config from "@/services/table/const";
-import TableActions from "./table.action";
-import type { CategoryData } from "./type";
+import config from '@/services/table/const';
+import TableActions from './table.action';
+import type { CategoryData } from './type';
 
-const createTableConfig = ({
-  onReload,
-  filter = {},
-}: {
-  onReload: () => void;
-  filter?: Record<string, unknown>;
-}) => ({
+const createTableConfig = ({ onReload, filter = {} }: { onReload: () => void; filter?: Record<string, unknown> }) => ({
   ...config,
-  url: "/services/category",
+  url: '/services/category',
   filter,
+  sorting: 'hs_code',
   columns: {
-    parent_id: {
-      title: "Parent",
+    hs_level: {
+      title: 'HS Level',
       sortable: true,
-      component: (row: { parent: any }) => (
-        <div className="text-sm font-normal tracking-wide capitalize">
-          {row?.parent?.hs_code || '-'}
-        </div>
-      ),
+      component: (row: { hs_level: string }) => <div className="text-sm font-normal tracking-wide capitalize">{row?.hs_level || '-'}</div>,
     },
     hs_code: {
-      title: "Code",
+      title: 'HS Code',
       sortable: true,
-      component: (row: { hs_code: string }) => (
-        <div className="text-sm font-normal tracking-wide capitalize">
-          {row?.hs_code || '-'}
-        </div>
-      ),
+      component: (row: { hs_code: string }) => <div className="text-sm font-normal tracking-wide capitalize">{row?.hs_code || '-'}</div>,
     },
     name_id: {
-      title: "Name ID",
+      title: 'Name ID',
       sortable: true,
-      component: (row: { name_id: string }) => (
-        <div className="text-sm font-normal tracking-wide capitalize flex flex-row">
-          {row?.name_id || '-'}
-        </div>
-      ),
+      component: (row: { name_id: string }) => <div className="text-sm font-normal tracking-wide capitalize flex flex-row">{row?.name_id || '-'}</div>,
     },
     name_en: {
-      title: "Name EN",
+      title: 'Name EN',
       sortable: true,
-      component: (row: { name_en: string, hs_code: string }) => (
-        <div className="text-sm font-normal tracking-wide capitalize flex flex-row">
-          {row?.name_en || '-'}
-        </div>
-      ),
+      component: (row: { name_en: string; hs_code: string }) => <div className="text-sm font-normal tracking-wide capitalize flex flex-row">{row?.name_en || '-'}</div>,
     },
-    hs_level: {
-      title: "Level",
+    parent_id: {
+      title: 'Parent',
       sortable: true,
-      component: (row: { hs_level: string }) => (
-        <div className="text-sm font-normal tracking-wide capitalize">
-          {row?.hs_level || "-"}
-        </div>
-      ),
+      component: (row: { parent: any }) => <div className="text-sm font-normal tracking-wide capitalize">{row?.parent?.hs_code || '-'}</div>,
     },
     action: {
       width: 50,
-      component: (row: CategoryData) => (
-        <TableActions row={row} reload={onReload} />
-      ),
+      component: (row: CategoryData) => <TableActions row={row} reload={onReload} />,
     },
   },
 });
