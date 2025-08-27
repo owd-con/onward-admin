@@ -4,7 +4,7 @@ import type { RequestData } from "../type";
 import { dateFormat } from "@/utils/common";
 
 const getStatusBadge = (status: string) => {
-  const normalized = status.toLowerCase();
+const normalized = status.toLowerCase();
   switch (normalized) {
     case "submitted":
       return "badge-info";
