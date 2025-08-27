@@ -11,7 +11,9 @@ import { categoriesApi } from './categories/api';
 import { companiesApi } from './companies/api';
 import { profileApi } from './profile/api';
 import { receivableApi } from './receivable/api';
+import { refundApi } from './refund/api';
 import { requestApi } from './request/api';
+import { payableApi } from './payable/api';
 import { paymentApi } from './payment/api';
 import { ordersApi } from './orders/api';
 import { permissionApi } from './permission/api';
@@ -37,8 +39,10 @@ const apiMiddleware: Middleware[] = [
   profileApi.middleware,
   tableApi.middleware,
   receivableApi.middleware,
+  refundApi.middleware,
   requestApi.middleware,
   ordersApi.middleware,
+  payableApi.middleware,
   paymentApi.middleware,
   usergroupApi.middleware,
   subscribeApi.middleware,

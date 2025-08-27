@@ -8,8 +8,6 @@ import createTableConfig from '../component/table/config';
 import TableFilter from '../component/table/filter';
 
 const InvoicePage = () => {
-  const navigate = useNavigate();
-
   const tableConfig = useMemo(() => {
     return createTableConfig({
       onReload: () => {

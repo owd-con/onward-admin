@@ -26,8 +26,6 @@ const TableActions = ({ row, reload }: TableActionsProps) => {
     });
   };
 
-  console.log(row?.bank)
-
   if (row?.bank !== undefined) return;
 
   return (

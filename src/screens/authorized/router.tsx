@@ -72,20 +72,20 @@ const AuthorizedRouter = () => {
   const menuAction: MenuItem[] = [
     {
       label: 'Payable',
-      onClick: () => navigation('/action/payments'),
-      active: !!useMatch('/action/payments'),
+      onClick: () => navigation('/actions/payable'),
+      active: !!useMatch('/actions/payable'),
       icon: <BanknoteArrowUp size={18} />,
     },
     {
       label: 'Refunds',
-      onClick: () => navigation('/action/refunds'),
-      active: !!useMatch('/action/refunds'),
+      onClick: () => navigation('/actions/refund'),
+      active: !!useMatch('/actions/refund'),
       icon: <BanknoteX size={18} />,
     },
     {
       label: 'Verifications',
-      onClick: () => navigation('/action/verifications'),
-      active: !!useMatch('/action/verifications'),
+      onClick: () => navigation('/actions/verifications'),
+      active: !!useMatch('/actions/verifications'),
       icon: <ShieldCheck size={18} />,
     },
   ];
@@ -173,7 +173,7 @@ const AuthorizedRouter = () => {
     },
     {
       label: 'Need Action',
-      onClick: () => navigation('/actions'),
+      onClick: () => navigation('/actions/payable'),
       active: !!useMatch('/actions/*'),
       icon: <BellRing size={20} />,
       children: menuAction,

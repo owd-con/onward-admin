@@ -65,7 +65,6 @@ const createTableConfig = ({
     },
     schedule_date: {
       title: "Invoice Date",
-      alias: 'customer.id',
       sortable: true,
       component: (row: { schedule_date: any }) => (
         <div className="text-sm font-normal tracking-wide capitalize">
@@ -75,7 +74,6 @@ const createTableConfig = ({
     },
     due_date: {
       title: "Due Date",
-      alias: 'customer.id',
       sortable: true,
       component: (row: { due_date: any }) => (
         <div className="text-sm font-normal tracking-wide capitalize">
