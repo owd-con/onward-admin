@@ -9,10 +9,11 @@ import { authApi } from './auth/api';
 import { bankApi } from './bank/api';
 import { categoriesApi } from './categories/api';
 import { companiesApi } from './companies/api';
-import { profileApi } from './profile/api';
-import { requestApi } from './request/api';
 import { ordersApi } from './orders/api';
 import { permissionApi } from './permission/api';
+import { profileApi } from './profile/api';
+import { requestApi } from './request/api';
+import { selectApi } from './select/api';
 import { serviceApi } from './service/api';
 import { subscribeApi } from './subscribe/api';
 import { tableApi } from './table/api';
@@ -22,7 +23,7 @@ import { usersApi } from './users/api';
 const persistConfig = {
   key: 'root',
   storage,
-  blacklist: ['_persist', 'authApi', 'usersApi', 'profileApi', 'tableApi', 'usergroupApi'],
+  blacklist: ['_persist', 'authApi', 'usersApi', 'profileApi', 'tableApi', 'usergroupApi', 'selectApi'],
   debug: true,
 };
 
@@ -43,7 +44,8 @@ const apiMiddleware: Middleware[] = [
   serviceApi.middleware,
   categoriesApi.middleware,
   bankApi.middleware,
-  permissionApi.middleware
+  permissionApi.middleware,
+  selectApi.middleware,
 ];
 
 const store = configureStore({

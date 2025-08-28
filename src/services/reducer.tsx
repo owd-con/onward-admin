@@ -7,10 +7,11 @@ import { authApi } from './auth/api';
 import { bankApi } from './bank/api';
 import { categoriesApi } from './categories/api';
 import { companiesApi } from './companies/api';
-import { profileApi } from './profile/api';
-import { requestApi } from './request/api';
 import { ordersApi } from './orders/api';
 import { permissionApi } from './permission/api';
+import { profileApi } from './profile/api';
+import { requestApi } from './request/api';
+import { selectApi } from './select/api';
 import { serviceApi } from './service/api';
 import { subscribeApi } from './subscribe/api';
 import { tableApi } from './table/api';
@@ -19,6 +20,7 @@ import { usersApi } from './users/api';
 
 import { authReducer } from './auth/slice';
 import { formReducer } from './form/slice';
+import { selectReducer } from './select/slice';
 import { tableReducer } from './table/slice';
 
 // gabungkan semua API slice reducers
@@ -38,6 +40,7 @@ const apiReducers = {
   [categoriesApi.reducerPath]: categoriesApi.reducer,
   [bankApi.reducerPath]: bankApi.reducer,
   [permissionApi.reducerPath]: permissionApi.reducer,
+  [selectApi.reducerPath]: selectApi.reducer,
 };
 
 const sliceReducers = {
@@ -45,6 +48,7 @@ const sliceReducers = {
   auth: authReducer,
   table: tableReducer,
   chat: chatReducer,
+  select: selectReducer,
 };
 
 // gabungkan semua reducer
