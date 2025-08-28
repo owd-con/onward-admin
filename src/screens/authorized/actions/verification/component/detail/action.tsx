@@ -1,10 +1,10 @@
 import { Button, useEnigmaUI } from "@/components";
 import { FaCheck } from "react-icons/fa";
-import type { CarrierData } from "../type";
+import type { CompanyData } from "../type";
 import VerifyForm from "../form/verify";
 
 interface ActionsProps {
-  data?: CarrierData; // Replace 'any' with a more specific type if available
+  data?: CompanyData; // Replace 'any' with a more specific type if available
   onRefresh?: () => void;
 }
 
