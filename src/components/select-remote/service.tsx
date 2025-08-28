@@ -88,7 +88,7 @@ const ServiceSelect: React.FC<ServiceSelectProps> = ({
 
         if (Array.isArray(raw)) {
         const mapped = raw.map((item: any) => ({
-            label: item.name,
+            label: item.alias_name,
             value: item,
         }));
 

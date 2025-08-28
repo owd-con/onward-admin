@@ -5,6 +5,9 @@ export const areaApi = createApi({
   reducerPath: "areaApi",
   baseQuery,
   endpoints: (builder) => ({
+    findArea: builder.query({
+      query: (params) => ({ url: "/location/area/find", method: "GET", params }),
+    }),
     getArea: builder.query({
       query: (params) => ({ url: "/location/area", method: "GET", params }),
     }),
@@ -25,6 +28,7 @@ export const areaApi = createApi({
 
 // export hooks RTK Query
 export const {
+  useLazyFindAreaQuery,
   useLazyGetAreaQuery,
   useLazyShowAreaQuery,
   useCreateAreaMutation,

@@ -8,8 +8,13 @@ import { bankApi } from './bank/api';
 import { categoriesApi } from './categories/api';
 import { companiesApi } from './companies/api';
 import { ordersApi } from './orders/api';
+import { payableApi } from './payable/api';
+import { paymentApi } from './payment/api';
 import { permissionApi } from './permission/api';
+import { pricingApi } from './pricing/api';
 import { profileApi } from './profile/api';
+import { receivableApi } from './receivable/api';
+import { refundApi } from './refund/api';
 import { requestApi } from './request/api';
 import { selectApi } from './select/api';
 import { serviceApi } from './service/api';
@@ -29,8 +34,12 @@ const apiReducers = {
   [usersApi.reducerPath]: usersApi.reducer,
   [profileApi.reducerPath]: profileApi.reducer,
   [tableApi.reducerPath]: tableApi.reducer,
+  [receivableApi.reducerPath]: receivableApi.reducer,
+  [refundApi.reducerPath]: refundApi.reducer,
   [requestApi.reducerPath]: requestApi.reducer,
   [ordersApi.reducerPath]: ordersApi.reducer,
+  [payableApi.reducerPath]: payableApi.reducer,
+  [paymentApi.reducerPath]: paymentApi.reducer,
   [usergroupApi.reducerPath]: usergroupApi.reducer,
   [subscribeApi.reducerPath]: subscribeApi.reducer,
   [areaApi.reducerPath]: areaApi.reducer,
@@ -41,6 +50,7 @@ const apiReducers = {
   [bankApi.reducerPath]: bankApi.reducer,
   [permissionApi.reducerPath]: permissionApi.reducer,
   [selectApi.reducerPath]: selectApi.reducer,
+  [pricingApi.reducerPath]: pricingApi.reducer,
 };
 
 const sliceReducers = {
