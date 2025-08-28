@@ -52,7 +52,7 @@ function TableRender<T>({ name, columns, onSorted, onRowClick }: TableRenderProp
 
     return (
       <th
-        className={`cursor-pointer px-4 py-4 text-left text-sm font-semibold tracking-wide text-black uppercase select-none ${column.sortable ? 'sorting' : ''} ${
+        className={`cursor-pointer px-4 py-4 text-left text-sm font-semibold tracking-wide text-black uppercase select-none ${column.sortable ? 'sorting pr-6' : ''} ${
           sorting.field === field || sorting.field === column?.alias ? 'sorting_' + sorting.sort : ''
         } ${className}`}
         style={{ width: column?.width }}
@@ -117,7 +117,7 @@ function TableRender<T>({ name, columns, onSorted, onRowClick }: TableRenderProp
           </thead>
           <tbody>
             {rows.map((row, rowIndex) => (
-              <tr className="hover:!text-primary text-xs font-medium tracking-wide uppercase hover:cursor-pointer" key={rowIndex} onClick={() => onRowClick?.(row)}>
+              <tr className="hover:cursor-pointer" key={rowIndex} onClick={() => onRowClick?.(row)}>
                 {Object.keys(columns).map((key) => (
                   <Td key={key} field={key} column={columns[key]} data={row} />
                 ))}

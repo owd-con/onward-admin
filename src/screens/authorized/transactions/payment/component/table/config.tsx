@@ -1,101 +1,78 @@
-import config from "@/services/table/const";
-import type { PaymentData } from "../type";
-import { currencyFormat, dateFormat } from "@/utils/common";
-import TableActions from "./action";
-import CopyLink from "./copylink";
+import config from '@/services/table/const';
+import { currencyFormat, dateFormat } from '@/utils/common';
+import type { PaymentData } from '../type';
+import TableActions from './action';
+import CopyLink from './copylink';
 
 const getStatusBadge = (status: string) => {
   const normalized = status.toLowerCase();
   switch (normalized) {
-    case "unpaid":
-      return "badge-info";
-    case "active":
-      return "badge-warning";
-    case "settlement":
-      return "badge-success";
+    case 'unpaid':
+      return 'badge-info';
+    case 'active':
+      return 'badge-warning';
+    case 'settlement':
+      return 'badge-success';
     default:
-      return "badge-error";
+      return 'badge-error';
   }
 };
 
 const createTableConfig = ({
   onReload,
   filter = {
-    order_by: '-created_at'
+    order_by: '-created_at',
   },
 }: {
   onReload: () => void;
   filter?: Record<string, unknown>;
 }) => ({
   ...config,
-  url: "/payment",
+  url: '/payment',
   filter,
   columns: {
+    ref_type: {
+      title: 'Ref Type',
+      sortable: true,
+      component: (row: { ref_type: string }) => <div className="text-sm font-normal tracking-wide capitalize">{row?.ref_type || '-'}</div>,
+    },
     ref_code: {
       alias: 'created_at',
-      title: "Code",
+      title: 'Code',
       sortable: true,
-      component: (row: { ref_code: string}) => (
-        <div className="text-sm font-normal tracking-wide capitalize">
-          {row?.ref_code || '-'}
-        </div>
-      ),
-    },
-    ref_type: {
-      title: "Ref Type",
-      sortable: true,
-      component: (row: { ref_type: string }) => (
-        <div className="text-sm font-normal tracking-wide capitalize">
-          {row?.ref_type || '-'}
-        </div>
-      ),
+      component: (row: { ref_code: string }) => <div className="text-sm font-normal tracking-wide capitalize">{row?.ref_code || '-'}</div>,
     },
     bank: {
-      title: "Bank",
+      title: 'Bank',
       sortable: false,
-      component: (row: { bank: any }) => (
-        <div className="text-sm font-normal tracking-wide capitalize">
-          {row?.bank?.name || '-'}
-        </div>
-      ),
+      component: (row: { bank: any }) => <div className="text-sm font-normal tracking-wide capitalize">{row?.bank?.name || '-'}</div>,
     },
     metadata: {
-      title: "VA/LINK",
+      title: 'VA/LINK',
       sortable: false,
       component: (row: { metadata: any }) => (
-        <div className="text-sm font-normal tracking-wide capitalize">
-          {row?.metadata?.url ? (
-            <CopyLink row={row}/>
-          ): (
-            <span>{row?.metadata?.va_number || row?.metadata?.biller_code || '-'}</span>
-          )}
-        </div>
+        <div className="text-sm font-normal tracking-wide capitalize">{row?.metadata?.url ? <CopyLink row={row} /> : <span>{row?.metadata?.va_number || row?.metadata?.biller_code || '-'}</span>}</div>
       ),
     },
     amount: {
-      title: "Nominal",
+      title: 'Nominal',
       sortable: false,
-      component: (row: { amount: number }) => (
-        <div className="text-sm font-normal tracking-wide capitalize">
-          {currencyFormat(row?.amount)}
-        </div>
-      ),
+      headerClass: 'text-right',
+      component: (row: { amount: number }) => <div className="text-sm text-right font-normal tracking-wide capitalize">{currencyFormat(row?.amount)}</div>,
     },
     status: {
-      title: "Status",
+      title: 'Status',
       sortable: true,
-      headerClass: "!text-center ",
-      class: "!text-center",
+      headerClass: '!text-center ',
+      class: '!text-center',
       component: (row: { status: string }) => (
         <div className="flex justify-center">
-          <span className={`badge badge-sm ${getStatusBadge(row?.status)}`}>
-            {row?.status || "-"}
-          </span>
+          <span className={`badge badge-sm ${getStatusBadge(row?.status)}`}>{row?.status || '-'}</span>
         </div>
       ),
     },
     paid_at: {
-      title: "Paid At",
+      title: 'Paid At',
       sortable: true,
       component: (row: { paid_at: string }) => (
         <div className="text-xs font-normal tracking-wide capitalize">
@@ -104,7 +81,7 @@ const createTableConfig = ({
       ),
     },
     created_at: {
-      title: "Created At",
+      title: 'Created At',
       sortable: true,
       component: (row: { created_at: string }) => (
         <div className="text-xs font-normal tracking-wide capitalize">
@@ -115,9 +92,7 @@ const createTableConfig = ({
     action: {
       noRowClick: true,
       width: 50,
-      component: (row: PaymentData) => (
-        <TableActions row={row} reload={onReload} />
-      ),
+      component: (row: PaymentData) => <TableActions row={row} reload={onReload} />,
     },
   },
 });

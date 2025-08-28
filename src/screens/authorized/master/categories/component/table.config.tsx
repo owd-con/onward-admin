@@ -19,14 +19,14 @@ const createTableConfig = ({ onReload, filter = {} }: { onReload: () => void; fi
       component: (row: { hs_code: string }) => <div className="text-sm font-normal tracking-wide capitalize">{row?.hs_code || '-'}</div>,
     },
     name_id: {
-      title: 'Name ID',
+      title: 'Name ID / EN',
       sortable: true,
-      component: (row: { name_id: string }) => <div className="text-sm font-normal tracking-wide capitalize flex flex-row">{row?.name_id || '-'}</div>,
-    },
-    name_en: {
-      title: 'Name EN',
-      sortable: true,
-      component: (row: { name_en: string; hs_code: string }) => <div className="text-sm font-normal tracking-wide capitalize flex flex-row">{row?.name_en || '-'}</div>,
+      component: (row: { name_id: string; name_en: string }) => (
+        <div className="text-sm font-normal tracking-wide capitalize">
+          {row?.name_id || '-'}
+          <span className="block text-xs text-gray-400">{row.name_en}</span>
+        </div>
+      ),
     },
     parent_id: {
       title: 'Parent',

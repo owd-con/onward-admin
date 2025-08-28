@@ -43,7 +43,7 @@ const TablePagination: React.FC<PaginationProps> = ({ name, onChangePage, onChan
   }, [name, StateLimit, StateTotal, StateCurrentPage]);
 
   return (
-    <div className="border-base-200 bg-base-100 mt-4 flex min-h-[62px] w-full flex-col items-center justify-between gap-4 border-t p-4 md:flex-row">
+    <div className="border-base-200 bg-base-100 flex min-h-[62px] w-full flex-col items-center justify-between gap-4 border-t p-4 md:flex-row">
       <div className="text-sm text-gray-500">
         Showing <span className="font-semibold">{range()}</span> of <span className="font-semibold">{StateTotal}</span> results
       </div>

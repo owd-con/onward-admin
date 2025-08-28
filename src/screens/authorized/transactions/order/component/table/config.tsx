@@ -1,38 +1,39 @@
-import config from "@/services/table/const";
-import TableActions from "./action";
-import type { OrderData } from "../type";
-import { currencyFormat, dateFormat } from "@/utils/common";
+import { modaIcon, statusBadge } from '@/components/utils';
+import config from '@/services/table/const';
+import { currencyFormat, dateFormat } from '@/utils/common';
+import { MdArrowForward } from 'react-icons/md';
+import type { OrderData } from '../type';
+import TableActions from './action';
 
 const getStatusBadge = (status: string) => {
   const normalized = status.toLowerCase();
   switch (normalized) {
-    case "new":
-      return "badge-default";
-    case "pending":
-      return "badge-default";
-    case "on_pickup":
-      return "badge-warning";
-    case "unpaid":
-      return "badge-warning";
-    case "on_delivery":
-      return "badge-info";
-    case "partial_paid":
-      return "badge-info";
-    case "delivered":
-      return "badge-success";
-    case "paid":
-      return "badge-success";
+    case 'new':
+      return 'badge-default';
+    case 'pending':
+      return 'badge-default';
+    case 'on_pickup':
+      return 'badge-warning';
+    case 'unpaid':
+      return 'badge-warning';
+    case 'on_delivery':
+      return 'badge-info';
+    case 'partial_paid':
+      return 'badge-info';
+    case 'delivered':
+      return 'badge-success';
+    case 'paid':
+      return 'badge-success';
     default:
-      return "badge-error";
+      return 'badge-error';
   }
 };
-
 
 const createTableConfig = ({
   onReload,
   onClick,
   filter = {
-    order_by: '-created_at'
+    order_by: '-created_at',
   },
 }: {
   onReload: () => void;
@@ -40,89 +41,107 @@ const createTableConfig = ({
   filter?: Record<string, unknown>;
 }) => ({
   ...config,
-  url: "/order",
+  url: '/order',
   filter,
   onRowClick: (v: unknown) => onClick(v),
   columns: {
     code: {
-      alias: 'created_at',
-      title: "Code",
+      title: '# Code',
       sortable: true,
-      component: (row: { code: string, schedule_at: any }) => (
-        <div className="text-sm font-normal tracking-wide capitalize flex flex-col">
-          <span className="font-semibold">{row?.code || '-'}</span>
-          <span className="text-xs">{dateFormat(row?.schedule_at, 'DD/MM/YYYY')}</span>
+      component: (row: { service: { name: string; mode: string }; code: string }) => (
+        <div className="flex items-center gap-3 leading-tight">
+          <div className="flex-shrink-0">{modaIcon(row.service?.mode)}</div>
+
+          <div className="text-xs font-normal tracking-wide capitalize">
+            <span className="font-semibold">{row?.code || '-'}</span>
+            <span className="block text-xs text-gray-500">{row?.service?.name || '-'}</span>
+          </div>
         </div>
       ),
     },
-    service: {
-      title: "Service",
+
+    carrier: {
+      title: 'Carrier',
       sortable: true,
-      component: (row: { service: any }) => (
-        <div className="text-sm font-normal tracking-wide capitalize">
-          {row?.service?.alias_name || '-'}
+      component: (row: { vendor: { name: string } }) => (
+        <div className="text-xs font-normal tracking-wide capitalize">
+          <span className="font-semibold">{row?.vendor?.name || '-'}</span>
         </div>
       ),
     },
-    origin: {
-      title: "Origin",
-      sortable: false,
-      component: (row: { origin: any }) => (
-        <div className="text-sm font-normal tracking-wide capitalize">
-          {row?.origin?.alias_name || "-"}
+
+    customer: {
+      title: 'Shipper',
+      sortable: true,
+      component: (row: { company: { name: string } }) => (
+        <div className="text-xs font-normal tracking-wide capitalize">
+          <span className="font-semibold">{row?.company?.name || '-'}</span>
         </div>
       ),
     },
-    destintion: {
-      title: "Destination",
+
+    route: {
+      title: 'Route',
       sortable: false,
-      component: (row: { destination: any }) => (
-        <div className="text-sm font-normal tracking-wide capitalize">
-          {row?.destination?.alias_name || "-"}
+      component: (row: { origin: any; destination: any; delivery_type: string }) => (
+        <div className="flex flex-col text-xs font-normal tracking-wide capitalize">
+          <div className="flex items-center gap-1 font-semibold">
+            <span className="truncate max-w-[120px]" title={row?.origin?.alias_name}>
+              {row?.origin?.name || '-'}
+            </span>
+            <MdArrowForward className="mx-1 text-base-content/50" />
+            <span className="truncate max-w-[120px]" title={row?.destination?.alias_name}>
+              {row?.destination?.name || '-'}
+            </span>
+          </div>
+          <span className="text-base-content/60">{row?.delivery_type || '-'}</span>
         </div>
       ),
+    },
+
+    shipping_date: {
+      title: 'ETD',
+      sortable: false,
+      component: (row: { shipping_date: string }) => (
+        <div className="text-xs font-normal tracking-wide capitalize">
+          <span>{dateFormat(row?.shipping_date, 'DD/MM/YYYY')}</span>
+        </div>
+      ),
+    },
+
+    eta_date: {
+      title: 'ETA',
+      sortable: false,
+      component: (row: { eta_date: string }) => (
+        <div className="text-xs font-normal tracking-wide capitalize">
+          <span>{dateFormat(row?.eta_date, 'DD/MM/YYYY')}</span>
+        </div>
+      ),
+    },
+
+    document_status: {
+      title: 'Status',
+      sortable: true,
+      headerClass: '!text-center ',
+      class: '!text-center',
+      component: (row: { document_status: string }) => <div className="flex justify-center capitalize">{statusBadge(row?.document_status)}</div>,
     },
     price: {
-      title: "Price",
+      title: 'Price',
       sortable: false,
-      component: (row: { total_charges: number }) => (
-        <div className="text-sm font-normal tracking-wide capitalize">
-          {currencyFormat(row?.total_charges)}
-        </div>
-      ),
-    },
-    document_status: {
-      title: "Status",
-      sortable: true,
-      headerClass: "!text-center ",
-      class: "!text-center",
-      component: (row: { document_status: string }) => (
-        <div className="flex justify-center">
-          <span className={`badge badge-sm ${getStatusBadge(row?.document_status)}`}>
-            {row?.document_status || "-"}
-          </span>
-        </div>
-      ),
+      component: (row: { total_charges: number }) => <div className="text-sm font-normal text-right tracking-wide capitalize">{currencyFormat(row?.total_charges)}</div>,
     },
     payment_status: {
-      title: "Payment",
+      title: 'Payment',
       sortable: true,
-      headerClass: "!text-center ",
-      class: "!text-center",
-      component: (row: { payment_status: string }) => (
-        <div className="flex justify-center">
-          <span className={`badge badge-sm ${getStatusBadge(row?.payment_status)}`}>
-            {row?.payment_status || "-"}
-          </span>
-        </div>
-      ),
+      headerClass: '!text-center ',
+      class: '!text-center',
+      component: (row: { payment_status: string }) => <div className="flex justify-center capitalize">{statusBadge(row?.payment_status)}</div>,
     },
     action: {
       noRowClick: true,
       width: 50,
-      component: (row: OrderData) => (
-        <TableActions row={row} reload={onReload} />
-      ),
+      component: (row: OrderData) => <TableActions row={row} reload={onReload} />,
     },
   },
 });

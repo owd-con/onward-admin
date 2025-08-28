@@ -1,14 +1,16 @@
-import config from "@/services/table/const";
-import { dateFormat } from "@/utils/common";
-import TableActions from "./action";
-import type { CarrierData } from "../type";
-import { CheckCircle, XCircle } from "lucide-react";
+import clsx from 'clsx';
+
+import config from '@/services/table/const';
+import { dateFormat } from '@/utils/common';
+
+import type { CarrierData } from '../type';
+import TableActions from './action';
 
 const createTableConfig = ({
   onReload,
   onClick,
   filter = {
-    type: 'carrier'
+    type: 'carrier',
   },
 }: {
   onReload: () => void;
@@ -16,120 +18,95 @@ const createTableConfig = ({
   filter?: Record<string, unknown>;
 }) => ({
   ...config,
-  url: "/companies",
+  url: '/companies',
   filter,
   onRowClick: (v: unknown) => onClick(v),
   columns: {
-    name: {
-      title: "Name",
-      sortable: true,
-      component: (row: { name: string, phone: string }) => (
-        <div className="text-sm font-normal tracking-wide flex flex-col">
-          <span className="font-semibold capitalize">{row?.name || "-"}</span>
-          <span className="text-xs">{row?.phone || "-"}</span>
-        </div>
-      ),
-    },
-
-    brand: {
-      title: "Brand",
-      sortable: true,
-      component: (row: { brand: string }) => (
-        <div className="text-sm font-normal tracking-wide capitalize">
-          {row?.brand || "-"}
-        </div>
-      ),
-    },
-
-    service_types: {
-      title: "Service Type",
+    logo: {
+      title: '',
       sortable: false,
-      component: (row: {service_types: [{name: string}] }) => (
-        <div className="text-xs font-normal tracking-wide normal-case flex flex-col">
-          {row?.service_types?.map((i) =>
-            <span>* {i?.name}</span>
-          )}
+      width: 60,
+      component: (row: any) => (
+        <div className="w-10 h-10 flex items-center justify-center rounded bg-base-200 text-base-content/70">
+          {row.logo ? <img src={row.logo} alt={row.name} className="w-10 h-10 object-contain rounded" /> : <span className="text-sm font-bold">{row.name?.[0] ?? '?'}</span>}
         </div>
       ),
+    },
+
+    name: {
+      title: 'Name / Brand',
+      sortable: true,
+      component: (row: any) => (
+        <div className="text-sm font-semibold">
+          {row.name || '-'}
+          {row.brand && <div className="text-xs text-base-content/60 font-normal truncate">{row.brand}</div>}
+        </div>
+      ),
+    },
+
+    owner: {
+      title: 'Owner',
+      sortable: false,
+      component: (row: any) => (
+        <div className="text-sm font-normal">
+          {row.owner_user?.display_name || '-'}
+          <div className="text-xs text-base-content/60 truncate">{row.owner_user?.email || ''}</div>
+        </div>
+      ),
+    },
+
+    contact: {
+      title: 'Phone',
+      sortable: false,
+      component: (row: any) => <div className="text-sm">{row.phone || '-'}</div>,
+    },
+
+    entities: {
+      title: 'Entity',
+      sortable: true,
+      component: (row: any) => <div className="text-sm">{row.entities || '-'}</div>,
     },
 
     industry: {
-      title: "Industry",
-      component: (row: { entities: string, industry: string }) => (
-        <div className="text-xs font-normal tracking-wide capitalize flex flex-col">
-          <span className="capitalize">{row?.industry} </span>
-          <span className="text-xs">{row?.entities ? `Badan Usaha ${row?.entities}`: ''}</span>
-        </div>
-      ),
-    },
-
-    address: {
-      title: "Address",
-      component: (row: { address: string, region: {alias_name: string} }) => (
-        <div className="text-sm font-normal tracking-wide normal-case flex flex-col">
-          <span className="font-semibold">{row?.address || "-"}</span>
-          <span className="text-xs">{row?.region?.alias_name || "-"}</span>
-        </div>
-      ),
-    },
-
-    top: {
-      title: "TOP",
-      headerClass: "!text-center",
-      class: "!text-center",
-      component: (row: { terms_of_payment: number }) => (
-        <div className="text-sm font-normal place-items-center tracking-wide capitalize">
-          {row?.terms_of_payment ? `${row?.terms_of_payment} Hari`: '-'}
-        </div>
-      ),
-    },
-
-    document: {
-      title: "Dokumen",
-      headerClass: "!text-center",
-      class: "!text-center",
-      component: (row: { files: any }) => (
-        <div className="flex justify-center items-center">
-          {row?.files?.ktp_sim ? <CheckCircle className="w-4 h-4 text-success"/> : <XCircle className="w-4 h-4 text-error"/>}
-        </div>
-      ),
-    },
-
-    is_verified: {
-      title: "Verified",
+      title: 'Industry',
       sortable: true,
-      headerClass: "!text-center",
-      class: "!text-center",
-      component: (row: { is_verified: boolean }) => (
-        <div className="flex justify-center items-center">
-          {row.is_verified ? (
-            <CheckCircle className="w-4 h-4 text-success" />
-          ) : (
-            <XCircle className="w-4 h-4 text-error" />
-          )}
+      component: (row: any) => <div className="text-sm">{row.industry || '-'}</div>,
+    },
+
+    region: {
+      title: 'Area',
+      sortable: false,
+      component: (row: any) => (
+        <div className="text-sm font-normal truncate max-w-[200px]" title={row.region?.alias_name || '-'}>
+          {row.region ? `${row.region.administrative_area?.regency ?? ''}${row.region.administrative_area?.province ? ', ' + row.region.administrative_area.province : ''}` : '-'}
         </div>
       ),
+    },
+
+    terms_of_payment: {
+      title: 'TOP',
+      sortable: true,
+      component: (row: any) => <div className="text-sm">{row.terms_of_payment ? `${row.terms_of_payment} days` : '-'}</div>,
+    },
+
+    verified: {
+      title: 'Verified',
+      sortable: true,
+      component: (row: any) => <span className={clsx('badge badge-sm', row.is_verified ? 'badge-success' : 'badge-ghost')}>{row.is_verified ? 'Verified' : 'Unverified'}</span>,
     },
 
     created_at: {
-      title: "Created At",
-      sortable: true,
-      headerClass: "!text-center",
-      class: "!text-center",
-      component: (row: { created_at: string, created_by: string }) => (
-        <div className="text-xs font-normal tracking-wide capitalize flex flex-col">
-          <span className="font-semibold">{row?.created_by}</span>
-          <span>{dateFormat(row?.created_at)}</span>
-
-        </div>
-      ),
+      title: 'Registered At',
+      sortable: false,
+      headerClass: '!text-center',
+      class: '!text-center',
+      component: (row: { created_at: string; created_by: string }) => <div className="text-xs font-normal tracking-wide capitalize flex flex-col">{dateFormat(row?.created_at)}</div>,
     },
+
     action: {
       width: 50,
       noRowClick: true,
-      component: (row: CarrierData) => (
-        <TableActions row={row} reload={onReload} />
-      ),
+      component: (row: CarrierData) => <TableActions row={row} reload={onReload} />,
     },
   },
 });

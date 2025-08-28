@@ -1,12 +1,12 @@
-import { useMemo } from "react";
-import { CirclePlus }  from "lucide-react";
-import useTable from "@/services/table/hooks";
-import { Button, useEnigmaUI } from "@/components";
-import {PageHeader, PageBody} from "@/components/layout";
+import { Button, useEnigmaUI } from '@/components';
+import { PageBody, PageHeader } from '@/components/layout';
+import useTable from '@/services/table/hooks';
+import { CirclePlus } from 'lucide-react';
+import { useMemo } from 'react';
 
-import createTableConfig from "../component/table.config";
-import FormSection from "../component/form";
-import TableFilter from "../component/table.filter";
+import FormSection from '../component/form';
+import createTableConfig from '../component/table.config';
+import TableFilter from '../component/table.filter';
 
 const ServicesPage = () => {
   const { openModal, closeModal } = useEnigmaUI();
@@ -19,11 +19,11 @@ const ServicesPage = () => {
     });
   }, []);
 
-  const Table = useTable("services", tableConfig);
+  const Table = useTable('services', tableConfig);
 
   const handleOpen = () => {
     openModal({
-      id: "create-services",
+      id: 'create-services',
       content: (
         <FormSection
           onClose={() => {
@@ -39,13 +39,7 @@ const ServicesPage = () => {
     <div className="max-h-screen">
       <PageHeader title="Services">
         <Table.Tools downloadable>
-          <Button
-            size="sm"
-            variant="info"
-            styleType="soft"
-            className="hover:!text-white"
-            onClick={handleOpen}
-          >
+          <Button size="sm" variant="info" styleType="soft" className="hover:!text-white" onClick={handleOpen}>
             <CirclePlus size={18} />
             Create
           </Button>
@@ -55,7 +49,7 @@ const ServicesPage = () => {
       </PageHeader>
 
       <PageBody>
-        <div className="card bg-base-100 card-border border-base-300 w-full">
+        <div className="card bg-base-100 card-border border-base-300 w-full h-full">
           <Table.Render />
           <Table.Pagination />
         </div>
