@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 
-import { Select } from '@/components';
+import SelectDropdown from '@/components/select-dropdown';
 import TableFilters from '@/components/ui/table/filter';
+import { paymentTypeOptions } from './type';
 
 // TableFilter props: accept any filter shape
 type CommonFilters = {
@@ -33,7 +34,7 @@ const TableFilter: React.FC<TableFilterProps> = ({ table }) => {
   };
 
   const handleFilter = () => {
-    table.filter({ payment_type });
+    table.filter({ payment_type: payment_type });
   };
 
   const isDirty = useMemo(() => {
@@ -45,20 +46,14 @@ const TableFilter: React.FC<TableFilterProps> = ({ table }) => {
   return (
     <TableFilters isActive={anyActive} isDirty={isDirty} handleClear={handleClear} handleFilter={handleFilter}>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-        <Select
-          label="Payment Type"
-          className="capitalize"
-          options={[
-            { label: 'Choose One', value: '', disabled: true },
-            { label: 'Manual Transfer', value: 'manual_transfer' },
-            { label: 'Bank Transfer', value: 'bank_transfer' },
-            { label: 'QRIS', value: 'qris' },
-            { label: 'Gopay', value: 'gopay' },
-            { label: 'shopeepay', value: 'shopeepay' },
-            { label: 'Mandiri Va', value: 'echannel' },
-          ]}
-          value={payment_type}
-          onChange={(e) => setPaymentType(e?.target?.value)}
+        <SelectDropdown<{ label: string; value: string }>
+          label="HS Level"
+          placeholder="Select HS Level"
+          value={paymentTypeOptions.find((opt) => opt.value === payment_type) ?? null}
+          onChange={(opt) => setPaymentType(opt.value)}
+          onClear={() => setPaymentType('')}
+          getLabel={(opt) => opt.label}
+          data={paymentTypeOptions}
         />
       </div>
     </TableFilters>

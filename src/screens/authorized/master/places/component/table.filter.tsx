@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 
-import { Select } from '@/components';
+import SelectDropdown from '@/components/select-dropdown';
 import TableFilters from '@/components/ui/table/filter';
 
-import { defaultTypeOptions, SubtypeOptions } from './type';
+import { placeSubtypeOptions, placeTypeOptions } from './type';
 
 // TableFilter props: accept any filter shape
 type CommonFilters = {
@@ -23,8 +23,9 @@ interface TableFilterProps {
 
 const TableFilter: React.FC<TableFilterProps> = ({ table }) => {
   const current = table.State?.filter ?? {};
-  const [type, setType] = useState<string>('');
-  const [subtype, setSubtype] = useState<string>('');
+
+  const [type, setType] = useState<string>(current.type || '');
+  const [subtype, setSubtype] = useState<string>(current.subtype || '');
 
   useEffect(() => {
     setType(current.type ?? '');
@@ -41,6 +42,18 @@ const TableFilter: React.FC<TableFilterProps> = ({ table }) => {
     table.filter({ type, subtype });
   };
 
+  const filteredSubtypes = useMemo(() => (type ? placeSubtypeOptions.filter((o) => o.type === type) : []), [type]);
+
+  // keep `subtype` valid when `type` changes
+  useEffect(() => {
+    if (!type) {
+      return;
+    }
+
+    const stillValid = placeSubtypeOptions.some((o) => o.value === subtype && o.type === type);
+    if (!stillValid) setSubtype('');
+  }, [type, subtype]);
+
   const isDirty = useMemo(() => {
     return (subtype || '') !== (current.subtype || '') || (type || '') !== (current.type || '');
   }, [subtype, type, current]);
@@ -50,9 +63,26 @@ const TableFilter: React.FC<TableFilterProps> = ({ table }) => {
   return (
     <TableFilters isActive={anyActive} isDirty={isDirty} handleClear={handleClear} handleFilter={handleFilter}>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-        <Select label="Type" className="capitalize" options={defaultTypeOptions.data} value={type} onChange={(e) => setType(e?.target?.value)} />
+        <SelectDropdown<{ label: string; value: string }>
+          label="Data Type"
+          placeholder="Filter by type"
+          value={placeTypeOptions.find((opt) => opt.value === type) ?? null}
+          onChange={(opt) => setType(opt.value)}
+          onClear={() => setType('')}
+          getLabel={(opt) => opt.label}
+          data={placeTypeOptions}
+        />
 
-        <Select label="Subtype" className="capitalize" options={SubtypeOptions} value={subtype} onChange={(e) => setSubtype(e?.target?.value)} />
+        <SelectDropdown<{ label: string; value: string; type: string }>
+          key={type || 'all'}
+          label="Data Type"
+          placeholder="Filter by type"
+          value={placeSubtypeOptions.find((opt) => opt.value === subtype) ?? null}
+          onChange={(opt) => setSubtype(opt.value)}
+          onClear={() => setSubtype('')}
+          getLabel={(opt) => opt.label}
+          data={filteredSubtypes}
+        />
       </div>
     </TableFilters>
   );

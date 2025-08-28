@@ -1,9 +1,9 @@
-import { createAction } from "@reduxjs/toolkit";
-import { createApi } from "@reduxjs/toolkit/query/react";
-import { baseQuery } from "../baseQuery";
-import type { TableState } from "./const";
+import { createAction } from '@reduxjs/toolkit';
+import { createApi } from '@reduxjs/toolkit/query/react';
+import { baseQuery } from '../baseQuery';
+import type { TableState } from './const';
 
-export const $reset = createAction("Table/reset");
+export const $reset = createAction('Table/reset');
 
 type BuildParamsProps = TableState & { downloadable?: boolean };
 
@@ -18,7 +18,7 @@ const buildParams = (table: BuildParamsProps) => {
 
   // hapus value kosong/null
   Object.keys(params).forEach((key) => {
-    if (params[key] === "" || params[key] === 0 || params[key] === null) {
+    if (params[key] === '' || params[key] === 0 || params[key] === null) {
       delete params[key];
     }
   });
@@ -27,8 +27,8 @@ const buildParams = (table: BuildParamsProps) => {
   if (table.filter) {
     for (const key in table.filter) {
       const value = table.filter[key];
-      if (value !== "" && value !== null) {
-        params[key] = Array.isArray(value) ? value.join(".") : value;
+      if (value !== '' && value !== null && typeof value !== 'object') {
+        params[key] = Array.isArray(value) ? value.join('.') : value;
       }
     }
   }
@@ -37,13 +37,13 @@ const buildParams = (table: BuildParamsProps) => {
 };
 
 export const tableApi = createApi({
-  reducerPath: "tableApi",
+  reducerPath: 'tableApi',
   baseQuery,
   endpoints: (builder) => ({
     getTableData: builder.query<any, { url: string; table: TableState }>({
       query: ({ url, table }) => ({
         url,
-        method: "GET",
+        method: 'GET',
         params: buildParams(table),
       }),
     }),
@@ -52,7 +52,7 @@ export const tableApi = createApi({
         console.log(table);
         return {
           url,
-          method: "GET",
+          method: 'GET',
           params: buildParams({ downloadable: true, ...table }),
         };
       },
@@ -60,5 +60,4 @@ export const tableApi = createApi({
   }),
 });
 
-export const { useLazyGetTableDataQuery, useLazyDownloadTableDataQuery } =
-  tableApi;
+export const { useLazyGetTableDataQuery, useLazyDownloadTableDataQuery } = tableApi;

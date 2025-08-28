@@ -1,13 +1,18 @@
 import { useEffect, useMemo, useState } from 'react';
 
-import { Select } from '@/components';
-import CategorySelect from '@/components/select-remote/category';
+import SelectDropdown from '@/components/select-dropdown';
 import TableFilters from '@/components/ui/table/filter';
+import clsx from 'clsx';
+
+import { useCategories } from '@/services/categories/hooks';
+
+import { type CategoryData, hsLevelOptions } from './type';
 
 // TableFilter props: accept any filter shape
 type CommonFilters = {
   parent_id?: string;
   level?: string;
+  selectedCategory?: CategoryData | null;
 };
 
 interface TableFilterProps {
@@ -21,50 +26,65 @@ interface TableFilterProps {
 }
 
 const TableFilter: React.FC<TableFilterProps> = ({ table }) => {
+  const { getCategories, getCategoriesResult } = useCategories();
   const current = table.State?.filter ?? {};
-  type ParentValue = { id: string | number; [key: string]: any };
 
-  const [selectedParent, setSelectedParent] = useState<{ label: string; value: ParentValue } | null>(null);
-  const [level, setLevel] = useState<string>('');
+  const [level, setLevel] = useState<string>(current.level ?? '');
+  const [selectedCategory, setSelectedCategory] = useState<CategoryData | null>(current.selectedCategory ?? null);
 
   useEffect(() => {
     // setSelectedParent(current.parent_id ?? '');
     setLevel(current.level ?? '');
   }, [current.parent_id, current.level]);
 
+  const fetchData = (page: number, search?: string) => {
+    getCategories({ page, search });
+  };
+
   const handleClear = () => {
-    setSelectedParent(null);
     setLevel('');
-    table.filter({ parent_id: '', level: '' });
+    setSelectedCategory(null);
+    table.filter({ parent_id: '', level: '', selectedCategory: null });
   };
 
   const handleFilter = () => {
-    table.filter({ parent_id: selectedParent?.value?.id ? String(selectedParent?.value?.id) : '', level: level });
+    table.filter({ parent_id: selectedCategory?.id ?? '', level: level, selectedCategory });
   };
 
   const isDirty = useMemo(() => {
-    return (level || '') !== (current.level || '') || selectedParent?.value?.id !== current.parent_id;
-  }, [level, current]);
+    return (level || '') !== (current.level || '') || (selectedCategory?.id || '') !== (current.parent_id || '');
+  }, [level, selectedCategory, current]);
 
   const anyActive = !!(current.parent_id || current.level);
 
   return (
     <TableFilters isActive={anyActive} isDirty={isDirty} handleClear={handleClear} handleFilter={handleFilter}>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-        <CategorySelect label="Parent" initValue={selectedParent} placeholder="search name" value={selectedParent} onChange={(v) => setSelectedParent(v)} />
+        <SelectDropdown<CategoryData>
+          label="category"
+          placeholder="Select Parent"
+          value={selectedCategory}
+          onChange={setSelectedCategory}
+          onClear={() => setSelectedCategory(null)}
+          getLabel={(item) => item.name_id ?? ''}
+          renderItem={(item) => (
+            <div className={clsx('flex place-items-center place-content-between')}>
+              {item.name_id}
+              <span className="text-base-content/50">{item?.hs_code}</span>
+            </div>
+          )}
+          fetchData={fetchData}
+          hook={getCategoriesResult}
+        />
 
-        <Select
-          label="Level"
-          className="capitalize"
-          options={[
-            { label: 'Choose One', value: '', disabled: true },
-            { label: 'Chapter', value: 'chapter' },
-            { label: 'Hading', value: 'heading' },
-            { label: 'Subheading', value: 'subheading' },
-            { label: 'Item', value: 'item' },
-          ]}
-          value={level}
-          onChange={(e) => setLevel(e?.target?.value)}
+        <SelectDropdown<{ label: string; value: string }>
+          label="HS Level"
+          placeholder="Select HS Level"
+          value={hsLevelOptions.find((opt) => opt.value === level) ?? null}
+          onChange={(opt) => setLevel(opt.value)}
+          onClear={() => setLevel('')}
+          getLabel={(opt) => opt.label}
+          data={hsLevelOptions}
         />
       </div>
     </TableFilters>

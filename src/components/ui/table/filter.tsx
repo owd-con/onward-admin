@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import React, { type ReactNode } from 'react';
 import { IoFunnel } from 'react-icons/io5';
 import { Button } from '../button';
 import { Dropdown } from '../dropdown';
@@ -38,4 +38,4 @@ const TableFilter: React.FC<TableFilterProps> = ({ children, isActive = false, i
   );
 };
 
-export default TableFilter;
+export default React.memo(TableFilter);
