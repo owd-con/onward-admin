@@ -6,4 +6,12 @@ export interface UserData {
   email?: string;
   phone?: string;
   username?: string;
+  usergroup?: any;
 }
+
+export const statusOptions: { label: string; value: string }[] = [
+  { label: 'Active', value: 'active' },
+  { label: 'Inactive', value: 'inactive' },
+  { label: 'Banned', value: 'banned' },
+  { label: 'Suspend', value: 'suspended' },
+];

@@ -11,6 +11,7 @@ const createTableConfig = ({
   onClick,
   filter = {
     type: 'carrier',
+    order_by: '-created_at'
   },
 }: {
   onReload: () => void;

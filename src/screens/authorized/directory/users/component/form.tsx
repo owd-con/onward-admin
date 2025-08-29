@@ -9,8 +9,11 @@ import {
   Select,
   type SelectOption,
 } from "@/components";
+import SelectDropdown from '@/components/select-dropdown';
+
 import { useUsergroup } from "@/services/usergroup/hooks";
 import { useUsers } from "@/services/users/hooks";
+
 import type { RootState } from "@/services/store";
 import type { UserData } from "./type";
 
@@ -20,9 +23,12 @@ interface FormSectionProps {
 }
 
 const FormSection = ({ data, onClose }: FormSectionProps) => {
+  const { getUsergroup, getUsergroupResult } = useUsergroup();
+
   const FormState = useSelector((state: RootState) => state.form);
 
-  const [usergroup, setUsergroup] = useState<Array<SelectOption>>([]);
+  const [selectedUsergroup, setSelecteddUsergroup] = useState<any | null>(null);
+
   const [fn, setFn] = useState<string>("");
   const [ln, setLn] = useState<string>("");
   const [email, setEmail] = useState<string>("");
@@ -30,15 +36,13 @@ const FormSection = ({ data, onClose }: FormSectionProps) => {
   const [username, setUsername] = useState<string>("");
   const [password, setPassword] = useState<string>("");
   const [confirm_password, setCP] = useState<string>("");
-  const [ug, setUG] = useState<string>("");
 
-  const { getUsergroup, getUsergroupResult } = useUsergroup();
   const { createUser, createUserResult, updateUser, updateUserResult } =
     useUsers();
 
   const onSubmit = async () => {
     const payload = {
-      usergroup_id: ug,
+      usergroup_id: selectedUsergroup?.id ?? '',
       first_name: fn,
       last_name: ln,
       email,
@@ -55,32 +59,9 @@ const FormSection = ({ data, onClose }: FormSectionProps) => {
     }
   };
 
-  useEffect(() => {
-    getUsergroup({});
-  }, []);
-
-  useEffect(() => {
-    if (getUsergroupResult?.isSuccess) {
-      const u: SelectOption[] = [
-        {
-          label: "Choose One",
-          value: "",
-          disabled: true,
-        },
-      ];
-
-      getUsergroupResult?.data?.data?.forEach(
-        (e: { name: string; id: string }) => {
-          u.push({
-            label: e?.name,
-            value: e?.id,
-          });
-        }
-      );
-
-      setUsergroup(u);
-    }
-  }, [getUsergroupResult]);
+  const fetchData = (page: number, search?: string) => {
+    getUsergroup({ page, search });
+  };
 
   useEffect(() => {
     if (createUserResult?.isSuccess || updateUserResult?.isSuccess) {
@@ -90,7 +71,7 @@ const FormSection = ({ data, onClose }: FormSectionProps) => {
 
   useEffect(() => {
     if (data) {
-      setUG(data?.usergroup_id ?? "");
+      setSelecteddUsergroup(data?.usergroup);
       setFn(data?.first_name ?? "");
       setLn(data?.last_name ?? "");
       setPhone(data?.phone ?? "");
@@ -135,15 +116,19 @@ const FormSection = ({ data, onClose }: FormSectionProps) => {
             onChange={(v) => setPhone(v?.target?.value)}
             error={FormState?.errors?.phone as string | undefined}
           />
-          <Select
+
+          <SelectDropdown<any>
             label="Usergroup"
-            className="capitalize"
-            required
-            options={usergroup}
-            value={ug}
-            onChange={(e) => setUG(e?.target?.value)}
+            placeholder="Select Usergroup"
+            value={selectedUsergroup}
+            onChange={setSelecteddUsergroup}
+            onClear={() => setSelecteddUsergroup(null)}
+            getLabel={(item) => item.name ?? ''}
+            fetchData={fetchData}
+            hook={getUsergroupResult}
             error={FormState?.errors?.usergroup_id as string | undefined}
           />
+
           <Input
             label="Username"
             required

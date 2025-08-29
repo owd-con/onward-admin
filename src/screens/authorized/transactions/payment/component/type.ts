@@ -16,3 +16,10 @@ export interface PaymentData {
 
   bank?: any;
 }
+
+export const statusOptions: { label: string; value: string }[] = [
+  { label: 'Unpaid', value: 'unpaid' },
+  { label: 'Active', value: 'active' },
+  { label: 'Settlement', value: 'settlement' },
+  { label: 'Expire', value: 'expire' },
+];

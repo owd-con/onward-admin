@@ -1,12 +1,14 @@
 import config from "@/services/table/const";
 import TableActions from "./action";
 import type { PricingData } from "../type";
-import { currencyFormat } from "@/utils/common";
+import { currencyFormat, dateFormat } from "@/utils/common";
 import TableRoute from "./routes";
 
 const createTableConfig = ({
   onReload,
-  filter = {},
+  filter = {
+    order_by: '-created_at'
+  },
 }: {
   onReload: () => void;
   filter?: Record<string, unknown>;
@@ -94,6 +96,13 @@ const createTableConfig = ({
           {row?.sla || '-'}
         </div>
       ),
+    },
+    created_at: {
+      title: 'Registered At',
+      sortable: false,
+      headerClass: '!text-center',
+      class: '!text-center',
+      component: (row: { created_at: string }) => <div className="text-xs font-normal tracking-wide capitalize flex flex-col">{dateFormat(row?.created_at)}</div>,
     },
     action: {
       width: 50,

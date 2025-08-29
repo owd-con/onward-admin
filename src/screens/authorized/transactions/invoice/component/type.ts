@@ -37,3 +37,17 @@ export interface ReceivableData {
 
   orders?: any[];
 }
+
+export const statusOptions: { label: string; value: string }[] = [
+  { label: 'New', value: 'new' },
+  { label: 'Publish', value: 'published' },
+  { label: 'Prosess', value: 'process' },
+  { label: 'Overdue', value: 'overdue' },
+  { label: 'Completed', value: 'completed' },
+];
+
+export const paymentOptions: { label: string; value: string }[] = [
+  { label: 'Unpaid', value: 'unpaid' },
+  { label: 'Paid', value: 'paid' },
+  { label: 'Partial Paid', value: 'partial_paid' },
+];

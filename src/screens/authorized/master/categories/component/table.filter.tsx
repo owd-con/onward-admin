@@ -79,7 +79,7 @@ const TableFilter: React.FC<TableFilterProps> = ({ table }) => {
 
         <SelectDropdown<{ label: string; value: string }>
           label="HS Level"
-          placeholder="Select HS Level"
+          placeholder="Filter HS Level"
           value={hsLevelOptions.find((opt) => opt.value === level) ?? null}
           onChange={(opt) => setLevel(opt.value)}
           onClear={() => setLevel('')}

@@ -1,7 +1,8 @@
-import { Select } from '@/components';
 import { useEffect, useMemo, useState } from 'react';
 
+import SelectDropdown from '@/components/select-dropdown';
 import TableFilters from '@/components/ui/table/filter';
+import { statusOptions } from '../type';
 
 // TableFilter props: accept any filter shape
 type CommonFilters = {
@@ -45,18 +46,14 @@ const TableFilter: React.FC<TableFilterProps> = ({ table }) => {
   return (
     <TableFilters isActive={anyActive} isDirty={isDirty} handleClear={handleClear} handleFilter={handleFilter}>
       <div className="grid grid-cols-2 gap-3">
-        <Select
+        <SelectDropdown<{ label: string; value: string }>
           label="Status"
-          className="capitalize"
-          options={[
-            { label: 'Choose One', value: '', disabled: true },
-            { label: 'Unpaid', value: 'unpaid' },
-            { label: 'Active', value: 'active' },
-            { label: 'Settlement', value: 'settlement' },
-            { label: 'Expire', value: 'expire' },
-          ]}
-          value={status}
-          onChange={(e) => setStatus(e?.target?.value)}
+          placeholder="Filter Status"
+          value={statusOptions.find((opt) => opt.value === status) ?? null}
+          onChange={(opt) => setStatus(opt.value)}
+          onClear={() => setStatus('')}
+          getLabel={(opt) => opt.label}
+          data={statusOptions}
         />
       </div>
     </TableFilters>
