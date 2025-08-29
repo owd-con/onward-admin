@@ -47,8 +47,8 @@ const TableFilter: React.FC<TableFilterProps> = ({ table }) => {
     <TableFilters isActive={anyActive} isDirty={isDirty} handleClear={handleClear} handleFilter={handleFilter}>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
         <SelectDropdown<{ label: string; value: string }>
-          label="HS Level"
-          placeholder="Select HS Level"
+          label="Payment Type"
+          placeholder="Select Payment Type"
           value={paymentTypeOptions.find((opt) => opt.value === payment_type) ?? null}
           onChange={(opt) => setPaymentType(opt.value)}
           onClear={() => setPaymentType('')}

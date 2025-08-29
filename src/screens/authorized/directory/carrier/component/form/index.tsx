@@ -5,11 +5,11 @@ import {
   Divider,
   Input,
   Modal,
-  Select,
 } from "@/components";
 import { useUsergroup } from "@/services/usergroup/hooks";
 import { useCompanies } from "@/services/companies/hooks";
 import RegionSelect from "@/components/select-remote/region";
+import SelectDropdown from '@/components/select-dropdown';
 
 import type { RootState } from "@/services/store";
 import { type CarrierData, type UserFormState, type EntitiesOptions, type TopOptions, defaultEntitiesOptions,  defaultTopOptions} from "../type";
@@ -254,13 +254,15 @@ const FormSection = ({
               error={FormState?.errors?.brand as string | undefined}
             />
 
-            <Select
+            <SelectDropdown<{ label: string; value: string }>
               label="Entities"
-              className="capitalize"
+              placeholder="Select Entities"
               required
-              options={entitiesOptions.data}
-              value={entities}
-              onChange={(e) => setEntities(e?.target?.value)}
+              value={entitiesOptions.data.find((opt) => opt.value === entities) ?? null}
+              onChange={(opt) => setEntities(opt.value)}
+              onClear={() => setEntities('')}
+              getLabel={(opt) => opt.label}
+              data={entitiesOptions.data}
               error={FormState?.errors?.entities as string | undefined}
             />
 
@@ -297,12 +299,14 @@ const FormSection = ({
               error={FormState?.errors?.address as string | undefined}
             />
 
-            <Select
+            <SelectDropdown<{ label: string; value: string }>
               label="Terms Of Payment"
-              className="capitalize"
-              options={topOptions.data}
-              value={top}
-              onChange={(e) => setTop(Number(e?.target?.value))}
+              placeholder="Select Terms Of Payment"
+              value={topOptions.data.find((opt) => opt.value === top) ?? null}
+              onChange={(opt) => setTop(opt.value)}
+              onClear={() => setTop('')}
+              getLabel={(opt) => opt.label}
+              data={topOptions.data}
               error={FormState?.errors?.terms_of_payment as string | undefined}
             />
           </div>

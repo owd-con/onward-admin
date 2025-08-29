@@ -10,7 +10,7 @@ export interface ServiceData {
 export const levelOptions: { label: string; value: string }[] = [
   { label: 'Service', value: 'service' },
   { label: 'Type', value: 'type' },
-  { label: 'Variant', value: 'veriant' },
+  { label: 'Variant', value: 'variant' },
 ];
 
 export const modaOptions: { label: string; value: string }[] = [

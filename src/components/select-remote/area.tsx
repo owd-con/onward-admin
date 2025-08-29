@@ -10,35 +10,33 @@ interface Option {
   value: any;
 }
 
-interface AreaSelectProps {
+interface RegionSelectProps {
   value?: Option | null;
   onChange: (value: Option | null) => void;
   initValue?: Option | null;
-  type?: string;
-  subtype?: string;
-  parent_id?: string;
   autoload?: boolean;
   placeholder?: string;
   required?: boolean;
   label?: string;
   disabled?: boolean;
   error?: string;
+  size?: "xs" | "md" | "lg";
 }
 
-const AreaSelect: React.FC<AreaSelectProps> = ({
+const RegionSelect: React.FC<RegionSelectProps> = ({
   value,
   onChange,
   initValue,
-  type = "",
-  subtype = "",
-  parent_id = "",
   autoload = false,
   placeholder = "Search",
   label = "",
   required = false,
   disabled = false,
-  error="",
+  error= "",
+  size = "md",
 }) => {
+  const sizeClass = size === "xs" ? "input-xs	" : size === "lg" ? "input-lg" : "input-md";
+
   const { getFind, getFindResult } = useArea();
 
   const [inputValue, setInputValue] = useState(initValue?.label || "");
@@ -72,14 +70,11 @@ const AreaSelect: React.FC<AreaSelectProps> = ({
     if ((autoload) && !disabled) {
       getFind({
         search: "",
-        type,
-        subtype,
-        parent_id,
         order_by: "name",
-        limit: 20,
+        limit: 10,
       });
     }
-  }, [autoload, type, subtype, parent_id, disabled]);
+  }, [autoload, disabled]);
 
   // Update options from getFind result
   useEffect(() => {
@@ -88,7 +83,7 @@ const AreaSelect: React.FC<AreaSelectProps> = ({
 
         if (Array.isArray(raw)) {
         const mapped = raw.map((item: any) => ({
-            label: item.name,
+            label: item.alias_name || item.name,
             value: item,
         }));
 
@@ -121,9 +116,6 @@ useEffect(() => {
     setLoading(true);
     getFind({
       search: q,
-      type,
-      subtype,
-      parent_id,
       order_by: "name",
     });
   }, 400);
@@ -165,7 +157,7 @@ useEffect(() => {
   return (
     <div className="relative w-full" ref={containerRef}>
       <Input
-        className="input input-bordered w-full pr-10"
+        className={`input input-bordered w-full pr-10 ${sizeClass}`}
         label={label}
         value={inputValue}
         onChange={handleInput}
@@ -215,4 +207,4 @@ useEffect(() => {
   );
 };
 
-export default AreaSelect;
+export default RegionSelect;

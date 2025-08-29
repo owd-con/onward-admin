@@ -22,7 +22,6 @@ const TableRoute = ({row}: TableRouteProps) => {
     })
   }
 
-
   return (
     <>
       <Button size="sm" variant="default" onClick={handleOpen}>

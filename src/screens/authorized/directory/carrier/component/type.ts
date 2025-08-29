@@ -31,7 +31,6 @@ export type EntitiesOptions = {
 
 export const defaultEntitiesOptions: EntitiesOptions = {
   data: [
-    { value: "", label: "Choose One"},
     { value: "PT", label: "PT" },
     { value: "CV", label: "CV" },
     { value: "Firma", label: "Firma" },
@@ -48,7 +47,6 @@ export type TopOptions = {
 
 export const defaultTopOptions: TopOptions = {
   data: [
-    { value: 0, label: "Choose One"},
     { value: 7, label: "7 Hari" },
     { value: 15, label: "15 Hari" },
     { value: 30, label: "30 Hari" },

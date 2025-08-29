@@ -3,7 +3,12 @@ import { dateFormat } from '@/utils/common';
 import TableActions from './table.action';
 import type { ServiceData } from './type';
 
-const createTableConfig = ({ onReload, filter = {} }: { onReload: () => void; filter?: Record<string, unknown> }) => ({
+const createTableConfig = ({
+  onReload,
+  filter = {
+    order_by: '-created_at'
+  }
+}: { onReload: () => void; filter?: Record<string, unknown> }) => ({
   ...config,
   url: '/services/list',
   filter,

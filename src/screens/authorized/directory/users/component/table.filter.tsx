@@ -1,112 +1,84 @@
-import { useEffect, useState } from "react";
-import { IoFunnel } from "react-icons/io5";
+import { useEffect, useMemo, useState } from 'react';
 
-import {
-  Button,
-  Dropdown,
-  Select,
-  type SelectOption,
-} from "@/components";
-import { useUsergroup } from "@/services/usergroup/hooks";
+import SelectDropdown from '@/components/select-dropdown';
+import TableFilters from '@/components/ui/table/filter';
+
+import { statusOptions } from './type';
+import { useUsergroup } from '@/services/usergroup/hooks';
+
+// TableFilter props: accept any filter shape
+type CommonFilters = {
+  usergroup_id?: string;
+  status?: string;
+  selectedUsergroup?: any | null;
+};
 
 interface TableFilterProps {
   table: {
-    boot(): unknown;
-    filter: (params: { usergroup_id: string; status: string }) => void;
+    filter: (params: Partial<CommonFilters>) => void;
+    State: {
+      loading: boolean;
+      filter: Partial<CommonFilters>;
+    };
   };
 }
 
-const TableFilter = ({ table }: TableFilterProps) => {
-  const [usergroup, setUsergroup] = useState<Array<SelectOption>>([]);
-  const [ug, setUG] = useState<string>("");
-  const [status, setStatus] = useState<string>("");
-
+const TableFilter: React.FC<TableFilterProps> = ({ table }) => {
   const { getUsergroup, getUsergroupResult } = useUsergroup();
+  const current = table.State?.filter ?? {};
+
+  const [status, setStatus] = useState<string>(current.status || '');
+  const [selectedUsergroup, setSelecteddUsergroup] = useState<any | null>(current.selectedUsergroup ?? null);
+
+  useEffect(() => {
+    setStatus(current.status ?? '');
+  }, [current.status]);
+
+  const fetchData = (page: number, search?: string) => {
+    getUsergroup({ page, search });
+  };
 
   const handleClear = () => {
-    setUG("");
-    setStatus("");
+    setStatus('');
+    setSelecteddUsergroup(null);
+    table.filter({ status: '', usergroup_id: '', selectedUsergroup: null });
   };
 
   const handleFilter = () => {
-    table.filter({ usergroup_id: ug, status: status });
+    table.filter({ usergroup_id: selectedUsergroup?.id ?? '', status, selectedUsergroup });
   };
 
-  useEffect(() => {
-    getUsergroup({});
-  }, []);
+  const isDirty = useMemo(() => {
+    return (status || '') !== (current.status || '') || (selectedUsergroup?.id || '') !== (current.usergroup_id || '');
+  }, [status, selectedUsergroup, current]);
 
-  useEffect(() => {
-    if (getUsergroupResult?.isSuccess) {
-      const u: SelectOption[] = [
-        {
-          label: "Choose One",
-          value: "",
-          disabled: true,
-        },
-      ];
-
-      getUsergroupResult?.data?.data?.forEach(
-        (e: { name: string; id: string }) => {
-          u.push({
-            label: e?.name,
-            value: e?.id,
-          });
-        }
-      );
-
-      setUsergroup(u);
-    }
-  }, [getUsergroupResult]);
+  const anyActive = !!(current.usergroup_id || current.status);
 
   return (
-    <div>
-      <Dropdown
-        position="end"
-        trigger={
-          <Button size="sm" styleType="soft">
-            <IoFunnel />
-          </Button>
-        }
-        contentClassName="w-md p-4"
-      >
-        <div>
-          <div className="flex place-items-center place-content-between mb-3">
-            <div className="font-semibold">Filter</div>
-            <div className="gap-2 flex place-items-center">
-              <Button size="sm" styleType="soft" onClick={handleClear}>
-                Clear
-              </Button>
-              <Button variant="primary" size="sm" onClick={handleFilter}>
-                Show
-              </Button>
-            </div>
-          </div>
+    <TableFilters isActive={anyActive} isDirty={isDirty} handleClear={handleClear} handleFilter={handleFilter}>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+        <SelectDropdown<any>
+          label="Usergroup"
+          placeholder="Select Usergroup"
+          value={selectedUsergroup}
+          onChange={setSelecteddUsergroup}
+          onClear={() => setSelecteddUsergroup(null)}
+          getLabel={(item) => item.name ?? ''}
+          fetchData={fetchData}
+          hook={getUsergroupResult}
+        />
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-            <Select
-              size="sm"
-              label="Usergroup"
-              className="capitalize"
-              options={usergroup}
-              value={ug}
-              onChange={(e) => setUG(e?.target?.value)}
-            />
-            <Select
-              size="sm"
-              label="Status"
-              className="capitalize"
-              options={[
-                { label: "Choose One", value: "", disabled: true },
-                { label: "Active", value: "active" },
-              ]}
-              value={status}
-              onChange={(e) => setStatus(e?.target?.value)}
-            />
-          </div>
-        </div>
-      </Dropdown>
-    </div>
+        <SelectDropdown<{ label: string; value: string; type: string }>
+          label="Status"
+          placeholder="Select Status"
+          value={statusOptions.find((opt) => opt.value === status) ?? null}
+          onChange={(opt) => setStatus(opt.value)}
+          onClear={() => setStatus('')}
+          getLabel={(opt) => opt.label}
+          data={statusOptions}
+        />
+      </div>
+    </TableFilters>
   );
 };
 

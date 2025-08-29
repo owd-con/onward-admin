@@ -17,3 +17,17 @@ export interface PricingData {
   weight_ranges?: any[];
   routes?: any[];
 }
+
+export const pricingSchemaOptions: { label: string; value: string }[] = [
+  { label: "Trip Base", value: "trip_base" },
+  { label: "Weight Base", value: "weight_base" },
+];
+
+export const unitOptions: {
+  label: string;
+  value: string;
+}[] = [
+  { label: "Per Trip", value: "per_trip" },
+  { label: "Per Kg", value: "per_kg" },
+  { label: "Per M3", value: "per_m3" },
+];

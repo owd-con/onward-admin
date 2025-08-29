@@ -6,13 +6,12 @@ import {
   Divider,
   Input,
   Modal,
-  Select,
 } from "@/components";
 import { useService } from "@/services/service/hooks";
 import type { RootState } from "@/services/store";
-import ServiceSelect from "@/components/select-remote/service";
+import SelectDropdown from '@/components/select-dropdown';
 
-import type { ServiceData } from "./type";
+import { levelOptions, modaOptions, type ServiceData } from "./type";
 
 interface FormSectionProps {
   data?: ServiceData;
@@ -22,23 +21,25 @@ interface FormSectionProps {
 const FormSection = ({ data, onClose }: FormSectionProps) => {
   const FormState = useSelector((state: RootState) => state.form);
 
-  type ParentValue = { id: string | number; [key: string]: any };
-
   const [name, setName] = useState<string>("");
   const [level, setLevel] = useState<string>("");
   const [mode, setMode] = useState<string>("");
-  const [selectedParent, setSelectedParent] = useState<{label: string; value: ParentValue;} | null>(null);
+  const [selectedParent, setSelectedParent] = useState<any | null>(null);
 
 
-  const { createService, createServiceResult, updateService, updateServiceResult } =
+  const { getService, getServiceResult, createService, createServiceResult, updateService, updateServiceResult } =
     useService();
+
+  const fetchData = (page: number, search?: string) => {
+    getService({ page, search });
+  };
 
   const onSubmit = async () => {
     const payload = {
       name,
       level,
       mode,
-      parent_id: selectedParent?.value?.id ?  String(selectedParent?.value?.id): ''
+      parent_id: selectedParent?.id ?? ''
     };
 
     if (data) {
@@ -59,7 +60,7 @@ const FormSection = ({ data, onClose }: FormSectionProps) => {
       setName(data?.name ?? "");
       setLevel(data?.level ?? "");
       setMode(data?.mode ?? "");
-      setSelectedParent({ label: data.parent?.name, value: {id: data.parent?.id} });
+      setSelectedParent(data?.parent);
     }
   }, [data]);
 
@@ -78,19 +79,25 @@ const FormSection = ({ data, onClose }: FormSectionProps) => {
       <Divider />
       <Modal.Body className="space-y-2 lg:space-y-4 overflow-auto scroll-smooth !max-h-[calc(100vh-300px)]">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-2 ">
-          <ServiceSelect label="Parent" initValue={selectedParent} placeholder="search name" value={selectedParent} onChange={(v) => setSelectedParent(v)} autoload />
+          <SelectDropdown<ServiceData>
+            label="Parent"
+            placeholder="Select Parent"
+            value={selectedParent}
+            onChange={setSelectedParent}
+            onClear={() => setSelectedParent(null)}
+            getLabel={(item) => item.name ?? ''}
+            fetchData={fetchData}
+            hook={getServiceResult}
+          />
 
-          <Select
+          <SelectDropdown<{ label: string; value: string; }>
             label="Level"
-            className="capitalize"
-            options={[
-              { label: "Choose One", value: "" },
-              { label: "Service", value: "service" },
-              { label: "Type", value: "type" },
-              { label: "Variant", value: "veriant" },
-            ]}
-            value={level}
-            onChange={(e) => setLevel(e?.target?.value)}
+            placeholder="Select Level"
+            value={levelOptions.find((opt) => opt.value === level) ?? null}
+            onChange={(opt) => setLevel(opt.value)}
+            onClear={() => setLevel('')}
+            getLabel={(opt) => opt.label}
+            data={levelOptions}
           />
 
           <Input
@@ -101,17 +108,14 @@ const FormSection = ({ data, onClose }: FormSectionProps) => {
             error={FormState?.errors?.name as string | undefined}
           />
 
-          <Select
-            label="Mode"
-            className="capitalize"
-            options={[
-              { label: "Choose One", value: "" },
-              { label: "Air", value: "AIR" },
-              { label: "Sea", value: "SEA" },
-              { label: "Road", value: "ROAD" },
-            ]}
-            value={mode}
-            onChange={(e) => setMode(e?.target?.value)}
+          <SelectDropdown<{ label: string; value: string; }>
+            label="Moda"
+            placeholder="Select Moda"
+            value={modaOptions.find((opt) => opt.value === mode) ?? null}
+            onChange={(opt) => setMode(opt.value)}
+            onClear={() => setMode('')}
+            getLabel={(opt) => opt.label}
+            data={modaOptions}
           />
         </div>
       </Modal.Body>

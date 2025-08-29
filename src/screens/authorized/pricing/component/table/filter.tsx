@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 
-import { Select } from '@/components';
+import SelectDropdown from '@/components/select-dropdown';
 import TableFilters from '@/components/ui/table/filter';
+import { pricingSchemaOptions, unitOptions } from '../type';
 
 // TableFilter props: accept any filter shape
 type CommonFilters = {
@@ -49,28 +50,24 @@ const TableFilter: React.FC<TableFilterProps> = ({ table }) => {
   return (
     <TableFilters isActive={anyActive} isDirty={isDirty} handleClear={handleClear} handleFilter={handleFilter}>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-        <Select
+        <SelectDropdown<{ label: string; value: string }>
           label="Pricing Schema"
-          className="capitalize"
-          options={[
-            { label: 'Choose One', value: '', disabled: true },
-            { label: 'Trip Base', value: 'trip_base' },
-            { label: 'Weight Base', value: 'weight_base' },
-          ]}
-          value={pricing_schema}
-          onChange={(e) => setPricingSchema(e?.target?.value)}
+          placeholder="Filter Pricing Schema"
+          value={pricingSchemaOptions.find((opt) => opt.value === pricing_schema) ?? null}
+          onChange={(opt) => setPricingSchema(opt.value)}
+          onClear={() => setPricingSchema('')}
+          getLabel={(opt) => opt.label}
+          data={pricingSchemaOptions}
         />
-        <Select
+
+        <SelectDropdown<{ label: string; value: string }>
           label="Unit"
-          className="capitalize"
-          options={[
-            { label: 'Choose One', value: '', disabled: true },
-            { label: 'Per Trip', value: 'per_trip' },
-            { label: 'Per Kg', value: 'per_kg' },
-            { label: 'Per M3', value: 'per_m3' },
-          ]}
-          value={unit}
-          onChange={(e) => setUnit(e?.target?.value)}
+          placeholder="Filter Unit"
+          value={unitOptions.find((opt) => opt.value === unit) ?? null}
+          onChange={(opt) => setUnit(opt.value)}
+          onClear={() => setUnit('')}
+          getLabel={(opt) => opt.label}
+          data={unitOptions}
         />
       </div>
     </TableFilters>

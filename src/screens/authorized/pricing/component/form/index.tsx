@@ -6,15 +6,18 @@ import {
   Divider,
   Input,
   Modal,
-  Select,
 } from "@/components";
+import { FaPlusCircle, FaRegTimesCircle } from "react-icons/fa";
+
+import { useCompanies } from "@/services/companies/hooks";
 import { usePricing } from "@/services/pricing/hooks";
+import { useService } from "@/services/service/hooks";
+
 import type { RootState } from "@/services/store";
-import type { PricingData } from "../type";
-import ServiceSelect from "@/components/select-remote/service";
-import CompanySelect from "@/components/select-remote/company";
-import { FaRegTimesCircle } from "react-icons/fa";
+import { pricingSchemaOptions, unitOptions, type PricingData } from "../type";
+import SelectDropdown from '@/components/select-dropdown';
 import AreaSelect from "@/components/select-remote/area";
+import RegionSelect from "@/components/select-remote/region";
 
 interface FormSectionProps {
   data?: PricingData;
@@ -24,22 +27,12 @@ interface FormSectionProps {
 type SelectedValue = { id: string | number; [key: string]: any };
 
 interface AreaItem {
+  area_id?: '',
   selectedArea: SelectedValue | null;
 }
 
 const FormSection = ({ data, onClose }: FormSectionProps) => {
   const FormState = useSelector((state: RootState) => state.form);
-
-
-  const [selectedCompany, setSelectedCompany] = useState<{
-    label: string;
-    value: SelectedValue;
-  } | null>(null);
-
-  const [selectedService, setSelectedService] = useState<{
-    label: string;
-    value: SelectedValue;
-  } | null>(null);
 
   const [pricing_schema, setPricingSchema] = useState<string>("");
   const [unit, setUnit] = useState<string>("");
@@ -47,27 +40,32 @@ const FormSection = ({ data, onClose }: FormSectionProps) => {
   const [min_weight, setMinWeight] = useState<number>(0);
   const [sla, setSla] = useState<string>("");
   const [note, setNote] = useState<string>("");
+  const [selectedCompany, setSelectedCompany] = useState<any | null>(null);
+  const [selectedService, setSelectedService] = useState<any | null>(null);
 
-  const [areas, setAreas] = useState<AreaItem[]>([]);
+  const [routes, setRoutes] = useState<AreaItem[]>([]);
 
-  const { createPricing, createPricingResult, updatePricing, updatePricingResult } = usePricing();
+  const { showPricing, showPricingResult, createPricing, createPricingResult, updatePricing, updatePricingResult } = usePricing();
+  const { getCompanies, getCompaniesResult} = useCompanies();
+  const { getService, getServiceResult} = useService();
 
   const onSubmit = async () => {
     const payload = {
       company_id: '',
-      service_id: selectedService?.value?.id ? String(selectedService?.value?.id) : "",
+      service_id: selectedService?.id ?? '',
       pricing_schema,
       unit,
       price,
       min_weight,
       sla,
-      note
+      note,
+      routes
     };
 
     if (data) {
       updatePricing({ id: data?.id, payload });
     } else {
-      payload.company_id = selectedCompany?.value?.id ? String(selectedCompany?.value?.id) : "",
+      payload.company_id = selectedCompany?.id ?? ''
 
       createPricing(payload);
     }
@@ -79,66 +77,50 @@ const FormSection = ({ data, onClose }: FormSectionProps) => {
     }
   }, [createPricingResult, updatePricingResult]);
 
-  const handleCompanyChange = (value: { label: string; value: object } | null) => {
-    if (
-      value &&
-      value.value &&
-      typeof value.value === "object" &&
-      "id" in value.value
-    ) {
-      setSelectedCompany({
-        label: value.label,
-        value: value.value as SelectedValue,
-      });
-    } else {
-      setSelectedCompany(null);
+  const addRoutes = () => {
+    setRoutes([...routes, { selectedArea: null, area_id: '' }]);
+  };
+
+  const removeRoutes = (index: number) => {
+    setRoutes(routes.filter((_, i) => i !== index));
+  };
+
+  const handleAreaChange = (key: number, value: SelectedValue) => {
+    const updatedRoutes = [...routes];
+    updatedRoutes[key].area_id = value?.value?.id ? String(value?.value?.id) : '';
+    updatedRoutes[key].selectedArea = value;
+    setRoutes(updatedRoutes);
+  };
+
+  useEffect(() => {
+    if (showPricingResult?.isSuccess) {
+      const sp = showPricingResult?.data?.data
+
+      setPricingSchema(sp?.pricing_schema ?? "");
+      setUnit(sp?.unit ?? "");
+      setPrice(sp?.price ?? 0);
+      setMinWeight(sp?.min_weight ?? 0);
+      setSla(sp?.sla ?? "");
+      setNote(sp?.note ?? "");
+      setSelectedService(sp?.service);
+
+      const mappedRoutes: AreaItem[] = sp.routes.map((r: any) => ({
+        area_id: r?.area?.id,
+        selectedArea: {
+          label: r?.area?.type !== 'region' && r?.area?.type !== 'place' ? r?.area?.name :  r?.area?.alias_name,
+          value: { id: r?.area?.id },
+        },
+      }));
+
+      setRoutes(mappedRoutes);
+
     }
-  };
-
-  const handleServiceChange = (value: { label: string; value: object } | null) => {
-    if (
-      value &&
-      value.value &&
-      typeof value.value === "object" &&
-      "id" in value.value
-    ) {
-      setSelectedService({
-        label: value.label,
-        value: value.value as SelectedValue,
-      });
-    } else {
-      setSelectedService(null);
-    }
-  };
-
-
-  const addAreas = () => {
-    setAreas([...areas, { selectedArea: null }]);
-  };
-
-  const removeAreas = (index: number) => {
-    setAreas(areas.filter((_, i) => i !== index));
-  };
-
-  const handleAreaChange = (index: number, value: SelectedValue) => {
-    const updatedAreas = [...areas];
-    updatedAreas[index].selectedArea = value;
-    setAreas(updatedAreas);
-  };
+  }, [showPricingResult]);
 
 
   useEffect(() => {
     if (data) {
-      setPricingSchema(data?.pricing_schema ?? "");
-      setUnit(data?.unit ?? "");
-      setPrice(data?.price ?? 0);
-      setMinWeight(data?.min_weight ?? 0);
-      setSla(data?.sla ?? "");
-      setNote(data?.note ?? "");
-
-      if (data?.service) {
-        setSelectedService({label: data?.service?.name, value: {id: data?.service?.id}})
-      }
+      showPricing(data?.id);
     }
   }, [data]);
 
@@ -159,58 +141,56 @@ const FormSection = ({ data, onClose }: FormSectionProps) => {
       <Modal.Body className="space-y-2 lg:space-y-4 overflow-auto scroll-smooth !max-h-[calc(100vh-300px)]">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-2 ">
           {!data && (
-            <CompanySelect
+            <SelectDropdown<any>
               label="Shipper / Carrier"
-              initValue={selectedCompany}
-              placeholder="search shipper / carrier name"
-              required
+              placeholder="Select Shipper / Carrier"
               value={selectedCompany}
-              onChange={handleCompanyChange}
-              autoload
+              onChange={setSelectedCompany}
+              onClear={() => setSelectedCompany(null)}
+              getLabel={(item) => item.name ?? ''}
+              fetchData={(page: number, search?: string) => getCompanies({ page, search })}
+              hook={getCompaniesResult}
               error={FormState?.errors?.company_id as string | undefined}
+              required
             />
           )}
 
-
-          <ServiceSelect
+          <SelectDropdown<any>
             label="Service"
-            initValue={selectedService}
-            placeholder="search service name"
-            required
+            placeholder="Select Service"
             value={selectedService}
-            onChange={handleServiceChange}
-            autoload
+            onChange={setSelectedService}
+            onClear={() => setSelectedService(null)}
+            getLabel={(item) => item.name ?? ''}
+            fetchData={(page: number, search?: string) => getService({ page, search })}
+            hook={getServiceResult}
             error={FormState?.errors?.service_id as string | undefined}
+            required
           />
 
-          <Select
+          <SelectDropdown<{ label: string; value: string }>
             label="Pricing Schema"
-            required
-            className="capitalize"
-            options={[
-              { label: "Choose One", value: "" },
-              { label: "Trip Base", value: "trip_base" },
-              { label: "Weight Base", value: "weight_base" },
-            ]}
-            value={pricing_schema}
-            onChange={(e) => setPricingSchema(e?.target?.value)}
+            placeholder="Select Pricing Schema"
+            value={pricingSchemaOptions.find((opt) => opt.value === pricing_schema) ?? null}
+            onChange={(opt) => setPricingSchema(opt.value)}
+            onClear={() => setPricingSchema('')}
+            getLabel={(opt) => opt.label}
+            data={pricingSchemaOptions}
             error={FormState?.errors?.pricing_schema as string | undefined}
+            required
           />
 
           {pricing_schema == 'weight_base' && (
-            <Select
+            <SelectDropdown<{ label: string; value: string }>
               label="Unit"
-              required
-              className="capitalize"
-              options={[
-                { label: "Choose One", value: "" },
-                { label: "Per Trip", value: "per_trip" },
-                { label: "Per Kg", value: "per_kg" },
-                { label: "Per M3", value: "per_m3" },
-              ]}
-              value={unit}
-              onChange={(e) => setUnit(e?.target?.value)}
+              placeholder="Select Unit"
+              value={unitOptions.find((opt) => opt.value === unit) ?? null}
+              onChange={(opt) => setUnit(opt.value)}
+              onClear={() => setUnit('')}
+              getLabel={(opt) => opt.label}
+              data={unitOptions}
               error={FormState?.errors?.unit as string | undefined}
+              required
             />
           )}
 
@@ -251,26 +231,27 @@ const FormSection = ({ data, onClose }: FormSectionProps) => {
           <div className="col-span-full">
             <table className="table w-full">
               <thead>
-                <th className="text-left">Area</th>
-                <th className=""></th>
+                <tr>
+                  <th className="text-left">Area</th>
+                  <th className=""></th>
+                </tr>
               </thead>
               <tbody>
-                {areas?.map((i: any, k: number) => (
-                  <tr>
-                    <td>
+                {routes?.map((i: any, k: number) => (
+                  <tr key={k}>
+                    <td className="p-2">
                       <AreaSelect
-                        initValue={i?.selectedArea}
-                        placeholder="search area name"
-                        required
+                        initValue={i?.selectedArea} placeholder="search area name"
                         value={i?.selectedArea}
-                        onChange={(e) => handleAreaChange(k, e)}
+                        onChange={(v) => handleAreaChange(k, v)}
                         autoload
-                        error={FormState?.errors?.routes as string | undefined}
+                        size="xs"
+                        error={(FormState?.errors?.['routes.' + k + '.area_id'] || FormState?.errors?.routes) as string | undefined}
                       />
                     </td>
-                    <td>
-                      <Button size="xs" onClick={() => removeAreas(k)}>
-                        <FaRegTimesCircle />
+                    <td className="text-right">
+                      <Button size="md" variant="error" onClick={() => removeRoutes(k)}>
+                        <FaRegTimesCircle className="h-4 w-4" />
                       </Button>
 
                     </td>
@@ -279,7 +260,12 @@ const FormSection = ({ data, onClose }: FormSectionProps) => {
                 ))}
 
                 <tr>
-                  <td colSpan={2} className="text-center" onClick={() => addAreas()}>Add Area</td>
+                  <td colSpan={2} className="text-center p-2">
+                    <Button size="xs" className="w-full" variant="info" onClick={() => addRoutes()}>
+                        <FaPlusCircle className="h-4 w-4" /> Tamah Area
+                      </Button>
+
+                  </td>
                 </tr>
 
               </tbody>

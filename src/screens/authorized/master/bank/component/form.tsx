@@ -6,11 +6,12 @@ import {
   Divider,
   Input,
   Modal,
-  Select,
 } from "@/components";
+import SelectDropdown from '@/components/select-dropdown';
+
 import { useBank } from "@/services/bank/hooks";
 import type { RootState } from "@/services/store";
-import type { BankData } from "./type";
+import { paymentTypeOptions, type BankData } from "./type";
 
 interface FormSectionProps {
   data?: BankData;
@@ -77,21 +78,14 @@ const FormSection = ({ data, onClose }: FormSectionProps) => {
             error={FormState?.errors?.name as string | undefined}
           />
 
-          <Select
+          <SelectDropdown<{ label: string; value: string }>
             label="Payment Type"
-            className="capitalize"
-            options={[
-              { label: "Choose One", value: "" },
-              { label: "Manual Transfer", value: "manual_transfer" },
-              { label: "Bank Transfer", value: "bank_transfer" },
-              { label: "QRIS", value: "qris" },
-              { label: "Gopay", value: "gopay" },
-              { label: "shopeepay", value: "shopeepay" },
-              { label: "Mandiri Va", value: "echannel" },
-            ]}
-            value={payment_type}
-            onChange={(e) => setPaymentType(e?.target?.value)}
-            error={FormState?.errors?.payment_type as string | undefined}
+            placeholder="Select Payment Type"
+            value={paymentTypeOptions.find((opt) => opt.value === payment_type) ?? null}
+            onChange={(opt) => setPaymentType(opt.value)}
+            onClear={() => setPaymentType('')}
+            getLabel={(opt) => opt.label}
+            data={paymentTypeOptions}
           />
 
           {payment_type == 'manual_transfer' && (

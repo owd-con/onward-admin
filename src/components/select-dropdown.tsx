@@ -54,9 +54,10 @@ export type RemoteDropdownProps<T, M extends RemoteMetaBase = RemoteMetaDefault>
   dropdownClassName?: string;
   contentClassName?: string;
   error?: string;
+  required?: boolean;
 };
 
-const RemoteDropdown = <T,>({ label, value, onChange, onClear, placeholder, prefix, suffix, renderItem, getLabel, fetchData, hook, data = [], error }: RemoteDropdownProps<T>) => {
+const RemoteDropdown = <T,>({ label, value, onChange, onClear, placeholder, prefix, suffix, renderItem, getLabel, fetchData, hook, data = [], required, error }: RemoteDropdownProps<T>) => {
   const [open, setOpen] = useState(false);
   const [currentData, setCurrentData] = useState<T[]>([]);
   const [page, setPage] = useState(1);
@@ -113,6 +114,7 @@ const RemoteDropdown = <T,>({ label, value, onChange, onClear, placeholder, pref
     <Dropdown
       trigger={
         <Input
+          required={required}
           label={label}
           placeholder={placeholder}
           className="flex-1"
@@ -133,7 +135,7 @@ const RemoteDropdown = <T,>({ label, value, onChange, onClear, placeholder, pref
         />
       }
       open={open}
-      className="flex-1"
+      className="flex-1 w-full"
       contentClassName="px-0 w-full"
     >
       <div ref={listRef} onScroll={handleScroll} className="max-h-80 overflow-auto border border-base-200 rounded">

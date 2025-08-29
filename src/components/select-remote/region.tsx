@@ -23,6 +23,7 @@ interface RegionSelectProps {
   label?: string;
   disabled?: boolean;
   error?: string;
+  size?: "xs" | "md" | "lg";
 }
 
 const RegionSelect: React.FC<RegionSelectProps> = ({
@@ -37,8 +38,11 @@ const RegionSelect: React.FC<RegionSelectProps> = ({
   label = "",
   required = false,
   disabled = false,
-  error="",
+  error= "",
+  size = "md",
 }) => {
+  const sizeClass = size === "xs" ? "input-xs	" : size === "lg" ? "input-lg" : "input-md";
+
   const { getArea, getAreaResult } = useArea();
 
   const [inputValue, setInputValue] = useState(initValue?.label || "");
@@ -165,7 +169,7 @@ useEffect(() => {
   return (
     <div className="relative w-full" ref={containerRef}>
       <Input
-        className="input input-bordered w-full pr-10"
+        className={`input input-bordered w-full pr-10 ${sizeClass}`}
         label={label}
         value={inputValue}
         onChange={handleInput}

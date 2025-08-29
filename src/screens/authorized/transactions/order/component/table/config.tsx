@@ -136,7 +136,7 @@ const createTableConfig = ({
       sortable: true,
       headerClass: '!text-center ',
       class: '!text-center',
-      component: (row: { payment_status: string }) => <div className="flex justify-center capitalize">{statusBadge(row?.payment_status)}</div>,
+      component: (row: { invoice_status: string }) => <div className="flex justify-center capitalize">{statusBadge(row?.invoice_status)}</div>,
     },
     action: {
       noRowClick: true,

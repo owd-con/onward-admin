@@ -1,7 +1,8 @@
-import { Select } from '@/components';
 import { useEffect, useMemo, useState } from 'react';
 
 import TableFilters from '@/components/ui/table/filter';
+import SelectDropdown from '@/components/select-dropdown';
+import { paymentOptions, statusOptions } from '../type';
 
 // TableFilter props: accept any filter shape
 type CommonFilters = {
@@ -49,31 +50,23 @@ const TableFilter: React.FC<TableFilterProps> = ({ table }) => {
   return (
     <TableFilters isActive={anyActive} isDirty={isDirty} handleClear={handleClear} handleFilter={handleFilter}>
       <div className="grid grid-cols-2 gap-3">
-        <Select
+        <SelectDropdown<{ label: string; value: string }>
           label="Status"
-          className="capitalize"
-          options={[
-            { label: 'Choose One', value: '', disabled: true },
-            { label: 'New', value: 'new' },
-            { label: 'Publish', value: 'published' },
-            { label: 'Prosess', value: 'process' },
-            { label: 'Overdue', value: 'overdue' },
-            { label: 'Completed', value: 'completed' },
-          ]}
-          value={status}
-          onChange={(e) => setStatus(e?.target?.value)}
+          placeholder="Filter Status"
+          value={statusOptions.find((opt) => opt.value === status) ?? null}
+          onChange={(opt) => setStatus(opt.value)}
+          onClear={() => setStatus('')}
+          getLabel={(opt) => opt.label}
+          data={statusOptions}
         />
-        <Select
+        <SelectDropdown<{ label: string; value: string }>
           label="Payment"
-          className="capitalize"
-          options={[
-            { label: 'Choose One', value: '', disabled: true },
-            { label: 'Unpaid', value: 'unpaid' },
-            { label: 'Paid', value: 'paid' },
-            { label: 'Partial Paid', value: 'partial_paid' },
-          ]}
-          value={payment_status}
-          onChange={(e) => setPaymentStatus(e?.target?.value)}
+          placeholder="Filter Payment"
+          value={paymentOptions.find((opt) => opt.value === payment_status) ?? null}
+          onChange={(opt) => setPaymentStatus(opt.value)}
+          onClear={() => setPaymentStatus('')}
+          getLabel={(opt) => opt.label}
+          data={paymentOptions}
         />
       </div>
     </TableFilters>

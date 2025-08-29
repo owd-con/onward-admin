@@ -6,13 +6,13 @@ import {
   Divider,
   Input,
   Modal,
-  Select,
 } from "@/components";
 import { useCategories } from "@/services/categories/hooks";
 import type { RootState } from "@/services/store";
-import CategorySelect from "@/components/select-remote/category";
+import SelectDropdown from '@/components/select-dropdown';
 
-import type { CategoryData } from "./type";
+import { hsLevelOptions, type CategoryData } from "./type";
+import clsx from "clsx";
 
 interface FormSectionProps {
   data?: CategoryData;
@@ -22,15 +22,17 @@ interface FormSectionProps {
 const FormSection = ({ data, onClose }: FormSectionProps) => {
   const FormState = useSelector((state: RootState) => state.form);
 
-  type ParentValue = { id: string | number; [key: string]: any };
-
   const [code, setCode] = useState<string>("");
   const [name_id, setNameID] = useState<string>("");
   const [name_en, setNameEn] = useState<string>("");
   const [level, setLevel] = useState<string>("");
-  const [selectedParent, setSelectedParent] = useState<{label: string; value: ParentValue;} | null>(null);
+  const [selectedParent, setSelectedParent] = useState<any | null>(null);
 
-  const { createCategories, createCategoriesResult, updateCategories, updateCategoriesResult } = useCategories();
+  const { getCategories, getCategoriesResult, createCategories, createCategoriesResult, updateCategories, updateCategoriesResult } = useCategories();
+
+  const fetchData = (page: number, search?: string) => {
+    getCategories({ page, search });
+  };
 
   const onSubmit = async () => {
     const payload = {
@@ -38,7 +40,7 @@ const FormSection = ({ data, onClose }: FormSectionProps) => {
       name_id,
       name_en,
       level,
-      parent_id: selectedParent?.value?.id ?  String(selectedParent?.value?.id): ''
+      parent_id: selectedParent?.id ?? ''
     };
 
     if (data) {
@@ -60,10 +62,7 @@ const FormSection = ({ data, onClose }: FormSectionProps) => {
       setNameID(data?.name_id ?? "");
       setNameEn(data?.name_en ?? "");
       setLevel(data?.hs_level ?? "");
-
-      if (data?.parent) {
-        setSelectedParent({ label: `${data.parent?.hs_code} - ${data?.parent?.name_id}`, value: {id: data.parent?.id} });
-      }
+      setSelectedParent(data?.parent);
     }
   }, [data]);
 
@@ -82,20 +81,31 @@ const FormSection = ({ data, onClose }: FormSectionProps) => {
       <Divider />
       <Modal.Body className="space-y-2 lg:space-y-4 overflow-auto scroll-smooth !max-h-[calc(100vh-300px)]">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-2 ">
-          <CategorySelect label="Parent" initValue={selectedParent} placeholder="search name" value={selectedParent} onChange={(v) => setSelectedParent(v)} autoload />
+          <SelectDropdown<any>
+            label="Parent"
+            placeholder="Select Parent"
+            value={selectedParent}
+            onChange={setSelectedParent}
+            onClear={() => setSelectedParent(null)}
+            getLabel={(item) => item.name_id ?? ''}
+            renderItem={(item) => (
+              <div className={clsx('flex place-items-center place-content-between')}>
+                {item.name_id}
+                <span className="text-base-content/50">{item?.hs_code}</span>
+              </div>
+            )}
+            fetchData={fetchData}
+            hook={getCategoriesResult}
+          />
 
-          <Select
+          <SelectDropdown<{ label: string; value: string; }>
             label="Level"
-            className="capitalize"
-            options={[
-              { label: "Choose One", value: "" },
-              { label: "Chapter", value: "chapter" },
-              { label: "Hading", value: "heading" },
-              { label: "Subheading", value: "subheading" },
-              { label: "Item", value: "item" },
-            ]}
-            value={level}
-            onChange={(e) => setLevel(e?.target?.value)}
+            placeholder="Select Level"
+            value={hsLevelOptions.find((opt) => opt.value === level) ?? null}
+            onChange={(opt) => setLevel(opt.value)}
+            onClear={() => setLevel('')}
+            getLabel={(opt) => opt.label}
+            data={hsLevelOptions}
           />
 
           <Input
