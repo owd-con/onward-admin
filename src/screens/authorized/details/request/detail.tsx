@@ -80,8 +80,7 @@ export const RequestDetailBody = ({ data }: { data: RequestDetail }) => {
   const isCarrierWinner = !!data.carrier;
 
   return (
-    <div className="space-y-6">
-      {/* Header Section */}
+    <div className="space-y-6 ">
       <div className="px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <Section title="Request Information">

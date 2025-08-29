@@ -54,7 +54,23 @@ const createTableConfig = ({
 
           <div className="text-xs font-normal tracking-wide capitalize">
             <span className="font-semibold">{row?.code || '-'}</span>
-            <span className="block text-xs text-gray-500">{row?.service?.name || '-'}</span>
+            <span className="block text-xs text-gray-500">
+              {(() => {
+                let current:
+                  | undefined
+                  | {
+                      name: string;
+                      level?: string;
+                      parent?: any;
+                    } = row?.service;
+
+                while (current && current.level !== 'type') {
+                  current = current.parent;
+                }
+
+                return current?.name || '-';
+              })()}
+            </span>
           </div>
         </div>
       ),

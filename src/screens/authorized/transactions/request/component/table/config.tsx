@@ -29,7 +29,7 @@ const createTableConfig = ({
     code: {
       title: '# Code',
       sortable: true,
-      component: (row: { id: string; service: { name: string; mode: string }; code: string }) => {
+      component: (row: { id: string; service: { name: string; mode: string; alias_name: string }; code: string }) => {
         const { show } = useDrawerDetail();
 
         return (
@@ -38,7 +38,23 @@ const createTableConfig = ({
 
             <div className="text-xs font-normal tracking-wide capitalize">
               <span className="font-semibold">{row?.code || '-'}</span>
-              <span className="block text-xs text-gray-500">{row?.service?.name || '-'}</span>
+              <span className="block text-xs text-gray-500">
+                {(() => {
+                  let current:
+                    | undefined
+                    | {
+                        name: string;
+                        level?: string;
+                        parent?: any;
+                      } = row?.service;
+
+                  while (current && current.level !== 'type') {
+                    current = current.parent;
+                  }
+
+                  return current?.name || '-';
+                })()}
+              </span>
             </div>
           </div>
         );
@@ -191,11 +207,14 @@ const createTableConfig = ({
     carrier: {
       title: 'Winner',
       sortable: true,
-      component: (row: { carrier: { name: string } }) => (
-        <div className="text-xs font-normal tracking-wide capitalize">
-          <span className="font-semibold">{row?.carrier?.name || '-'}</span>
-        </div>
-      ),
+      component: (row: { carrier: { name: string; id: string } }) => {
+        const { show } = useDrawerDetail();
+        return (
+          <div className="text-xs font-normal tracking-wide capitalize cursor-pointer" onClick={() => show({ id: row?.carrier?.id, type: 'company' })}>
+            <span className="font-semibold">{row?.carrier?.name || '-'}</span>
+          </div>
+        );
+      },
     },
     action: {
       noRowClick: true,

@@ -11,7 +11,7 @@ const createTableConfig = ({
   onClick,
   filter = {
     type: 'carrier',
-    order_by: '-created_at'
+    order_by: '-created_at',
   },
 }: {
   onReload: () => void;
@@ -28,7 +28,7 @@ const createTableConfig = ({
       sortable: false,
       width: 60,
       component: (row: any) => (
-        <div className="w-10 h-10 flex items-center justify-center rounded bg-base-200 text-base-content/70">
+        <div className="cursor-pointer w-10 h-10 flex items-center justify-center rounded bg-base-200 text-base-content/70">
           {row.logo ? <img src={row.logo} alt={row.name} className="w-10 h-10 object-contain rounded" /> : <span className="text-sm font-bold">{row.name?.[0] ?? '?'}</span>}
         </div>
       ),
@@ -38,7 +38,7 @@ const createTableConfig = ({
       title: 'Name / Brand',
       sortable: true,
       component: (row: any) => (
-        <div className="text-sm font-semibold">
+        <div className="cursor-pointer text-sm font-semibold">
           {row.name || '-'}
           {row.brand && <div className="text-xs text-base-content/60 font-normal truncate">{row.brand}</div>}
         </div>
@@ -49,7 +49,7 @@ const createTableConfig = ({
       title: 'Owner',
       sortable: false,
       component: (row: any) => (
-        <div className="text-sm font-normal">
+        <div className="cursor-pointer text-sm font-normal">
           {row.owner_user?.display_name || '-'}
           <div className="text-xs text-base-content/60 truncate">{row.owner_user?.email || ''}</div>
         </div>
@@ -59,26 +59,26 @@ const createTableConfig = ({
     contact: {
       title: 'Phone',
       sortable: false,
-      component: (row: any) => <div className="text-sm">{row.phone || '-'}</div>,
+      component: (row: any) => <div className="cursor-pointer text-sm">{row.phone || '-'}</div>,
     },
 
     entities: {
       title: 'Entity',
       sortable: true,
-      component: (row: any) => <div className="text-sm">{row.entities || '-'}</div>,
+      component: (row: any) => <div className="cursor-pointer text-sm">{row.entities || '-'}</div>,
     },
 
     industry: {
       title: 'Industry',
       sortable: true,
-      component: (row: any) => <div className="text-sm">{row.industry || '-'}</div>,
+      component: (row: any) => <div className="cursor-pointer text-sm">{row.industry || '-'}</div>,
     },
 
     region: {
       title: 'Area',
       sortable: false,
       component: (row: any) => (
-        <div className="text-sm font-normal truncate max-w-[200px]" title={row.region?.alias_name || '-'}>
+        <div className="cursor-pointer text-sm font-normal truncate max-w-[200px]" title={row.region?.alias_name || '-'}>
           {row.region ? `${row.region.administrative_area?.regency ?? ''}${row.region.administrative_area?.province ? ', ' + row.region.administrative_area.province : ''}` : '-'}
         </div>
       ),
@@ -87,7 +87,7 @@ const createTableConfig = ({
     terms_of_payment: {
       title: 'TOP',
       sortable: true,
-      component: (row: any) => <div className="text-sm">{row.terms_of_payment ? `${row.terms_of_payment} days` : '-'}</div>,
+      component: (row: any) => <div className="cursor-pointer text-sm">{row.terms_of_payment ? `${row.terms_of_payment} days` : '-'}</div>,
     },
 
     verified: {

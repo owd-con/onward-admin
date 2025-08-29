@@ -18,7 +18,7 @@ const ShipperPage = () => {
     return createTableConfig({
       onClick: (v) => {
         const value = v as { id: string };
-        show(value?.id, 'company');
+        show({ id: value?.id, type: 'company' });
       },
       onReload: () => {
         Table.boot();
