@@ -1,4 +1,3 @@
-import { useDispatch } from "react-redux";
 import { useFormActions } from "../form/hooks";
 import {
   useLazyGetBankQuery,
@@ -9,8 +8,6 @@ import {
 } from "./api";
 
 export const useBank = () => {
-  const dispatch = useDispatch();
-
   const { failureWithTimeout } = useFormActions();
   const [triggerGetBank, getBankResult] = useLazyGetBankQuery();
   const [triggerShowBank, showBankResult] = useLazyShowBankQuery();

@@ -17,7 +17,6 @@ import type { RootState } from "@/services/store";
 import { pricingSchemaOptions, unitOptions, type PricingData } from "../type";
 import SelectDropdown from '@/components/select-dropdown';
 import AreaSelect from "@/components/select-remote/area";
-import RegionSelect from "@/components/select-remote/region";
 
 interface FormSectionProps {
   data?: PricingData;
@@ -27,8 +26,8 @@ interface FormSectionProps {
 type SelectedValue = { id: string | number; [key: string]: any };
 
 interface AreaItem {
-  area_id?: '',
-  selectedArea: SelectedValue | null;
+  area_id?: string | number,
+  selectedArea: {label: string; value: SelectedValue;} | null | null;
 }
 
 const FormSection = ({ data, onClose }: FormSectionProps) => {
@@ -85,10 +84,23 @@ const FormSection = ({ data, onClose }: FormSectionProps) => {
     setRoutes(routes.filter((_, i) => i !== index));
   };
 
-  const handleAreaChange = (key: number, value: SelectedValue) => {
+  const handleAreaChange = (key: number, v: { label: string; value: object } | null) => {
     const updatedRoutes = [...routes];
-    updatedRoutes[key].area_id = value?.value?.id ? String(value?.value?.id) : '';
-    updatedRoutes[key].selectedArea = value;
+
+    if (
+      v && v.value && typeof v.value === "object" && "id" in v.value
+    ) {
+      updatedRoutes[key].area_id = String(v.value.id);
+
+      updatedRoutes[key].selectedArea = {
+        label: v.label,
+        value: v.value as SelectedValue
+      };
+    }else{
+      updatedRoutes[key].area_id = '';
+      updatedRoutes[key].selectedArea = null;
+    }
+
     setRoutes(updatedRoutes);
   };
 

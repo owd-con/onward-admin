@@ -1,10 +1,10 @@
 import { useEffect } from "react";
 import { Button, Divider, Modal } from "@/components";
 import { useCompanies } from "@/services/companies/hooks";
-import type { CarrierData } from "../type";
+import type { CompanyData } from "../type";
 
 interface VerifyFormProps {
-  data?: CarrierData;
+  data?: CompanyData;
   onClose: () => void;
 }
 

@@ -142,11 +142,11 @@ const DetailPage = () => {
                   <InfoList contentPosition="bottom" title="Freight Basis" contentClass="capitalize" content={`${data?.freight_terms?.code}`} />
                 )}
                 <InfoList contentPosition="bottom" title="Weight" content={`${data?.weight} Kg`}  />
-                {data?.volume > 0 && (
+                {(data?.volume && data?.volume > 0) && (
                   <InfoList contentPosition="bottom" title="Volume" content={`${currencyFormat(data?.volume)} cm³`}  />
                 )}
 
-                {data?.container_quantity > 0 && (
+                {(data?.container_quantity && data?.container_quantity > 0) && (
                   <InfoList contentPosition="bottom" title="Container Quantity" content={data?.container_quantity}  />
                 )}
 

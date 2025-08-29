@@ -68,7 +68,7 @@ const TableFilter: React.FC<TableFilterProps> = ({ table }) => {
           hook={getUsergroupResult}
         />
 
-        <SelectDropdown<{ label: string; value: string; type: string }>
+        <SelectDropdown<{ label: string; value: string }>
           label="Status"
           placeholder="Select Status"
           value={statusOptions.find((opt) => opt.value === status) ?? null}

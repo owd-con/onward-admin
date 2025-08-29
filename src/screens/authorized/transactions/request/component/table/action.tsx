@@ -1,5 +1,3 @@
-import { useNavigate } from "react-router-dom";
-
 import { MdMoreVert } from "react-icons/md";
 import { Button, Dropdown, useEnigmaUI } from "@/components";
 import type { RequestData } from "../type";
@@ -11,7 +9,6 @@ interface TableActionsProps {
 }
 
 const TableActions = ({ row, reload }: TableActionsProps) => {
-  const navigate = useNavigate();
   const { openModal, closeModal } = useEnigmaUI();
 
   const handleReopen = () => {

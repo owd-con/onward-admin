@@ -1,5 +1,5 @@
 export interface PaymentData {
-  id: string | number;
+  id: string;
   company_id?: string;
   bank_id?: string;
   ref_id: string;

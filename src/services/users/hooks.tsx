@@ -1,4 +1,3 @@
-import { useDispatch } from "react-redux";
 import { useFormActions } from "../form/hooks";
 import {
   useLazyGetUserQuery,
@@ -8,8 +7,6 @@ import {
 } from "./api";
 
 export const useUsers = () => {
-  const dispatch = useDispatch();
-
   const { failureWithTimeout } = useFormActions();
   const [triggerGetUser, getUserResult] = useLazyGetUserQuery();
   const [createUserMutation, createUserResult] = useCreateUserMutation();

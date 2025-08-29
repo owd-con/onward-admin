@@ -38,7 +38,7 @@ const FormSection = ({
       bank_id,
     }
 
-    payPayment({id: data?.id, payload });
+    payPayment({ id: data?.id ?? '', payload });
   };
 
   useEffect(() => {

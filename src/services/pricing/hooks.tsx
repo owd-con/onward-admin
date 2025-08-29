@@ -1,4 +1,3 @@
-import { useDispatch } from "react-redux";
 import { useFormActions } from "../form/hooks";
 import {
   useLazyGetPricingQuery,
@@ -9,8 +8,6 @@ import {
 } from "./api";
 
 export const usePricing = () => {
-  const dispatch = useDispatch();
-
   const { failureWithTimeout } = useFormActions();
   const [triggerGetPricing, getPricingResult] = useLazyGetPricingQuery();
   const [triggerShowPricing, showPricingResult] = useLazyShowPricingQuery();
@@ -28,7 +25,7 @@ export const usePricing = () => {
     }
   };
 
-  const showPricing = async (id: string) => {
+  const showPricing = async (id: string | number) => {
     try {
       await triggerShowPricing({ id }).unwrap();
     } catch (error) {

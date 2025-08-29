@@ -8,11 +8,7 @@ import useTable from "@/services/table/hooks";
 const WaitingListPage = () => {
 
   const tableConfig = useMemo(() => {
-    return createTableConfig({
-      onReload: () => {
-        Table.boot();
-      },
-    });
+    return createTableConfig({});
   }, []);
 
   const Table = useTable("subscribe", tableConfig);

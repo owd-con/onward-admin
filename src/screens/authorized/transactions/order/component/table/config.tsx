@@ -5,30 +5,6 @@ import { MdArrowForward } from 'react-icons/md';
 import type { OrderData } from '../type';
 import TableActions from './action';
 
-const getStatusBadge = (status: string) => {
-  const normalized = status.toLowerCase();
-  switch (normalized) {
-    case 'new':
-      return 'badge-default';
-    case 'pending':
-      return 'badge-default';
-    case 'on_pickup':
-      return 'badge-warning';
-    case 'unpaid':
-      return 'badge-warning';
-    case 'on_delivery':
-      return 'badge-info';
-    case 'partial_paid':
-      return 'badge-info';
-    case 'delivered':
-      return 'badge-success';
-    case 'paid':
-      return 'badge-success';
-    default:
-      return 'badge-error';
-  }
-};
-
 const createTableConfig = ({
   onReload,
   onClick,

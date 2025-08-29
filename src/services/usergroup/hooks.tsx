@@ -1,4 +1,3 @@
-import { useDispatch } from "react-redux";
 import { useFormActions } from "../form/hooks";
 import {
   useLazyGetUsergroupQuery,
@@ -9,8 +8,6 @@ import {
 } from "./api";
 
 export const useUsergroup = () => {
-  const dispatch = useDispatch();
-
   const { failureWithTimeout } = useFormActions();
   const [triggerGetUsergroup, getUsergroupResult] = useLazyGetUsergroupQuery();
   const [triggerShowUsergroup, showUsergroupResult] = useLazyShowUsergroupQuery();

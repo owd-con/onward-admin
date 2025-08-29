@@ -1,4 +1,3 @@
-import { useDispatch } from "react-redux";
 import { useFormActions } from "../form/hooks";
 import {
   useLazyGetServiceQuery,
@@ -9,8 +8,6 @@ import {
 } from "./api";
 
 export const useService = () => {
-  const dispatch = useDispatch();
-
   const { failureWithTimeout } = useFormActions();
   const [triggerGetService, getServiceResult] = useLazyGetServiceQuery();
   const [triggerShowService, showServiceResult] = useLazyShowServiceQuery();
