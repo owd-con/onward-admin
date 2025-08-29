@@ -14,7 +14,7 @@ const PaidForm: React.FC<PaidFormProps> = ({ data, onClose }) => {
   const onSubmit = async () => {
     if (!data?.id) return;
     const payload = {};
-    paidRefund({ id: data.id, payload });
+    paidRefund({ id: data.id ?? '', payload });
   };
 
   useEffect(() => {

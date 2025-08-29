@@ -36,7 +36,7 @@ const FormSection = ({
       bank_name,
     }
 
-    updateRefund({id: data?.id, payload });
+    updateRefund({id: data?.id ?? '', payload });
   };
 
   useEffect(() => {

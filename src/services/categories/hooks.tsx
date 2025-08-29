@@ -1,4 +1,3 @@
-import { useDispatch } from "react-redux";
 import { useFormActions } from "../form/hooks";
 import {
   useLazyGetCategoriesQuery,
@@ -9,8 +8,6 @@ import {
 } from "./api";
 
 export const useCategories = () => {
-  const dispatch = useDispatch();
-
   const { failureWithTimeout } = useFormActions();
   const [triggerGetCategories, getCategoriesResult] = useLazyGetCategoriesQuery();
   const [triggerShowCategories, showCategoriesResult] = useLazyShowCategoriesQuery();

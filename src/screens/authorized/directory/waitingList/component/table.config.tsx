@@ -1,7 +1,7 @@
 import config from '@/services/table/const';
 import { dateFormat } from '@/utils/common';
 
-const createTableConfig = ({ onReload, filter }: { onReload: () => void; filter?: Record<string, unknown> }) => ({
+const createTableConfig = ({ filter }: { filter?: Record<string, unknown> }) => ({
   ...config,
   url: '/subscribe',
   filter,

@@ -1,4 +1,3 @@
-import { useDispatch } from 'react-redux';
 import { useFormActions } from '../form/hooks';
 import {
   useCloseRequestMutation,
@@ -12,8 +11,6 @@ import {
 } from './api';
 
 export const useRequest = () => {
-  const dispatch = useDispatch();
-
   const { failureWithTimeout } = useFormActions();
   const [triggerGetRequest, getRequestResult] = useLazyGetRequestQuery();
   const [triggerShowRequest, showRequestResult] = useLazyShowRequestQuery();

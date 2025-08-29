@@ -1,10 +1,10 @@
 import { useEffect } from "react";
 import { Button, Divider, Modal } from "@/components";
 import { useRequest } from "@/services/request/hooks";
-import type { RequestData } from "./type";
+import type { OrderData } from "./type";
 
 interface DeleteFormProps {
-  data?: RequestData;
+  data?: OrderData;
   onClose: () => void;
 }
 

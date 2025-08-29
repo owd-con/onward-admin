@@ -1,9 +1,7 @@
-import { useDispatch } from "react-redux";
 import { useFormActions } from "../form/hooks";
 import { useLazyGetMeQuery, useUpdateMePasswordMutation, useUpdateMeMutation } from "./api";
 
 export const useProfile = () => {
-  const dispatch = useDispatch();
   const { failureWithTimeout } = useFormActions();
   const [getMe, getMeResult] = useLazyGetMeQuery();
   const [updateMePasswordMutation, updateMePasswordResult] = useUpdateMePasswordMutation();

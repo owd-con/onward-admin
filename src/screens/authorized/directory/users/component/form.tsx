@@ -6,8 +6,6 @@ import {
   Divider,
   Input,
   Modal,
-  Select,
-  type SelectOption,
 } from "@/components";
 import SelectDropdown from '@/components/select-dropdown';
 

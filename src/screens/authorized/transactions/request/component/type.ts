@@ -17,10 +17,10 @@ export interface RequestData {
   destination?: any;
   destination_port?: any;
 
-  container_quantity: number;
-  quantity_of_truck: number;
-  weight: number;
-  volume: number;
+  container_quantity?: number;
+  quantity_of_truck?: number;
+  weight?: number;
+  volume?: number;
 
   shipping_date: string; // ISO string dari time.Time
   note: string;

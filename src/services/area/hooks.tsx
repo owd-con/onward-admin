@@ -1,4 +1,3 @@
-import { useDispatch } from "react-redux";
 import { useFormActions } from "../form/hooks";
 import {
   useLazyFindAreaQuery,
@@ -10,8 +9,6 @@ import {
 } from "./api";
 
 export const useArea = () => {
-  const dispatch = useDispatch();
-
   const { failureWithTimeout } = useFormActions();
   const [triggerFindArea, getFindResult] = useLazyFindAreaQuery();
   const [triggerGetArea, getAreaResult] = useLazyGetAreaQuery();

@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
 
 import { PageBody, PageHeader } from '@/components/layout';
 import useTable from '@/services/table/hooks';

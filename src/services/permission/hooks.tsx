@@ -1,11 +1,8 @@
-import { useDispatch } from "react-redux";
-import { useFormActions } from "../form/hooks";
 import {
   useLazyGetPermissionQuery,
 } from "./api";
 
 export const usePermission = () => {
-  const dispatch = useDispatch();
 
   const [triggerGetPermssion, getPermissionResult] = useLazyGetPermissionQuery();
 

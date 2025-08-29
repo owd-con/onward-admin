@@ -33,7 +33,7 @@ const LoginPage = () => {
             placeholder="your@email.com"
             value={username}
             onChange={(e) => setUsername(e?.target?.value)}
-            error={FormState?.errors?.identifier}
+            error={FormState?.errors?.identifier as string | ''}
           />
 
           <Input
@@ -42,7 +42,7 @@ const LoginPage = () => {
             type="password"
             value={password}
             onChange={(e) => setPassword(e?.target?.value)}
-            error={FormState?.errors?.password}
+            error={FormState?.errors?.password as string | ''}
           />
           <Button
             shape="block"

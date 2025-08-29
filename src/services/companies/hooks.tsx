@@ -1,4 +1,3 @@
-import { useDispatch } from "react-redux";
 import { useFormActions } from "../form/hooks";
 import {
   useLazyGetCompaniesQuery,
@@ -10,8 +9,6 @@ import {
 } from "./api";
 
 export const useCompanies = () => {
-  const dispatch = useDispatch();
-
   const { failureWithTimeout } = useFormActions();
   const [triggerGetCompanies, getCompaniesResult] = useLazyGetCompaniesQuery();
   const [triggerShowCompanies, showCompaniesResult] = useLazyShowCompaniesQuery();
