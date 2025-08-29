@@ -1,14 +1,15 @@
-import { useDispatch } from "react-redux";
-import { useFormActions } from "../form/hooks";
+import { useDispatch } from 'react-redux';
+import { useFormActions } from '../form/hooks';
 import {
-  useLazyGetRequestQuery,
-  useLazyShowRequestQuery,
-  useCreateRequestMutation,
-  useUpdateRequestMutation,
-  useRemoveRequestMutation,
   useCloseRequestMutation,
+  useCreateRequestMutation,
+  useLazyGetRequestQuery,
+  useLazyShowRequestOfferQuery,
+  useLazyShowRequestQuery,
+  useRemoveRequestMutation,
   useReopenRequestMutation,
-} from "./api";
+  useUpdateRequestMutation,
+} from './api';
 
 export const useRequest = () => {
   const dispatch = useDispatch();
@@ -16,6 +17,7 @@ export const useRequest = () => {
   const { failureWithTimeout } = useFormActions();
   const [triggerGetRequest, getRequestResult] = useLazyGetRequestQuery();
   const [triggerShowRequest, showRequestResult] = useLazyShowRequestQuery();
+  const [triggerShowRequestOffer, showRequestOfferResult] = useLazyShowRequestOfferQuery();
   const [createRequestMutation, createRequestResult] = useCreateRequestMutation();
   const [updateRequestMutation, updateRequestResult] = useUpdateRequestMutation();
   const [removeRequestMutation, removeRequestResult] = useRemoveRequestMutation();
@@ -27,7 +29,7 @@ export const useRequest = () => {
       await triggerGetRequest(params).unwrap();
     } catch (err) {
       if (import.meta.env.DEV) {
-        console.error("error:", err);
+        console.error('error:', err);
       }
     }
   };
@@ -35,6 +37,16 @@ export const useRequest = () => {
   const showRequest = async (id: string) => {
     try {
       await triggerShowRequest({ id }).unwrap();
+    } catch (error) {
+      if (import.meta.env.DEV) {
+        console.error('error:', error);
+      }
+    }
+  };
+
+  const showRequestOffer = async (id: string) => {
+    try {
+      await triggerShowRequestOffer({ id }).unwrap();
     } catch (error) {
       if (import.meta.env.DEV) {
         console.error('error:', error);
@@ -50,13 +62,7 @@ export const useRequest = () => {
     }
   };
 
-  const updateRequest = async ({
-    id,
-    payload,
-  }: {
-    id: string | number;
-    payload: object;
-  }) => {
+  const updateRequest = async ({ id, payload }: { id: string | number; payload: object }) => {
     try {
       await updateRequestMutation({ id, payload }).unwrap();
     } catch (err) {
@@ -64,13 +70,7 @@ export const useRequest = () => {
     }
   };
 
-  const removeRequest = async ({
-    id,
-    payload,
-  }: {
-    id: string | number;
-    payload: object;
-  }) => {
+  const removeRequest = async ({ id, payload }: { id: string | number; payload: object }) => {
     try {
       await removeRequestMutation({ id, payload }).unwrap();
     } catch (err) {
@@ -78,13 +78,7 @@ export const useRequest = () => {
     }
   };
 
-  const closeRequest = async ({
-    id,
-    payload,
-  }: {
-    id: string | number;
-    payload: object;
-  }) => {
+  const closeRequest = async ({ id, payload }: { id: string | number; payload: object }) => {
     try {
       await closeRequestmutation({ id, payload }).unwrap();
     } catch (err) {
@@ -92,13 +86,7 @@ export const useRequest = () => {
     }
   };
 
-  const reopenRequest = async ({
-    id,
-    payload,
-  }: {
-    id: string | number;
-    payload: object;
-  }) => {
+  const reopenRequest = async ({ id, payload }: { id: string | number; payload: object }) => {
     try {
       await reopenRequestMutation({ id, payload }).unwrap();
     } catch (err) {
@@ -111,6 +99,8 @@ export const useRequest = () => {
     getRequestResult,
     showRequest,
     showRequestResult,
+    showRequestOffer,
+    showRequestOfferResult,
     createRequest,
     createRequestResult,
     updateRequest,

@@ -69,7 +69,7 @@ export function statusBadge(status: string): React.ReactNode {
   const label = normalized.replace(/_/g, ' ');
 
   return (
-    <Badge variant={variant} size="sm">
+    <Badge variant={variant} size="xs">
       {label}
     </Badge>
   );

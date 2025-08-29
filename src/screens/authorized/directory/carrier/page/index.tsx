@@ -1,23 +1,23 @@
+import { CirclePlus } from 'lucide-react';
 import { useMemo } from 'react';
-import { useNavigate } from "react-router-dom";
 
-import { CirclePlus }  from "lucide-react";
-import {PageHeader, PageBody} from "@/components/layout";
 import { Button, useEnigmaUI } from '@/components';
+import { PageBody, PageHeader } from '@/components/layout';
+import { useDrawerDetail } from '@/screens/authorized/details';
 import useTable from '@/services/table/hooks';
 
 import FormSection from '../component/form';
 import createTableConfig from '../component/table/config';
 
 const CarrierPage = () => {
-  const navigate = useNavigate();
+  const { show } = useDrawerDetail();
   const { openModal, closeModal } = useEnigmaUI();
 
   const tableConfig = useMemo(() => {
     return createTableConfig({
       onClick: (v) => {
-        const value = v as { id: string | number };
-        navigate(`/directory/carrier/${value?.id}`);
+        const value = v as { id: string | '' };
+        show(value?.id, 'company');
       },
       onReload: () => {
         Table.boot();
@@ -45,13 +45,7 @@ const CarrierPage = () => {
     <div className="max-h-screen">
       <PageHeader title="Carrier">
         <Table.Tools downloadable>
-          <Button
-            size="sm"
-            variant="info"
-            styleType="soft"
-            className="hover:!text-white"
-            onClick={handleOpen}
-          >
+          <Button size="sm" variant="info" styleType="soft" className="hover:!text-white" onClick={handleOpen}>
             <CirclePlus size={18} />
             Create
           </Button>

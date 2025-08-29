@@ -1,18 +1,11 @@
-import { createPortal } from "react-dom";
-import { useEffect, useRef, useState } from "react";
-import type { DrawerProps } from "./types";
+import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import type { DrawerProps } from './types';
 
-export const Drawer = ({
-  open,
-  onClose,
-  children,
-  position = "right",
-  closeOnOutsideClick = true,
-  className,
-}: DrawerProps) => {
+export const Drawer = ({ open, onClose, children, position = 'right', closeOnOutsideClick = true, className }: DrawerProps) => {
   const ref = useRef<HTMLDivElement>(null);
   const [shouldRender, setShouldRender] = useState(open);
-  const [animClass, setAnimClass] = useState("");
+  const [animClass, setAnimClass] = useState('');
 
   useEffect(() => {
     if (open) {
@@ -36,47 +29,32 @@ export const Drawer = ({
     };
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose?.();
+      if (e.key === 'Escape') onClose?.();
     };
 
     if (open) {
-      document.addEventListener("mousedown", handleClickOutside);
-      document.addEventListener("keydown", handleKeyDown);
+      document.addEventListener('mousedown', handleClickOutside);
+      document.addEventListener('keydown', handleKeyDown);
     }
 
     return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
     };
   }, [open, onClose, closeOnOutsideClick]);
 
   if (!shouldRender) return null;
 
-  const baseDrawerClass =
-    "fixed top-0 h-full w-[22rem] bg-base-100 shadow-xl z-50";
+  const baseDrawerClass = 'fixed top-0 h-full w-[22rem] bg-base-100 shadow-xl z-50';
 
-  const positionClass = position === "right" ? "right-0" : "left-0";
+  const positionClass = position === 'right' ? 'right-0' : 'left-0';
 
   return createPortal(
     <div className="fixed inset-0 z-40 bg-black/40" onClick={onClose}>
-      <div
-        ref={ref}
-        onClick={(e) => e.stopPropagation()}
-        onAnimationEnd={handleAnimationEnd}
-        className={`${baseDrawerClass} ${positionClass} ${animClass} ${
-          className ?? ""
-        }`}
-      >
-        <button
-          onClick={onClose}
-          className="absolute top-3 right-3 text-gray-400 hover:text-gray-600 text-xl"
-          aria-label="Close drawer"
-        >
-          &times;
-        </button>
+      <div ref={ref} onClick={(e) => e.stopPropagation()} onAnimationEnd={handleAnimationEnd} className={`${baseDrawerClass} ${positionClass} ${animClass} ${className ?? ''}`}>
         {children}
       </div>
     </div>,
-    document.body
+    document.body,
   );
 };

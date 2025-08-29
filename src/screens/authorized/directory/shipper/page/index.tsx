@@ -1,24 +1,24 @@
-import { useMemo } from "react";
-import { useNavigate } from "react-router-dom";
+import { useMemo } from 'react';
 
-import { CirclePlus }  from "lucide-react";
-import {PageHeader, PageBody} from "@/components/layout";
-import { Button, useEnigmaUI } from "@/components";
-import useTable from "@/services/table/hooks";
+import { Button, useEnigmaUI } from '@/components';
+import { PageBody, PageHeader } from '@/components/layout';
+import useTable from '@/services/table/hooks';
+import { CirclePlus } from 'lucide-react';
 
-import createTableConfig from "../component/table/config";
-import FormSection from "../component/form";
+import { useDrawerDetail } from '@/screens/authorized/details';
+
+import FormSection from '../component/form';
+import createTableConfig from '../component/table/config';
 
 const ShipperPage = () => {
-  const navigate = useNavigate();
-
   const { openModal, closeModal } = useEnigmaUI();
+  const { show } = useDrawerDetail();
 
   const tableConfig = useMemo(() => {
     return createTableConfig({
       onClick: (v) => {
-        const value = v as { id: string | number };
-        navigate(`/directory/shipper/${value?.id}`);
+        const value = v as { id: string };
+        show(value?.id, 'company');
       },
       onReload: () => {
         Table.boot();
@@ -26,11 +26,11 @@ const ShipperPage = () => {
     });
   }, []);
 
-  const Table = useTable("shipper", tableConfig);
+  const Table = useTable('shipper', tableConfig);
 
   const handleOpen = () => {
     openModal({
-      id: "create-shipper",
+      id: 'create-shipper',
       content: (
         <FormSection
           onClose={() => {
@@ -46,13 +46,7 @@ const ShipperPage = () => {
     <div className="max-h-screen">
       <PageHeader title="Shipper">
         <Table.Tools downloadable>
-          <Button
-            size="sm"
-            variant="info"
-            styleType="soft"
-            className="hover:!text-white"
-            onClick={handleOpen}
-          >
+          <Button size="sm" variant="info" styleType="soft" className="hover:!text-white" onClick={handleOpen}>
             <CirclePlus size={18} />
             Create
           </Button>

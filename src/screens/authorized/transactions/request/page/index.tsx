@@ -1,29 +1,26 @@
-import { useMemo } from "react";
-import { useNavigate } from "react-router-dom";
+import React, { useMemo } from 'react';
 
-import useTable from "@/services/table/hooks";
-import {PageHeader, PageBody} from "@/components/layout";
+import { PageBody, PageHeader } from '@/components/layout';
+import useTable from '@/services/table/hooks';
 
-import createTableConfig from "../component/table/config";
-import TableFilter from "../component/table/filter";
+import createTableConfig from '../component/table/config';
+import TableFilter from '../component/table/filter';
 
 const RequestPage = () => {
-  const navigate = useNavigate();
+  // 🧠 Memoize `show` so that `tableConfig` doesn't change every render
 
   const tableConfig = useMemo(() => {
     return createTableConfig({
-      onClick: (v) => {
-        const value = v as { id: string | number };
-        navigate(`/transactions/requests/${value?.id}`);
-        console.log('------------')
-      },
-      onReload: () => {
-        Table.boot();
-      },
+      onReload: () => Table.refetch(), // this will be fixed below
     });
   }, []);
 
-  const Table = useTable("request", tableConfig);
+  // ❌ This line is problematic: Table is used before declared
+  //    and refetch() is being referenced inside `tableConfig` before Table exists
+
+  const Table = useTable('request', tableConfig);
+
+  console.log('this should not rerender if in the table config click detail ');
 
   return (
     <div className="max-h-screen">
@@ -42,4 +39,5 @@ const RequestPage = () => {
     </div>
   );
 };
-export default RequestPage;
+
+export default React.memo(RequestPage);

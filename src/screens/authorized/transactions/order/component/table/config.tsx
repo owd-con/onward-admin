@@ -131,12 +131,19 @@ const createTableConfig = ({
       sortable: false,
       component: (row: { total_charges: number }) => <div className="text-sm font-normal text-right tracking-wide capitalize">{currencyFormat(row?.total_charges)}</div>,
     },
-    payment_status: {
+    invoice_status: {
       title: 'Payment',
       sortable: true,
       headerClass: '!text-center ',
       class: '!text-center',
-      component: (row: { payment_status: string }) => <div className="flex justify-center capitalize">{statusBadge(row?.payment_status)}</div>,
+      component: (row: { invoice_status: string }) => <div className="flex justify-center capitalize">{statusBadge(row?.invoice_status)}</div>,
+    },
+    payable_status: {
+      title: 'Payable',
+      sortable: true,
+      headerClass: '!text-center ',
+      class: '!text-center',
+      component: (row: { payable_status: string }) => <div className="flex justify-center capitalize">{statusBadge(row?.payable_status)}</div>,
     },
     action: {
       noRowClick: true,

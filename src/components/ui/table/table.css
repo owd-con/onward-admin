@@ -85,7 +85,7 @@ table td:last-child {
 
 .table-hover tbody tr:hover td,
 .table-hover tbody tr:hover th {
-  @apply cursor-pointer bg-base-200/90 text-gray-600;
+  @apply bg-base-200/90 text-gray-600;
 }
 
 /* Striped */

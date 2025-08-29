@@ -62,13 +62,13 @@ const useTable = (name: string, config: any) => {
     }
   };
 
-  const boot = () => {
+  const boot = (overrideConfig?: any) => {
     const merged = {
-      ..._.clone(config),
+      ..._.clone(overrideConfig || config), // use param if provided, fallback to initial config
       ...(TableState || {}),
       filter: {
         ...(TableState?.filter || {}),
-        ...(config?.filter || {}), // config override tableState
+        ...((overrideConfig || config)?.filter || {}),
       },
     };
 
