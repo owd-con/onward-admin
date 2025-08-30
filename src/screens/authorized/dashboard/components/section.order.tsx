@@ -19,16 +19,16 @@ export const data = {
   ],
 };
 
-const options = {
-  plugins: {
-    datalabels: {
-      display: false, // This disables the data labels
-    },
-    legend: {
-      display: false, // You can keep the legend if desired
-    },
-  },
-};
+// const options = {
+//   plugins: {
+//     datalabels: {
+//       display: false, // This disables the data labels
+//     },
+//     legend: {
+//       display: false, // You can keep the legend if desired
+//     },
+//   },
+// };
 
 export default function OrderSection() {
   return (

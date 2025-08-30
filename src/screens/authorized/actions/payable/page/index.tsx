@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
 
 import { PageBody, PageHeader } from '@/components/layout';
 import useTable from '@/services/table/hooks';
@@ -8,8 +7,6 @@ import createTableConfig from '../component/table/config';
 import TableFilter from '../component/table/filter';
 
 const PayablePage = () => {
-  const navigate = useNavigate();
-
   const tableConfig = useMemo(() => {
     return createTableConfig({
       onReload: () => {

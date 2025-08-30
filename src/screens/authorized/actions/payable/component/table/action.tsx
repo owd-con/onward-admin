@@ -1,6 +1,7 @@
 import { MdMoreVert } from "react-icons/md";
 import { Button, Dropdown, useEnigmaUI } from "@/components";
 import type { PayableData } from "../type";
+import PaidForm from "../form/paid";
 
 interface TableActionsProps {
   row: PayableData; // Replace 'any' with a more specific type if available
@@ -14,14 +15,13 @@ const TableActions = ({ row, reload }: TableActionsProps) => {
     openModal({
       id: "payment-payable",
       content: (
-        <span>Hallo</span>
-        // <DeleteForm
-        //   data={row}
-        //   onClose={() => {
-        //     closeModal();
-        //     reload?.();
-        //   }}
-        // />
+        <PaidForm
+          data={row}
+          onClose={() => {
+            closeModal();
+            reload?.();
+          }}
+        />
       ),
     });
   };

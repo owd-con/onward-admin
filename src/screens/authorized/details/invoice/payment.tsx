@@ -1,4 +1,4 @@
-import { type FC, useEffect, useState } from 'react';
+import { type FC, useEffect } from 'react';
 
 import { useInvoicePayment } from '@/services/invoice_payment/hooks';
 import { currencyFormat, dateFormat } from '@/utils/common';
@@ -28,13 +28,6 @@ export const PaymentBody : FC<Props> = ({ id }) => {
     </div>
   );
 };
-
-const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
-  <div>
-    <div className="text-primary font-semibold mb-2">{title}</div>
-    <div className="space-y-2">{children}</div>
-  </div>
-);
 
 const InfoItem = ({ label, value }: { label: string; value: string | number | undefined }) => (
   <div>
