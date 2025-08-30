@@ -3,6 +3,7 @@ import { currencyFormat, dateFormat } from '@/utils/common';
 import type { PaymentData } from '../type';
 import TableActions from './action';
 import CopyLink from './copylink';
+import { useDrawerDetail } from '@/screens/authorized/details';
 
 const getStatusBadge = (status: string) => {
   const normalized = status.toLowerCase();
@@ -40,7 +41,14 @@ const createTableConfig = ({
       alias: 'created_at',
       title: 'Code',
       sortable: true,
-      component: (row: { ref_code: string }) => <div className="text-sm font-normal tracking-wide capitalize">{row?.ref_code || '-'}</div>,
+      component: (row: {ref_id: string; ref_type: string; ref_code: string }) => {
+        const { show } = useDrawerDetail();
+
+      return (
+        <div className="text-sm font-semibold tracking-wide cursor-pointer capitalize" onClick={() => show({ id: row?.ref_id, type: row?.ref_type === 'request' ? 'request': 'invoice' })}>{row?.ref_code || '-'}</div>
+      )
+    }
+
     },
     bank: {
       title: 'Bank',

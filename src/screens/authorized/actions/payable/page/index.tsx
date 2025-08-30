@@ -12,10 +12,6 @@ const PayablePage = () => {
 
   const tableConfig = useMemo(() => {
     return createTableConfig({
-      onClick: (v) => {
-        const value = v as { id: string | number };
-        navigate(`/actions/payable/${value?.id}`);
-      },
       onReload: () => {
         Table.boot();
       },

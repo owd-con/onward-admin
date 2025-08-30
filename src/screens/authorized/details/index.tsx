@@ -4,8 +4,10 @@ import { useEnigmaUI } from '@/components/enigma/index';
 import CompanyDetailDrawer from './company';
 import OrderDetailDrawer from './order';
 import RequestDetailDrawer from './request';
+import InvoiceDetailDrawer from './invoice';
+import PayableDetailDrawer from './payable';
 
-export type DetailType = 'company' | 'order' | 'request';
+export type DetailType = 'company' | 'order' | 'request' | 'invoice' | 'payable';
 export interface DetailIdentifier {
   id: string;
   type: DetailType;
@@ -37,6 +39,8 @@ export const useDrawerDetail = () => {
         company: <CompanyDetailDrawer id={showId} onClose={() => handleClose('company')} />,
         order: <OrderDetailDrawer id={showId} onClose={() => handleClose('order')} />,
         request: <RequestDetailDrawer id={showId} onClose={() => handleClose('request')} />,
+        invoice: <InvoiceDetailDrawer id={showId} onClose={() => handleClose('invoice')} />,
+        payable: <PayableDetailDrawer id={showId} onClose={() => handleClose('payable')} />,
       };
 
       openDrawer({

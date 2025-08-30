@@ -21,7 +21,7 @@ const createTableConfig = ({
       title: "Service",
       sortable: true,
       component: (row: { service: any }) => (
-        <div className="text-sm font-normal tracking-wide capitalize">
+        <div className="text-xs font-normal tracking-wide capitalize">
           {row?.service?.alias_name || '-'}
         </div>
       ),
@@ -30,8 +30,10 @@ const createTableConfig = ({
       title: "Origin",
       sortable: true,
       component: (row: { origin: any }) => (
-        <div className="text-sm font-normal tracking-wide capitalize">
-          {row?.origin?.alias_name || '-'}
+        <div className="text-xs font-semibold tracking-wide capitalize">
+          <span className="truncate max-w-[120px]" title={row?.origin?.alias_name}>
+            {row?.origin?.name || '-'}
+          </span>
         </div>
       ),
     },
@@ -39,15 +41,19 @@ const createTableConfig = ({
       title: "Destination",
       sortable: true,
       component: (row: { destination: any }) => (
-        <div className="text-sm font-normal tracking-wide capitalize">
-          {row?.destination?.alias_name || '-'}
+        <div className="text-xs font-semibold tracking-wide capitalize">
+          <span className="truncate max-w-[120px]" title={row?.destination?.alias_name}>
+            {row?.destination?.name || '-'}
+          </span>
         </div>
       ),
     },
     routes: {
       title: "Routes",
+      headerClass: '!text-center',
+      class: '!text-center',
       component: (row: PricingData) => (
-        <div className="text-sm font-normal tracking-wide capitalize">
+        <div className="text-xs font-normal tracking-wide capitalize">
           <TableRoute row={row}  />
         </div>
       ),
@@ -56,7 +62,7 @@ const createTableConfig = ({
       title: "Pricing Schema",
       sortable: true,
       component: (row: { pricing_schema: string }) => (
-        <div className="text-sm font-normal tracking-wide capitalize">
+        <div className="text-xs font-normal tracking-wide capitalize">
           {row?.pricing_schema?.replace('_', ' ') || "-"}
         </div>
       ),
@@ -65,7 +71,7 @@ const createTableConfig = ({
       title: "Unit",
       sortable: true,
       component: (row: { unit: string }) => (
-        <div className="text-sm font-normal tracking-wide capitalize">
+        <div className="text-xs font-normal tracking-wide capitalize">
           {row?.unit?.replace('_', ' ') || "-"}
         </div>
       ),
@@ -74,7 +80,7 @@ const createTableConfig = ({
       title: "Price",
       sortable: true,
       component: (row: { price: number }) => (
-        <div className="text-sm font-normal tracking-wide capitalize">
+        <div className="text-xs font-normal tracking-wide capitalize">
           {currencyFormat(row?.price)}
         </div>
       ),
@@ -83,7 +89,7 @@ const createTableConfig = ({
       title: "Min Weight",
       sortable: true,
       component: (row: { min_weight: number }) => (
-        <div className="text-sm font-normal tracking-wide capitalize">
+        <div className="text-xs font-normal tracking-wide capitalize">
           {row?.min_weight}
         </div>
       ),
@@ -92,7 +98,7 @@ const createTableConfig = ({
       title: "SLA",
       sortable: true,
       component: (row: { sla: string }) => (
-        <div className="text-sm font-normal tracking-wide capitalize">
+        <div className="text-xs font-normal tracking-wide capitalize">
           {row?.sla || '-'}
         </div>
       ),

@@ -1,4 +1,6 @@
 import { statusBadge } from '@/components/utils';
+import { useDrawerDetail } from '@/screens/authorized/details';
+
 import config from '@/services/table/const';
 import { currencyFormat, dateFormat } from '@/utils/common';
 import type { ReceivableData } from '../type';
@@ -6,58 +8,81 @@ import TableActions from './action';
 
 const createTableConfig = ({
   onReload,
-  onClick,
   filter = {
     order_by: '-created_at',
   },
 }: {
   onReload: () => void;
-  onClick: (v: unknown) => void;
   filter?: Record<string, unknown>;
 }) => ({
   ...config,
   url: '/invoice/receivable',
   filter,
-  onRowClick: (v: unknown) => onClick(v),
   columns: {
     code: {
       alias: 'created_at',
       title: 'Code',
       sortable: true,
-      component: (row: { code: string; company: any }) => (
-        <div className="text-sm font-normal tracking-wide capitalize flex flex-col">
-          <span className="font-semibold">{row?.code || '-'}</span>
-        </div>
-      ),
+      component: (row: { id: string; code: string; }) => {
+        const { show } = useDrawerDetail();
+
+        return (
+          <div className="text-xs font-normal tracking-wide capitalize cursor-pointer" onClick={() => show({ id: row?.id, type: 'invoice' })}>
+            <span className="font-semibold">{row?.code || '-'}</span>
+          </div>
+        );
+      }
     },
     customer: {
       title: 'Billed To',
       alias: 'company.id',
       sortable: true,
-      component: (row: { company: { name: string } }) => <div className="text-sm font-normal tracking-wide capitalize">{row?.company?.name || '-'}</div>,
+      component: (row: { company: { id: string, name: string } }) => {
+        const { show } = useDrawerDetail();
+
+        return (
+          <div className="text-xs font-normal tracking-wide capitalize cursor-pointer" onClick={() => show({ id: row?.company?.id, type: 'company' })}>
+            <span className="font-semibold">{row?.company?.name || '-'}</span>
+          </div>
+        );
+      }
+    },
+    order: {
+      alias: 'orders.code',
+      title: 'Order',
+      sortable: true,
+      component: (row: { orders: any }) => {
+        const { show } = useDrawerDetail();
+
+        return (
+          <div className="text-xs font-normal tracking-wide capitalize cursor-pointer" onClick={() => show({ id: row?.orders?.id, type: 'order' })}>
+            <span className="font-semibold">{row?.orders?.code || '-'}</span>
+          </div>
+        );
+      }
     },
     schedule_date: {
       title: 'Invoice Date',
       sortable: true,
-      component: (row: { schedule_date: any }) => <div className="text-sm font-normal tracking-wide capitalize">{dateFormat(row?.schedule_date, 'DD/MM/YYYY')}</div>,
+      component: (row: { schedule_date: any }) => <div className="text-xs font-normal tracking-wide capitalize">{dateFormat(row?.schedule_date, 'DD/MM/YYYY')}</div>,
     },
     due_date: {
       title: 'Due Date',
       sortable: true,
-      component: (row: { due_date: any }) => <div className="text-sm font-normal tracking-wide capitalize">{dateFormat(row?.due_date, 'DD/MM/YYYY')}</div>,
+      component: (row: { due_date: any }) => <div className="text-xs font-normal tracking-wide capitalize">{dateFormat(row?.due_date, 'DD/MM/YYYY')}</div>,
     },
     total_charges: {
       title: 'Total Charges',
       sortable: false,
       headerClass: 'text-right',
-      component: (row: { total_charges: number }) => <div className="text-sm text-right font-normal tracking-wide capitalize">{currencyFormat(row?.total_charges)}</div>,
+      component: (row: { total_charges: number }) => <div className="text-xs text-right font-normal tracking-wide capitalize">{currencyFormat(row?.total_charges)}</div>,
     },
     reaming_invoice: {
       title: 'Remaining Amount',
       sortable: false,
       headerClass: 'text-right',
       component: (row: { total_charges: number; total_paid: number }) => (
-        <div className="text-sm text-right font-normal tracking-wide capitalize">{currencyFormat(row?.total_charges - row?.total_paid)}</div>
+        <div className="text-xs text-right font-normal tracking-wide capitalize">{currencyFormat(row?.total_charges - row?.total_paid)}</div>
       ),
     },
     document_status: {
@@ -85,7 +110,6 @@ const createTableConfig = ({
       ),
     },
     action: {
-      noRowClick: true,
       width: 50,
       component: (row: ReceivableData) => <TableActions row={row} reload={onReload} />,
     },

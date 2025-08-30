@@ -12,7 +12,7 @@ const DashboardPage = () => {
   const name = useSelector((state: RootState) => state.auth?.session?.user?.first_name);
 
   return (
-    <div className="lg:flex flex-col gap-4 p-4 h-full">
+    <div className="lg:flex flex-col gap-4 p-4 h-full overflow-scroll">
       <div className="grid grid-cols-2 gap-4 h-full">
         <div className="grid grid-cols-1 grid-rows-6 gap-4">
           <div className="grid grid-cols-4 h-fit gap-4">

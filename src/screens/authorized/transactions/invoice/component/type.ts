@@ -1,8 +1,8 @@
 export interface ReceivableData {
   id: string;
-  company_id: string;
+  company?: any;
 
-  customer?: any;
+  orders?: any;
   code: string;
 
   schedule_date: string;
@@ -10,18 +10,6 @@ export interface ReceivableData {
   due_date: string;
   emails: string[];
   billing_address: string;
-
-  subtotal_price: number;
-  subtotal_discount: number;
-  subtotal_nett: number;
-
-  taxes: any[];
-  ppn_value: number;
-  pph_percentage: number;
-  pph_value: number;
-
-  discount_value: number;
-  discount_percentage: number;
 
   total_charges: number;
   total_paid: number;
@@ -34,8 +22,6 @@ export interface ReceivableData {
   created_by?: string;
   updated_at: string;
   updated_by?: string;
-
-  orders?: any[];
 }
 
 export const statusOptions: { label: string; value: string }[] = [
