@@ -1,4 +1,5 @@
 import { modaIcon, statusBadge } from '@/components/utils';
+import { useDrawerDetail } from '@/screens/authorized/details';
 import config from '@/services/table/const';
 import { currencyFormat, dateFormat } from '@/utils/common';
 import { MdArrowForward } from 'react-icons/md';
@@ -7,69 +8,78 @@ import TableActions from './action';
 
 const createTableConfig = ({
   onReload,
-  onClick,
   filter = {
     order_by: '-created_at',
   },
 }: {
   onReload: () => void;
-  onClick: (v: unknown) => void;
   filter?: Record<string, unknown>;
 }) => ({
   ...config,
   url: '/order',
   filter,
-  onRowClick: (v: unknown) => onClick(v),
   columns: {
     code: {
       title: '# Code',
       sortable: true,
-      component: (row: { service: { name: string; mode: string }; code: string }) => (
-        <div className="flex items-center gap-3 leading-tight">
-          <div className="flex-shrink-0">{modaIcon(row.service?.mode)}</div>
+      component: (row: { id: string; service: { name: string; mode: string }; code: string }) => {
+        const { show } = useDrawerDetail();
 
-          <div className="text-xs font-normal tracking-wide capitalize">
-            <span className="font-semibold">{row?.code || '-'}</span>
-            <span className="block text-xs text-gray-500">
-              {(() => {
-                let current:
-                  | undefined
-                  | {
-                      name: string;
-                      level?: string;
-                      parent?: any;
-                    } = row?.service;
+        return (
+          <div className="flex items-center gap-3 leading-tight cursor-pointer" onClick={() => show({ id: row.id, type: 'order' })}>
+            <div className="flex-shrink-0">{modaIcon(row.service?.mode)}</div>
 
-                while (current && current.level !== 'type') {
-                  current = current.parent;
-                }
+            <div className="text-xs font-normal tracking-wide capitalize">
+              <span className="font-semibold">{row?.code || '-'}</span>
+              <span className="block text-xs text-gray-500">
+                {(() => {
+                  let current:
+                    | undefined
+                    | {
+                        name: string;
+                        level?: string;
+                        parent?: any;
+                      } = row?.service;
 
-                return current?.name || '-';
-              })()}
-            </span>
+                  while (current && current.level !== 'type') {
+                    current = current.parent;
+                  }
+
+                  return current?.name || '-';
+                })()}
+              </span>
+            </div>
           </div>
-        </div>
-      ),
+        );
+      },
     },
 
-    carrier: {
+    vendor: {
       title: 'Carrier',
       sortable: true,
-      component: (row: { vendor: { name: string } }) => (
-        <div className="text-xs font-normal tracking-wide capitalize">
-          <span className="font-semibold">{row?.vendor?.name || '-'}</span>
-        </div>
-      ),
+      component: (row: { vendor: { name: string; id: string } }) => {
+        const { show } = useDrawerDetail();
+
+        return (
+          <div className="text-xs font-normal tracking-wide capitalize cursor-pointer" onClick={() => show({ id: row?.vendor?.id, type: 'company' })}>
+            <span className="font-semibold">{row?.vendor?.name || '-'}</span>
+          </div>
+        );
+      },
     },
 
-    customer: {
+    company: {
       title: 'Shipper',
       sortable: true,
-      component: (row: { company: { name: string } }) => (
-        <div className="text-xs font-normal tracking-wide capitalize">
-          <span className="font-semibold">{row?.company?.name || '-'}</span>
-        </div>
-      ),
+      component: (row: { company: { name: string; id: string } }) => {
+        const { show } = useDrawerDetail();
+
+        return (
+          <div className="text-xs font-normal tracking-wide capitalize cursor-pointer" onClick={() => show({ id: row?.company?.id, type: 'company' })}>
+            <span className="font-semibold">{row?.company?.name || '-'}</span>
+          </div>
+        );
+      },
     },
 
     route: {
