@@ -3,6 +3,7 @@ import { type FC, useEffect, useState } from 'react';
 import { LuLuggage, LuMessageSquare, LuShieldCheck, LuShieldQuestion, LuShip, LuX } from 'react-icons/lu';
 
 import { useCompanies } from '@/services/companies/hooks';
+import { useNavigate } from 'react-router-dom';
 import type { CarrierData } from '../../directory/carrier/component/type';
 
 type DetailDrawerProps = {
@@ -11,6 +12,8 @@ type DetailDrawerProps = {
 };
 
 const DetailDrawer: FC<DetailDrawerProps> = ({ id, onClose }) => {
+  const navigate = useNavigate();
+
   const { showCompanies, showCompaniesResult } = useCompanies();
   const [data, setData] = useState<CarrierData | any>(null);
 
@@ -57,7 +60,15 @@ const DetailDrawer: FC<DetailDrawerProps> = ({ id, onClose }) => {
             <Button variant="secondary" size="sm" styleType="outline" onClick={onClose}>
               <LuX /> Close
             </Button>
-            <Button variant="info" size="sm" styleType="outline" onClick={onClose}>
+            <Button
+              variant="info"
+              size="sm"
+              styleType="outline"
+              onClick={() => {
+                onClose();
+                navigate(`/inbox?user_id=${data?.owner_user?.id}`);
+              }}
+            >
               <LuMessageSquare /> Message
             </Button>
           </div>

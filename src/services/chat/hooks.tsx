@@ -4,12 +4,13 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useFormActions } from '../form/hooks';
 import type { RootState } from '../store';
 import { ws } from '../ws/client';
-import { useCreateChatThreadsReadUpToMutation, useLazyGetChatThreadsDetailQuery, useLazyGetChatThreadsQuery } from './api';
+import { useCreateChatThreadsMutation, useCreateChatThreadsReadUpToMutation, useLazyGetChatThreadsDetailQuery, useLazyGetChatThreadsQuery } from './api';
 import { addProvisionalMessage, setUnread } from './slice';
 import type { ClientMsgID, MessageItem, ThreadID, UserID } from './types';
 
 type GetThreadsParams = { limit?: number; cursor?: string };
 type ReadUpToPayload = { up_to_message_id: string };
+type CreateThreadPayload = { user_id: string };
 
 type TypingArgs = { thread_id: ThreadID; recipient_id: UserID };
 
@@ -23,6 +24,7 @@ export const useChat = () => {
   const [triggerGetChatThreads, getChatThreadsResult] = useLazyGetChatThreadsQuery();
   const [triggerGetChatThreadsDetail, getChatThreadsDetailResult] = useLazyGetChatThreadsDetailQuery();
   const [createChatThreadsReadUpToMutation, createChatThreadsReadUpToResult] = useCreateChatThreadsReadUpToMutation();
+  const [createChatThreadsMutation, createChatThreadsResult] = useCreateChatThreadsMutation();
 
   const getChatThreads = useCallback(
     async (params: GetThreadsParams = {}) => {
@@ -56,6 +58,24 @@ export const useChat = () => {
       }
     },
     [createChatThreadsReadUpToMutation, failureWithTimeout],
+  );
+
+  const createChatThreads = useCallback(
+    async ({ payload }: { payload: CreateThreadPayload }) => {
+      try {
+        const res = await createChatThreadsMutation({ payload }).unwrap();
+
+        if (res?.success) {
+          getChatThreads();
+          return res?.data?.thread_id;
+        }
+
+        return null;
+      } catch (err) {
+        failureWithTimeout(err);
+      }
+    },
+    [createChatThreadsMutation, failureWithTimeout],
   );
 
   // ---- Send text (optimistic) ----
@@ -100,6 +120,8 @@ export const useChat = () => {
     getChatThreadsDetailResult,
     createChatThreadsReadUpTo,
     createChatThreadsReadUpToResult,
+    createChatThreads,
+    createChatThreadsResult,
 
     sendText,
     typingStart,

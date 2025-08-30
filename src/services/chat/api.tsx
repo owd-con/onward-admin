@@ -72,7 +72,15 @@ export const chatApi = createApi({
         body: payload,
       }),
     }),
+
+    createChatThreads: builder.mutation<{ ok: boolean } | any, { payload: { user_id: string } }>({
+      query: ({ payload }) => ({
+        url: `/chat/threads`,
+        method: 'POST',
+        body: payload,
+      }),
+    }),
   }),
 });
 
-export const { useLazyGetChatThreadsQuery, useLazyGetChatThreadsDetailQuery, useCreateChatThreadsReadUpToMutation } = chatApi;
+export const { useLazyGetChatThreadsQuery, useLazyGetChatThreadsDetailQuery, useCreateChatThreadsReadUpToMutation, useCreateChatThreadsMutation } = chatApi;
