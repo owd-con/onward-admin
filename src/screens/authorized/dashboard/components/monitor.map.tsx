@@ -19,7 +19,6 @@ export default function MapPanel() {
     });
   }, []);
 
-  const isLoading = getOrdersResult.isLoading || getOrdersResult.isFetching;
   const data = getOrdersResult.data?.data || [];
 
   return (
