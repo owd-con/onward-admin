@@ -18,7 +18,7 @@ export default function OrderSection() {
     });
   }, []);
 
-  const isLoading = getOrdersResult.isLoading || getOrdersResult.isFetching;
+  const isLoading = getOrdersResult.isLoading;
   const data = getOrdersResult.data?.data || [];
 
   return (

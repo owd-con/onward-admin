@@ -19,7 +19,7 @@ export default function RequestSection() {
     });
   }, []);
 
-  const isLoading = getRequestResult.isLoading || getRequestResult.isFetching;
+  const isLoading = getRequestResult.isLoading;
   const data = getRequestResult.data?.data || [];
 
   return (
