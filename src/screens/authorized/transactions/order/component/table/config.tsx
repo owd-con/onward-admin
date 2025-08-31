@@ -57,11 +57,11 @@ const createTableConfig = ({
     vendor: {
       title: 'Carrier',
       sortable: true,
-      component: (row: { vendor: { name: string; id: string } }) => {
+      component: (row: { vendor: { name: string; partner_id: any } }) => {
         const { show } = useDrawerDetail();
 
         return (
-          <div className="text-xs font-normal tracking-wide capitalize cursor-pointer" onClick={() => show({ id: row?.vendor?.id, type: 'company' })}>
+          <div className="text-xs font-normal tracking-wide capitalize cursor-pointer" onClick={() => show({ id: row?.vendor?.partner_id, type: 'company' })}>
             <span className="font-semibold">{row?.vendor?.name || '-'}</span>
           </div>
         );

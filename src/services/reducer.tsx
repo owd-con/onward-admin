@@ -7,6 +7,7 @@ import { authApi } from './auth/api';
 import { bankApi } from './bank/api';
 import { categoriesApi } from './categories/api';
 import { companiesApi } from './companies/api';
+import { invoicePaymentApi } from './invoice_payment/api';
 import { ordersApi } from './orders/api';
 import { payableApi } from './payable/api';
 import { paymentApi } from './payment/api';
@@ -34,6 +35,7 @@ const apiReducers = {
   [usersApi.reducerPath]: usersApi.reducer,
   [profileApi.reducerPath]: profileApi.reducer,
   [tableApi.reducerPath]: tableApi.reducer,
+  [invoicePaymentApi.reducerPath]: invoicePaymentApi.reducer,
   [receivableApi.reducerPath]: receivableApi.reducer,
   [refundApi.reducerPath]: refundApi.reducer,
   [requestApi.reducerPath]: requestApi.reducer,

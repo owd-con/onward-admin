@@ -1,19 +1,19 @@
 import { useMemo } from 'react';
-import { useNavigate } from "react-router-dom";
 
 import {PageHeader, PageBody} from "@/components/layout";
 import useTable from '@/services/table/hooks';
 
 import createTableConfig from '../component/table/config';
+import { useDrawerDetail } from '@/screens/authorized/details';
 
 const VerificationPage = () => {
-  const navigate = useNavigate();
+  const { show } = useDrawerDetail();
 
   const tableConfig = useMemo(() => {
     return createTableConfig({
       onClick: (v) => {
-        const value = v as { id: string | number };
-        navigate(`/actions/verification/${value?.id}`);
+        const value = v as { id: string | '' };
+        show({ id: value?.id, type: 'company' });
       },
       onReload: () => {
         Table.boot();

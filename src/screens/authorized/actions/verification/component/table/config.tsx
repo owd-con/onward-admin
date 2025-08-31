@@ -34,7 +34,7 @@ const createTableConfig = ({
       title: 'Name / Brand',
       sortable: true,
       component: (row: any) => (
-        <div className="text-sm font-semibold">
+        <div className="cursor-pointer text-sm font-semibold">
           {row.name || '-'}
           {row.brand && <div className="text-xs text-base-content/60 font-normal truncate">{row.brand}</div>}
         </div>
@@ -45,7 +45,7 @@ const createTableConfig = ({
       title: 'Owner',
       sortable: false,
       component: (row: any) => (
-        <div className="text-sm font-normal">
+        <div className="cursor-pointer text-sm font-normal">
           {row.owner_user?.display_name || '-'}
           <div className="text-xs text-base-content/60 truncate">{row.owner_user?.email || ''}</div>
         </div>
@@ -55,26 +55,26 @@ const createTableConfig = ({
     contact: {
       title: 'Phone',
       sortable: false,
-      component: (row: any) => <div className="text-sm">{row.phone || '-'}</div>,
+      component: (row: any) => <div className="cursor-pointer text-sm">{row.phone || '-'}</div>,
     },
 
     entities: {
       title: 'Entity',
       sortable: true,
-      component: (row: any) => <div className="text-sm">{row.entities || '-'}</div>,
+      component: (row: any) => <div className="cursor-pointer text-sm">{row.entities || '-'}</div>,
     },
 
     industry: {
       title: 'Industry',
       sortable: true,
-      component: (row: any) => <div className="text-sm">{row.industry || '-'}</div>,
+      component: (row: any) => <div className="cursor-pointer text-sm">{row.industry || '-'}</div>,
     },
 
     region: {
       title: 'Area',
       sortable: false,
       component: (row: any) => (
-        <div className="text-sm font-normal truncate max-w-[200px]" title={row.region?.alias_name || '-'}>
+        <div className="cursor-pointer text-sm font-normal truncate max-w-[200px]" title={row.region?.alias_name || '-'}>
           {row.region ? `${row.region.administrative_area?.regency ?? ''}${row.region.administrative_area?.province ? ', ' + row.region.administrative_area.province : ''}` : '-'}
         </div>
       ),
