@@ -136,3 +136,8 @@
   --depth: 1;
   --noise: 1;
 }
+
+.mapboxgl-ctrl-bottom-left,
+.mapboxgl-ctrl-bottom-right {
+  display: none;
+}
