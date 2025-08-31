@@ -9,6 +9,7 @@ import { authApi } from './auth/api';
 import { bankApi } from './bank/api';
 import { categoriesApi } from './categories/api';
 import { companiesApi } from './companies/api';
+import { dashboardApi } from './dashboard/api';
 import { ordersApi } from './orders/api';
 import { invoicePaymentApi } from './invoice_payment/api';
 import { payableApi } from './payable/api';
@@ -58,6 +59,7 @@ const apiMiddleware: Middleware[] = [
   permissionApi.middleware,
   selectApi.middleware,
   pricingApi.middleware,
+  dashboardApi.middleware,
 ];
 
 const store = configureStore({
