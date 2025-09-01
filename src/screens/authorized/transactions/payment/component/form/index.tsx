@@ -4,9 +4,9 @@ import {
   Button,
   Divider,
   Modal,
-  Select,
-  type SelectOption,
 } from "@/components";
+import SelectDropdown from '@/components/select-dropdown';
+
 import { useBank } from "@/services/bank/hooks";
 import { usePayment } from "@/services/payment/hooks";
 
@@ -24,43 +24,18 @@ const FormSection = ({
 }: FormSectionProps) => {
   const FormState = useSelector((state: RootState) => state.form);
 
-  const [banks, setBanks] = useState<Array<SelectOption>>([]);
-
-
-  const [bank_id, setBankID] = useState<string>("");
+  const [selectedBank, setSelectedBank] = useState<any | null>(null);
 
   const { getBank, getBankResult} = useBank();
-
   const {payPayment, payPaymentResult } = usePayment();
 
   const onSubmit = async () => {
     const payload = {
-      bank_id,
+      bank_id: selectedBank?.id ?? '',
     }
 
     payPayment({ id: data?.id ?? '', payload });
   };
-
-  useEffect(() => {
-    getBank({});
-  }, []);
-
-  useEffect(() => {
-    if (getBankResult?.isSuccess) {
-      const u: SelectOption[] = [{label: "Choose One", value: "", disabled: true}];
-
-      getBankResult?.data?.data?.forEach(
-        (e: { name: string; id: string }) => {
-          u.push({
-            label: e?.name,
-            value: e?.id,
-          });
-        }
-      );
-
-      setBanks(u);
-    }
-  }, [getBankResult]);
 
   useEffect(() => {
     if (payPaymentResult?.isSuccess) {
@@ -82,13 +57,21 @@ const FormSection = ({
       </Modal.Header>
       <Divider />
       <Modal.Body className="space-y-2 lg:space-y-4 overflow-auto scroll-smooth !max-h-[calc(100vh-300px)]">
-        <Select
+        <SelectDropdown<any>
           label="Bank"
-          className="capitalize"
-          required
-          options={banks}
-          value={bank_id}
-          onChange={(e) => setBankID(e?.target?.value)}
+          placeholder="Select Bank"
+          value={selectedBank}
+          onChange={setSelectedBank}
+          onClear={() => setSelectedBank(null)}
+          getLabel={(item) => item.name ?? ''}
+          renderItem={(item) => (
+            <div className="flex place-items-center place-content-between">
+              {item.name}
+              <span className="text-base-content/50 capitalize">{item?.payment_type?.replace('_', ' ')}</span>
+            </div>
+          )}
+          fetchData={(page: number, search?:string) => getBank({page, search})}
+          hook={getBankResult}
           error={FormState?.errors?.bank_id as string | undefined}
         />
       </Modal.Body>

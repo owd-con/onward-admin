@@ -9,4 +9,7 @@ export type DatePickerProps = {
   placeholder?: string;
   format?: string;
   className?: string;
+  label?: string;
+  error?: string;
+  required?: boolean;
 };

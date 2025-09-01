@@ -1,7 +1,7 @@
 // TypeScript interface untuk Order
 export interface OrderData {
   id: string;
-  company_id: string;
+  company: any;
   reff_id?: string | null;
 
   customer?: any;
@@ -34,7 +34,8 @@ export interface OrderData {
   associated_services?: any;
 
   document_status: string;
-  payment_status: string;
+  invoice_status: string;
+  payable_status: string;
 
   received_by: string;
   note: string;

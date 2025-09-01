@@ -5,7 +5,7 @@ import {
   useCreateReceivableMutation,
   useUpdateReceivableMutation,
   useRemoveReceivableMutation,
-  usePublishReceivableMutation,
+  usePaymentReceivableMutation,
 } from "./api";
 
 export const useReceivable = () => {
@@ -16,7 +16,7 @@ export const useReceivable = () => {
   const [createReceivableMutation, createReceivableResult] = useCreateReceivableMutation();
   const [updateReceivableMutation, updateReceivableResult] = useUpdateReceivableMutation();
   const [removeReceivableMutation, removeReceivableResult] = useRemoveReceivableMutation();
-  const [publishReceivableMutation, publishReceivableResult] = usePublishReceivableMutation();
+  const [paymentReceivableMutation, paymentReceivableResult] = usePaymentReceivableMutation();
 
   const getReceivable = async (params: object) => {
     try {
@@ -74,7 +74,7 @@ export const useReceivable = () => {
     }
   };
 
-  const publishReceivable = async ({
+  const paymentReceivable = async ({
     id,
     payload,
   }: {
@@ -82,7 +82,7 @@ export const useReceivable = () => {
     payload: object;
   }) => {
     try {
-      await publishReceivableMutation({ id, payload }).unwrap();
+      await paymentReceivableMutation({ id, payload }).unwrap();
     } catch (err) {
       failureWithTimeout(err);
     }
@@ -99,7 +99,7 @@ export const useReceivable = () => {
     updateReceivableResult,
     removeReceivable,
     removeReceivableResult,
-    publishReceivable,
-    publishReceivableResult,
+    paymentReceivable,
+    paymentReceivableResult,
   };
 };

@@ -12,7 +12,7 @@ export const requestApi = createApi({
       query: ({ id }) => ({ url: `/order/request/${id}`, method: 'GET' }),
     }),
     showRequestOffer: builder.query({
-      query: ({ id }) => ({ url: `/order/request/${id}/offer`, method: 'GET' }),
+      query: ({ id }) => ({ url: `/order/request/${id}/bid`, method: 'GET' }),
     }),
     createRequest: builder.mutation({
       query: (payload) => ({ url: '/order/request', method: 'POST', body: payload }),

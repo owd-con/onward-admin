@@ -9,7 +9,7 @@ export const refundApi = createApi({
       query: ({ id, payload }) => ({url: `/payment/refund/${id}`, method: "PUT",  body: payload}),
     }),
     paidRefund: builder.mutation({
-      query: ({ id, payload }) => ({url: `/payment/refund/${id}/paid`, method: "DELETE",  body: payload}),
+      query: ({ id, payload }) => ({url: `/payment/refund/${id}/paid`, method: "PUT",  body: payload}),
     }),
   }),
 });

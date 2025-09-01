@@ -1,9 +1,7 @@
 import { statusBadge } from '@/components/utils'; // adjust import path
 import { currencyFormat, dateFormat } from '@/utils/common';
-import React from 'react';
 
 import { FaFileInvoiceDollar } from 'react-icons/fa';
-
 
 export interface ReceivableDetail {
   id: string;
@@ -67,7 +65,7 @@ export const InvoiceDetailBody = ({ data }: { data: ReceivableDetail }) => {
             { label: 'Bill Address', value: data.billing_address },
             { label: 'Emails', value: data?.emails?.[0] },
             { label: 'Total Charges', value: currencyFormat(data?.total_charges) },
-            { label: 'Total Charges', value: currencyFormat(data?.total_charges) },
+            { label: 'Total Paid', value: currencyFormat(data?.total_paid) },
             { label: 'Remaining Amount', value: currencyFormat(data?.total_charges - data?.total_paid) },
         ].map((item, idx) => (
             <div key={idx}>
@@ -76,18 +74,14 @@ export const InvoiceDetailBody = ({ data }: { data: ReceivableDetail }) => {
             </div>
         ))}
 
-        <Section title="Notes">
+        <div>
+          <div className="text-primary font-semibold mb-2">Notes</div>
+          <div className="space-y-2">
             <div className="p-4 border rounded bg-base-100 border-base-300 text-xs text-base-content/80">{data.note || '-'}</div>
-        </Section>
+          </div>
+        </div>
       </div>
 
     </div>
   );
 };
-
-const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
-  <div>
-    <div className="text-primary font-semibold mb-2">{title}</div>
-    <div className="space-y-2">{children}</div>
-  </div>
-);

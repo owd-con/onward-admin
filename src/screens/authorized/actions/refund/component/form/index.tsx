@@ -45,6 +45,15 @@ const FormSection = ({
     }
   }, [updateRefundResult]);
 
+  useEffect(() => {
+    if (data) {
+      setAccountName(data?.account_name??'');
+      setAccountNumber(data?.account_number??'');
+      setBankName(data?.bank_name??'');
+    }
+
+  }, [data])
+
   return (
     <Modal.Wrapper
       open

@@ -20,8 +20,8 @@ export const receivableApi = createApi({
     removeReceivable: builder.mutation({
       query: ({ id, payload }) => ({url: `/invoice/receivable/${id}`, method: "DELETE",  body: payload}),
     }),
-    publishReceivable: builder.mutation({
-      query: ({ id, payload }) => ({url: `/invoice/receivable/${id}/publish`, method: "PUT",  body: payload}),
+    paymentReceivable: builder.mutation({
+      query: ({ id, payload }) => ({url: `/invoice/receivable/${id}/payment`, method: "PUT",  body: payload}),
     }),
   }),
 });
@@ -33,5 +33,5 @@ export const {
   useCreateReceivableMutation,
   useUpdateReceivableMutation,
   useRemoveReceivableMutation,
-  usePublishReceivableMutation,
+  usePaymentReceivableMutation,
 } = receivableApi;

@@ -1,33 +1,34 @@
 import { useEffect } from "react";
 import { Button, Divider, Modal } from "@/components";
-import { useReceivable } from "@/services/receivable/hooks";
-import type { ReceivableData } from "./type";
+import { useOrders } from "@/services/orders/hooks";
+import type { OrderData } from "../type";
 
-interface PublishFormProps {
-  data?: ReceivableData;
+interface RefundFormProps {
+  data?: OrderData;
+  onSuccess: () => void;
   onClose: () => void;
 }
 
-const PublishForm: React.FC<PublishFormProps> = ({ data, onClose }) => {
-  const { publishReceivable, publishReceivableResult } = useReceivable();
+const RefundForm: React.FC<RefundFormProps> = ({ data, onClose, onSuccess }) => {
+  const { refundOrders, refundOrdersResult } = useOrders();
 
   const onSubmit = async () => {
     if (!data?.id) return;
     const payload = {};
-    publishReceivable({ id: data.id, payload });
+    refundOrders({ id: data.id, payload });
   };
 
   useEffect(() => {
-    if (publishReceivableResult?.isSuccess) {
-      onClose();
+    if (refundOrdersResult?.isSuccess) {
+      onSuccess();
     }
-  }, [publishReceivableResult]);
+  }, [refundOrdersResult]);
 
   return (
     <Modal.Wrapper open onClose={() => onClose()}>
       <Modal.Header>
         <span className="relative before:h-1 before:w-15 before:!bg-error before:absolute before:-bottom-2">
-          Publish Invoice
+          Refund Order
         </span>
       </Modal.Header>
       <Divider />
@@ -35,16 +36,16 @@ const PublishForm: React.FC<PublishFormProps> = ({ data, onClose }) => {
       <Divider />
       <Modal.Footer>
         <Button
-          variant="warning"
+          variant="error"
           shape="wide"
           onClick={onSubmit}
-          isLoading={publishReceivableResult?.isLoading}
+          isLoading={refundOrdersResult?.isLoading}
         >
           Confirm
         </Button>
         <Button
           onClick={() => onClose()}
-          disabled={publishReceivableResult?.isLoading}
+          disabled={refundOrdersResult?.isLoading}
         >
           Cancel
         </Button>
@@ -53,4 +54,4 @@ const PublishForm: React.FC<PublishFormProps> = ({ data, onClose }) => {
   );
 };
 
-export default PublishForm;
+export default RefundForm;

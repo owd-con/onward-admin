@@ -1,7 +1,8 @@
-import { MdMoreVert } from "react-icons/md";
 import { Button, Dropdown, useEnigmaUI } from "@/components";
 import type { ReceivableData } from "../type";
-import DeleteForm from "../publish";
+import PaymentForm from "../form/payment";
+import BankForm from "../form/bank";
+import { MdMoreVert } from "react-icons/md";
 
 interface TableActionsProps {
   row: ReceivableData; // Replace 'any' with a more specific type if available
@@ -11,22 +12,43 @@ interface TableActionsProps {
 const TableActions = ({ row, reload }: TableActionsProps) => {
   const { openModal, closeModal } = useEnigmaUI();
 
-  const handlePublish = () => {
+  const handleGateway = () => {
     openModal({
-      id: "publish-order",
+      id: "gateway-invoice",
       content: (
-        <DeleteForm
+        <BankForm
           data={row}
-          onClose={() => {
+          onSuccess={() => {
             closeModal();
             reload?.();
+          }}
+          onClose={() => {
+            closeModal();
           }}
         />
       ),
     });
   };
 
-  if (!(row?.document_status === 'new' || row?.document_status === 'overdue')) return null;
+  const handlePayment = () => {
+    openModal({
+      id: "payment-invoice",
+      content: (
+        <PaymentForm
+          receivable={row}
+          onSuccess={() => {
+            closeModal();
+            reload?.();
+          }}
+          onClose={() => {
+            closeModal();
+          }}
+        />
+      ),
+    });
+  };
+
+  if (row?.payment_status === 'paid') return
 
   return (
     <div>
@@ -39,18 +61,28 @@ const TableActions = ({ row, reload }: TableActionsProps) => {
         }
       >
         <div className="w-40 !text-xs">
-          {(row?.document_status === 'new' || row?.document_status === 'overdue') && (
+          {row?.payment_status === 'unpaid' && (
             <Dropdown.Item
-              className="text-xs capitalize font-normal text-default"
-              onSelect={handlePublish}
+              className="text-xs capitalize font-normal text-success"
+              onSelect={handleGateway}
             >
-              Publish
+              Payment Gateway
+            </Dropdown.Item>
+          )}
+          {row?.payment_status !== 'paid' && (row?.document_status != 'completed') && (
+            <Dropdown.Item
+              className="text-xs capitalize font-normal text-info"
+              onSelect={handlePayment}
+            >
+              Receive Payment
             </Dropdown.Item>
           )}
         </div>
       </Dropdown>
     </div>
   );
+
+
 };
 
 export default TableActions;

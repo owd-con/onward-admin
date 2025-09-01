@@ -12,6 +12,10 @@ export const DatePicker = ({
   placeholder = "Select date",
   format = "YYYY-MM-DD",
   className,
+  label,
+  error,
+  required,
+
 }: DatePickerProps) => {
   const isRange = mode === "range";
 
@@ -222,11 +226,14 @@ export const DatePicker = ({
   return (
     <div ref={ref} className={clsx(className, "w-full relative")}>
       <Input
+        required={required}
+        label={label}
         readOnly
         value={displayValue()}
         placeholder={placeholder}
         onFocus={() => setShow(true)}
         suffix={<IoCalendarOutline className="h-5 w-5 text-base-300" />}
+        error={error}
       />
 
       {show && (

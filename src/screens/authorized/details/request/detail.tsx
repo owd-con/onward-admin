@@ -122,6 +122,7 @@ export const RequestDetailBody = ({ data }: { data: RequestDetail }) => {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-4">
           <InfoItem label="Shipping Date" value={dateFormat(data.shipping_date, 'DD/MM/YYYY')} />
+          <InfoItem label="Expire Date" value={dateFormat(data.expired_date, 'DD/MM/YYYY')} />
           <InfoItem label="Insurance" value={data.associated_services?.is_insurance ? 'Yes' : 'No'} />
           <InfoItem label="Certification" value={data.associated_services?.is_certification ? 'Yes' : 'No'} />
           <InfoItem label="Inspection" value={data.associated_services?.is_inspection_services ? 'Yes' : 'No'} />

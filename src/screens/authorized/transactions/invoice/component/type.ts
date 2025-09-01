@@ -37,3 +37,10 @@ export const paymentOptions: { label: string; value: string }[] = [
   { label: 'Paid', value: 'paid' },
   { label: 'Partial Paid', value: 'partial_paid' },
 ];
+
+export const paymentMethodOptions: { label: string; value: string }[] = [
+  { label: "Kas Tunai", value: "Kas Tunai" },
+  { label: "Transfer Bank", value: "Transfer Bank" },
+  { label: "Cek&Giro", value: "Cek&Giro" },
+  { label: "Kartu Kredit", value: "Kartu Kredit" },
+];

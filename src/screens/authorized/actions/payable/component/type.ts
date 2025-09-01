@@ -33,3 +33,10 @@ export interface PayableData {
 
   orders?: any[];
 }
+
+export const paymentMethodOptions: { label: string; value: string }[] = [
+  { label: "Kas Tunai", value: "Kas Tunai" },
+  { label: "Transfer Bank", value: "Transfer Bank" },
+  { label: "Cek&Giro", value: "Cek&Giro" },
+  { label: "Kartu Kredit", value: "Kartu Kredit" },
+];

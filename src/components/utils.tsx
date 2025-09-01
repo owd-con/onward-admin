@@ -60,6 +60,7 @@ const statusVariantMap: Record<string, BadgeVariant> = {
   published: 'accent',
   process: 'info',
   cancelled: 'error',
+  disputed: 'error',
   completed: 'success',
 };
 

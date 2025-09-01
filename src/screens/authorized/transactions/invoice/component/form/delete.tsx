@@ -1,33 +1,32 @@
 import { useEffect } from "react";
 import { Button, Divider, Modal } from "@/components";
-import { useRefund } from "@/services/refund/hooks";
-import type { PayableData } from "../type";
+import { useInvoicePayment } from "@/services/invoice_payment/hooks";
 
-interface PaidFormProps {
-  data?: PayableData;
+interface DeleteFormProps {
+  data?: any;
   onClose: () => void;
 }
 
-const PaidForm: React.FC<PaidFormProps> = ({ data, onClose }) => {
-  const { paidRefund, paidRefundResult } = useRefund();
+const DeleteForm: React.FC<DeleteFormProps> = ({ data, onClose }) => {
+  const { removeInvoicePayment, removeInvoicePaymentResult } = useInvoicePayment();
 
   const onSubmit = async () => {
     if (!data?.id) return;
     const payload = {};
-    paidRefund({ id: data.id ?? '', payload });
+    removeInvoicePayment({ id: data.id, payload });
   };
 
   useEffect(() => {
-    if (paidRefundResult?.isSuccess) {
+    if (removeInvoicePaymentResult?.isSuccess) {
       onClose();
     }
-  }, [paidRefundResult]);
+  }, [removeInvoicePaymentResult]);
 
   return (
     <Modal.Wrapper open onClose={() => onClose()}>
       <Modal.Header>
-        <span className="relative before:h-1 before:w-15 before:!bg-success before:absolute before:-bottom-2">
-          Paid Refund
+        <span className="relative before:h-1 before:w-15 before:!bg-error before:absolute before:-bottom-2">
+          Delete Payment
         </span>
       </Modal.Header>
       <Divider />
@@ -35,16 +34,16 @@ const PaidForm: React.FC<PaidFormProps> = ({ data, onClose }) => {
       <Divider />
       <Modal.Footer>
         <Button
-          variant="success"
+          variant="error"
           shape="wide"
           onClick={onSubmit}
-          isLoading={paidRefundResult?.isLoading}
+          isLoading={removeInvoicePaymentResult?.isLoading}
         >
           Confirm
         </Button>
         <Button
           onClick={() => onClose()}
-          disabled={paidRefundResult?.isLoading}
+          disabled={removeInvoicePaymentResult?.isLoading}
         >
           Cancel
         </Button>
@@ -53,4 +52,4 @@ const PaidForm: React.FC<PaidFormProps> = ({ data, onClose }) => {
   );
 };
 
-export default PaidForm;
+export default DeleteForm;

@@ -1,7 +1,8 @@
 import { MdMoreVert } from "react-icons/md";
 import { Button, Dropdown, useEnigmaUI } from "@/components";
 import type { PayableData } from "../type";
-import PaidForm from "../form/paid";
+import PaymentForm from "../form/payment";
+import { FaMoneyCheckAlt } from "react-icons/fa";
 
 interface TableActionsProps {
   row: PayableData; // Replace 'any' with a more specific type if available
@@ -15,40 +16,27 @@ const TableActions = ({ row, reload }: TableActionsProps) => {
     openModal({
       id: "payment-payable",
       content: (
-        <PaidForm
-          data={row}
-          onClose={() => {
+        <PaymentForm
+          payable={row}
+          onSuccess={() => {
             closeModal();
             reload?.();
+          }}
+          onClose={() => {
+            closeModal();
           }}
         />
       ),
     });
   };
 
-  if (!(row?.document_status === 'new' || row?.document_status === 'overdue')) return null;
+  if (row?.payment_status === 'paid') return
 
   return (
     <div>
-      <Dropdown
-        position="end"
-        trigger={
-          <Button size="sm" shape="circle" styleType="ghost">
-            <MdMoreVert />
-          </Button>
-        }
-      >
-        <div className="w-40 !text-xs">
-          {(row?.document_status === 'new' || row?.document_status === 'overdue') && (
-            <Dropdown.Item
-              className="text-xs capitalize font-normal text-default"
-              onSelect={handlePayment}
-            >
-              Pay
-            </Dropdown.Item>
-          )}
-        </div>
-      </Dropdown>
+      <Button onClick={handlePayment} size="xs" shape="circle" variant="info">
+        <FaMoneyCheckAlt className="w-4 h-4"/>
+      </Button>
     </div>
   );
 };

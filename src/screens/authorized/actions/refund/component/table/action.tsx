@@ -55,12 +55,15 @@ const TableActions = ({ row, reload }: TableActionsProps) => {
         }
       >
         <div className="w-40 !text-xs">
-          <Dropdown.Item
-            className="text-xs capitalize font-normal text-success"
-            onSelect={handlePaid}
-          >
-            Bayar
-          </Dropdown.Item>
+          {row?.bank_name !== '' && (
+            <Dropdown.Item
+              className="text-xs capitalize font-normal text-success"
+              onSelect={handlePaid}
+            >
+              Bayar
+            </Dropdown.Item>
+          )}
+
           <Dropdown.Item
               className="text-xs capitalize font-normal text-default"
               onSelect={handleUpdate}

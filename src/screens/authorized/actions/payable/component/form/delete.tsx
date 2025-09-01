@@ -1,33 +1,32 @@
 import { useEffect } from "react";
 import { Button, Divider, Modal } from "@/components";
-import { useRequest } from "@/services/request/hooks";
-import type { OrderData } from "./type";
+import { useInvoicePayment } from "@/services/invoice_payment/hooks";
 
 interface DeleteFormProps {
-  data?: OrderData;
+  data?: any;
   onClose: () => void;
 }
 
 const DeleteForm: React.FC<DeleteFormProps> = ({ data, onClose }) => {
-  const { removeRequest, removeRequestResult } = useRequest();
+  const { removeInvoicePayment, removeInvoicePaymentResult } = useInvoicePayment();
 
   const onSubmit = async () => {
     if (!data?.id) return;
     const payload = {};
-    removeRequest({ id: data.id, payload });
+    removeInvoicePayment({ id: data.id, payload });
   };
 
   useEffect(() => {
-    if (removeRequestResult?.isSuccess) {
+    if (removeInvoicePaymentResult?.isSuccess) {
       onClose();
     }
-  }, [removeRequestResult]);
+  }, [removeInvoicePaymentResult]);
 
   return (
     <Modal.Wrapper open onClose={() => onClose()}>
       <Modal.Header>
         <span className="relative before:h-1 before:w-15 before:!bg-error before:absolute before:-bottom-2">
-          Delete Bank
+          Delete Payment
         </span>
       </Modal.Header>
       <Divider />
@@ -38,13 +37,13 @@ const DeleteForm: React.FC<DeleteFormProps> = ({ data, onClose }) => {
           variant="error"
           shape="wide"
           onClick={onSubmit}
-          isLoading={removeRequestResult?.isLoading}
+          isLoading={removeInvoicePaymentResult?.isLoading}
         >
           Confirm
         </Button>
         <Button
           onClick={() => onClose()}
-          disabled={removeRequestResult?.isLoading}
+          disabled={removeInvoicePaymentResult?.isLoading}
         >
           Cancel
         </Button>

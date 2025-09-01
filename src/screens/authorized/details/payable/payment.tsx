@@ -2,18 +2,62 @@ import { type FC, useEffect } from 'react';
 
 import { useInvoicePayment } from '@/services/invoice_payment/hooks';
 import { currencyFormat, dateFormat } from '@/utils/common';
+import { Button, useEnigmaUI } from '@/components';
+import DeleteForm from '../../actions/payable/component/form/delete';
+import PaymentForm from '../../actions/payable/component/form/payment';
+import { FaEdit, FaTrashAlt } from 'react-icons/fa';
 
 type Props = {
   id: string;
+  loadPayable: () => void;
 };
 
-export const PaymentBody : FC<Props> = ({ id }) => {
+export const PaymentBody : FC<Props> = ({ id, loadPayable }) => {
+  const { openModal, closeModal } = useEnigmaUI();
+
   const { getInvoicePayment, getInvoicePaymentResult } = useInvoicePayment();
 
-  useEffect(() => {
+  const onLoad = () => {
     getInvoicePayment({payable_id: id});
+  }
+
+  useEffect(() => {
+    onLoad();
   }, [id]);
 
+  const handleDelete = (row:any) => {
+    openModal({
+      id: "delete-payment",
+      content: (
+        <DeleteForm
+          data={row}
+          onClose={() => {
+            loadPayable();
+            closeModal();
+            onLoad();
+          }}
+        />
+      ),
+    });
+  }
+
+  const handleUpdate = (row: any) => {
+    openModal({
+      id: "update-payment",
+      content: (
+        <PaymentForm
+          data={row}
+          onSuccess={() => {
+            onLoad();
+            closeModal();
+          }}
+          onClose={() => {
+            closeModal();
+          }}
+        />
+      ),
+    });
+  }
 
   const { isLoading, isError, data } = getInvoicePaymentResult;
 
@@ -24,7 +68,7 @@ export const PaymentBody : FC<Props> = ({ id }) => {
 
       {!isLoading && !data?.data && <div className="text-info text-xs border border-info bg-info/10 px-4 py-3 rounded">No payments yet</div>}
 
-      {!isLoading && !isError && data?.data?.length > 0 && <InvoicePaymentList payments={data.data} />}
+      {!isLoading && !isError && data?.data?.length > 0 && <InvoicePaymentList payments={data.data} onUpdate={handleUpdate} onDelete={handleDelete}  />}
     </div>
   );
 };
@@ -37,7 +81,7 @@ const InfoItem = ({ label, value }: { label: string; value: string | number | un
 );
 
 
-export const InvoicePaymentList = ({ payments }: { payments: any[] }) => {
+export const InvoicePaymentList = ({ payments, onUpdate, onDelete }: { payments: any[], onUpdate: (row:any) => void; onDelete: (row:any) => void; }) => {
   if (!payments?.length) {
     return <div className="text-sm text-neutral-500">No offers submitted yet.</div>;
   }
@@ -52,6 +96,16 @@ export const InvoicePaymentList = ({ payments }: { payments: any[] }) => {
     <div className="space-y-4">
       {payments.map((payment) => (
         <div key={payment.id} className="border border-base-300 rounded-xl p-4 shadow-sm bg-white flex flex-col gap-2">
+          <div className='flex-1'>
+            <div className='flex gap-2 justify-end'>
+              <Button variant="error" shape="circle" size='xs' onClick={() => onDelete(payment)}>
+                <FaTrashAlt className='w-4 h-4'/>
+              </Button>
+              <Button variant="primary" shape="circle" size='xs' onClick={() => onUpdate(payment)}>
+                <FaEdit className='w-4 h-4'/>
+              </Button>
+            </div>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
             <InfoItem label='Reference Number' value={payment?.reference_number} />
             <InfoItem label='Payment Type' value={payment?.payment_method} />
@@ -69,6 +123,13 @@ export const InvoicePaymentList = ({ payments }: { payments: any[] }) => {
                     </a>
                   </div>
                 ))}
+              </div>
+            </div>
+
+            <div>
+              <div className="text-primary font-semibold mb-2">Notes</div>
+              <div className="space-y-2">
+                <div className="p-4 border rounded bg-base-100 border-base-300 text-xs text-base-content/80">{payment.note || '-'}</div>
               </div>
             </div>
           </div>
