@@ -1,43 +1,32 @@
 // dashboard/components/map-panel.tsx
 import { Card } from '@/components/ui/card';
-import { useEffect } from 'react';
 
 import { modaIcon, statusBadge } from '@/components/utils';
-import { useOrders } from '@/services/orders/hooks';
 import { MdArrowForward } from 'react-icons/md';
 import { useDrawerDetail } from '../../details';
 import type { OrderDetail } from '../../details/order/detail';
 
-export default function OrderSection() {
-  const { getOrders, getOrdersResult } = useOrders();
+interface SectionProps {
+  data: OrderDetail[];
+  summary?: any;
+}
 
-  useEffect(() => {
-    getOrders({
-      limit: 4,
-      order_by: '-created_at',
-    });
-  }, []);
-
-  const isLoading = getOrdersResult.isLoading;
-  const data = getOrdersResult.data?.data || [];
-
+export default function OrderSection({ data, summary }: SectionProps) {
   return (
     <Card className="h-full w-full !shadow-none border border-base-300">
       <div className="grid grid-cols-2 text-center border-b border-base-200">
         <div className="stat">
-          <div className="stat-title text-sm font-semibold">Active Requests</div>
-          <div className="stat-value text-4xl">400</div>
+          <div className="stat-title text-sm font-semibold">Active Orders</div>
+          <div className="stat-value text-4xl">{summary?.active_orders}</div>
         </div>
         <div className="stat">
-          <div className="stat-title text-sm font-semibold">Total Requests</div>
-          <div className="stat-value text-4xl">400</div>
+          <div className="stat-title text-sm font-semibold">Total Orders</div>
+          <div className="stat-value text-4xl">{summary?.total_order}</div>
         </div>
       </div>
       <div className="flex flex-col items-center gap-4 py-4">
-        {isLoading ? (
-          <div className="text-sm text-base-content/50 p-4">Loading...</div>
-        ) : data && data.length > 0 ? (
-          data.map((request: OrderDetail) => <RequestListCard key={request.id} data={request} />)
+        {data && data.length > 0 ? (
+          data.slice(0, 4).map((request: OrderDetail) => <RequestListCard key={request.id} data={request} />)
         ) : (
           <div className="text-sm text-base-content/50 p-4">No requests found.</div>
         )}

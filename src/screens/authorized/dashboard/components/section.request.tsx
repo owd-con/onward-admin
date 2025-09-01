@@ -1,7 +1,5 @@
 // dashboard/components/map-panel.tsx
 import { Card } from '@/components/ui/card';
-import { useRequest } from '@/services/request/hooks';
-import { useEffect } from 'react';
 
 import { modaIcon } from '@/components/utils';
 import { dateFormat } from '@/utils/common';
@@ -9,36 +7,27 @@ import { MdArrowForward } from 'react-icons/md';
 import { useDrawerDetail } from '../../details';
 import type { RequestDetail } from '../../details/request/detail';
 
-export default function RequestSection() {
-  const { getRequest, getRequestResult } = useRequest();
+interface SectionProps {
+  data: RequestDetail[];
+  summary?: any;
+}
 
-  useEffect(() => {
-    getRequest({
-      limit: 4,
-      order_by: '-created_at',
-    });
-  }, []);
-
-  const isLoading = getRequestResult.isLoading;
-  const data = getRequestResult.data?.data || [];
-
+export default function RequestSection({ data, summary }: SectionProps) {
   return (
     <Card className="h-full w-full !shadow-none border border-base-300">
       <div className="grid grid-cols-2 text-center border-b border-base-200">
         <div className="stat">
           <div className="stat-title text-sm font-semibold">Active Requests</div>
-          <div className="stat-value text-4xl">400</div>
+          <div className="stat-value text-4xl">{summary?.active_request || 0}</div>
         </div>
         <div className="stat">
           <div className="stat-title text-sm font-semibold">Total Requests</div>
-          <div className="stat-value text-4xl">400</div>
+          <div className="stat-value text-4xl">{summary?.total_request || 0}</div>
         </div>
       </div>
       <div className="flex flex-col items-center gap-4 py-4">
-        {isLoading ? (
-          <div className="text-sm text-base-content/50 p-4">Loading...</div>
-        ) : data && data.length > 0 ? (
-          data.map((request: RequestDetail) => <RequestListCard key={request.id} data={request} />)
+        {data && data.length > 0 ? (
+          data.slice(0, 4).map((request: RequestDetail) => <RequestListCard key={request.id} data={request} />)
         ) : (
           <div className="text-sm text-base-content/50 p-4">No requests found.</div>
         )}

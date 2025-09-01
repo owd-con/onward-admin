@@ -1,6 +1,5 @@
 // dashboard/components/map-panel.tsx
 import { Card } from '@/components/ui/card';
-import { useOrders } from '@/services/orders/hooks';
 import mapboxgl from 'mapbox-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
 import { useEffect, useRef } from 'react';
@@ -9,18 +8,7 @@ import type { OrderDetail } from '../../details/order/detail';
 
 mapboxgl.accessToken = 'pk.eyJ1IjoiZW52aW9pZCIsImEiOiJja3g0bWx5NjgwN3MwMm9wYXB0cnpxdm43In0.F4GEDaOI0_o6fwWkL2r0lQ';
 
-export default function MapPanel() {
-  const { getOrders, getOrdersResult } = useOrders();
-
-  useEffect(() => {
-    getOrders({
-      limit: 100,
-      order_by: '-created_at',
-    });
-  }, []);
-
-  const data = getOrdersResult.data?.data || [];
-
+export default function MapPanel({ data }: Props) {
   return (
     <Card className="h-full w-full !shadow-none border border-base-300 flex flex-col">
       <OrderMapPanel data={data} />
