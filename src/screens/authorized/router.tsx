@@ -1,6 +1,8 @@
 import Logo from '@/assets/logo_dark.svg';
 import { Avatar, Menu, type MenuItem, Tooltip } from '@/components';
+import { signout } from '@/services/auth/slice';
 import type { RootState } from '@/services/reducer';
+import type { AppDispatch } from '@/services/store';
 import { ws } from '@/services/ws/client';
 import {
   ArrowLeftRight,
@@ -22,12 +24,13 @@ import {
   LayoutDashboardIcon,
   MapPinHouse,
   MessageSquareMore,
+  Power,
   ShieldCheck,
   UserRound,
   Users,
 } from 'lucide-react';
 import { useEffect } from 'react';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { Navigate, Route, Routes, useMatch, useNavigate } from 'react-router-dom';
 const pages = import.meta.glob<{ default: RouteConfig[] }>('./**/*_subrouter.*', { eager: true });
 
@@ -39,6 +42,8 @@ interface RouteConfig<T = unknown> {
 }
 
 const AuthorizedRouter = () => {
+  const dispatch = useDispatch<AppDispatch>();
+
   const navigation = useNavigate();
   const UserState = useSelector((state: RootState) => state.auth?.session);
 
@@ -197,6 +202,12 @@ const AuthorizedRouter = () => {
       onClick: () => navigation('/inbox'),
       active: !!useMatch('/inbox'),
       icon: <MessageSquareMore size={20} />,
+    },
+    {
+      label: 'Signout',
+      onClick: () => dispatch(signout()),
+      active: !!useMatch('/transactions/payments'),
+      icon: <Power size={20} />,
     },
   ];
 

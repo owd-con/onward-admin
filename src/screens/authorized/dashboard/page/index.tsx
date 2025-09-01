@@ -19,8 +19,6 @@ const DashboardPage = () => {
 
   const data = getOrderResult?.data?.data || {};
 
-  console.log(data);
-
   return (
     <div className="p-4 flex flex-col gap-4 h-full">
       <div className="grid grid-cols-2 gap-4 h-full">
