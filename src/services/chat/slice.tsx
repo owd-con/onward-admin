@@ -1,6 +1,6 @@
 // store/chatSlice.ts
 import { createEntityAdapter, createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import type { RootState } from '../reducer';
+import type { RootState } from '../store';
 import type { MessageID, MessageItem, ThreadID, ThreadItem } from './types';
 
 // ===============================
@@ -29,6 +29,15 @@ const initialState = {
   messages: {} as MessagesByThread,
   provisionals: {} as ProvisionalsIndex,
   typing: {} as TypingIndex,
+  counter: 0,
+};
+
+const recomputeCounter = (state: typeof initialState) => {
+  let total = 0;
+  for (const t of Object.values(state.threads.entities)) {
+    if (t) total += t.unread ?? 0;
+  }
+  state.counter = total;
 };
 
 export const chatSlice = createSlice({
@@ -38,6 +47,7 @@ export const chatSlice = createSlice({
     // ---- Threads
     upsertThreads: (state, { payload }: PayloadAction<ThreadItem[]>) => {
       threadsAdapter.upsertMany(state.threads, payload);
+      recomputeCounter(state);
     },
     upsertThread: (state, { payload }: PayloadAction<ThreadItem>) => {
       const existing = state.threads.entities[payload.id];
@@ -55,6 +65,7 @@ export const chatSlice = createSlice({
       };
 
       threadsAdapter.upsertOne(state.threads, merged);
+      recomputeCounter(state);
     },
 
     // ---- Messages
@@ -79,15 +90,31 @@ export const chatSlice = createSlice({
       const holderId = state.provisionals[key];
       if (holderId && state.messages[created.thread_id]?.entities[holderId]) {
         messagesAdapter.removeOne(state.messages[created.thread_id], holderId);
-        messagesAdapter.addOne(state.messages[created.thread_id], { ...created, provisional: false });
+        messagesAdapter.addOne(state.messages[created.thread_id], {
+          ...created,
+          provisional: false,
+        });
         delete state.provisionals[key];
       } else {
-        messagesAdapter.upsertOne(state.messages[created.thread_id], { ...created, provisional: false });
+        messagesAdapter.upsertOne(state.messages[created.thread_id], {
+          ...created,
+          provisional: false,
+        });
       }
     },
 
     // NEW: promote provisional → delivered (used by chat.message.provisioned)
-    promoteProvisional: (state, { payload }: PayloadAction<{ thread_id: ThreadID; client_msg_id: string; message_id: MessageID; delivered_at?: string }>) => {
+    promoteProvisional: (
+      state,
+      {
+        payload,
+      }: PayloadAction<{
+        thread_id: ThreadID;
+        client_msg_id: string;
+        message_id: MessageID;
+        delivered_at?: string;
+      }>,
+    ) => {
       const { thread_id, client_msg_id, message_id, delivered_at } = payload;
       const key = `${thread_id}:${client_msg_id}`;
       const holderId = state.provisionals[key];
@@ -96,7 +123,12 @@ export const chatSlice = createSlice({
 
       const existing = branch.entities[holderId]!;
       // add with real id, then remove holder
-      messagesAdapter.addOne(branch, { ...existing, id: message_id, provisional: false, delivered_at });
+      messagesAdapter.addOne(branch, {
+        ...existing,
+        id: message_id,
+        provisional: false,
+        delivered_at,
+      });
       messagesAdapter.removeOne(branch, holderId);
       delete state.provisionals[key];
     },
@@ -114,6 +146,7 @@ export const chatSlice = createSlice({
     setUnread: (state, { payload }: PayloadAction<{ thread_id: ThreadID; unread: number }>) => {
       const t = state.threads.entities[payload.thread_id];
       if (t) t.unread = payload.unread;
+      recomputeCounter(state);
     },
 
     // ---- Typing

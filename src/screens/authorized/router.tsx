@@ -46,6 +46,7 @@ const AuthorizedRouter = () => {
 
   const navigation = useNavigate();
   const UserState = useSelector((state: RootState) => state.auth?.session);
+  const counterMessage = useSelector((state: RootState) => state.chat?.counter);
 
   const menuTransaction: MenuItem[] = [
     {
@@ -202,6 +203,7 @@ const AuthorizedRouter = () => {
       onClick: () => navigation('/inbox'),
       active: !!useMatch('/inbox'),
       icon: <MessageSquareMore size={20} />,
+      badge: counterMessage,
     },
     {
       label: 'Signout',
@@ -230,12 +232,13 @@ const AuthorizedRouter = () => {
         <div className="flex flex-1 items-center justify-center">
           <ul className="space-y-4">
             {menuOverview.map((item, idx) => (
-              <li key={idx}>
+              <li key={idx} className="">
                 <Tooltip label={item.label ?? ''} position="right" variant="neutral">
                   <button
                     onClick={() => item.onClick?.(item)}
                     className={`flex items-center cursor-pointer text-white justify-center p-2 rounded-md w-full transition-colors
-                      ${item.active ? 'bg-primary text-white' : 'hover:bg-primary/50'}`}
+                      ${item.active ? 'bg-primary text-white' : 'hover:bg-primary/50 '}
+                      ${item?.badge || 0 > 0 ? 'avatar-offline' : ''}`}
                   >
                     {item.icon}
                   </button>
