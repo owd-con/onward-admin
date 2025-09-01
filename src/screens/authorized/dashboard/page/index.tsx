@@ -1,13 +1,25 @@
 import type { RootState } from '@/services/reducer';
 import { useSelector } from 'react-redux';
 
+import { useDashboard } from '@/services/dashboard/hooks';
+import { useEffect } from 'react';
+import CounterInvoice from '../components/counter.invoice';
+import CounterUser from '../components/counter.user';
 import MapPanel from '../components/monitor.map';
 import OrderSection from '../components/section.order';
 import RequestSection from '../components/section.request';
-import StatCard from '../components/stat.card';
 
 const DashboardPage = () => {
   const name = useSelector((state: RootState) => state.auth?.session?.user?.first_name);
+  const { getOrder, getOrderResult } = useDashboard();
+
+  useEffect(() => {
+    getOrder({});
+  }, []);
+
+  const data = getOrderResult?.data?.data || {};
+
+  console.log(data);
 
   return (
     <div className="p-4 flex flex-col gap-4 h-full">
@@ -22,34 +34,21 @@ const DashboardPage = () => {
 
           <div className="flex flex-grow gap-4">
             <div className="w-1/2 h-full">
-              <RequestSection />
+              <RequestSection data={data?.active_request} summary={data?.summary} />
             </div>
             <div className="w-1/2 h-full">
-              <OrderSection />
+              <OrderSection data={data?.active_order} summary={data?.summary} />
             </div>
           </div>
         </div>
 
         <div className="h-screen flex flex-col gap-4 pb-10">
           <div className="grid grid-cols-2 gap-4">
-            {/* Stat Cards Row 1 */}
-            <div className="grid grid-cols-2 gap-4">
-              <StatCard title="Omset" values="200 IDR" desc="in millions" />
-              <StatCard title="Receivable" values="200 IDR" desc="in millions" />
-              <StatCard title="Payable" values="200 IDR" desc="in millions" />
-              <StatCard title="Overdue" values="200 IDR" desc="in millions" />
-            </div>
-
-            {/* Stat Cards Row 2 */}
-            <div className="grid grid-cols-2 gap-4">
-              <StatCard title="Total Users" values="200" desc="all time register" />
-              <StatCard title="Total Shippers" values="200" desc="all time register" />
-              <StatCard title="Total Carriers" values="200" desc="all time register" />
-              <StatCard title="Waiting Lists" values="200" desc="all time register" />
-            </div>
+            <CounterInvoice />
+            <CounterUser />
           </div>
           <div className="flex-grow">
-            <MapPanel />
+            <MapPanel data={data?.active_order} />
           </div>
         </div>
       </div>
