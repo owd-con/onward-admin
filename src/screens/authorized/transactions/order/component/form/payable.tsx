@@ -23,7 +23,7 @@ const PayableForm: React.FC<PayableFormProps> = ({ data, onClose, onSuccess }) =
   const onSubmit = async () => {
     if (!data?.id) return;
     const payload = {
-      company_id: data?.company?.id,
+      company_id: vendorCompany?.id,
       vendor_id: data?.vendor?.id,
       order_id: data?.id,
       schedule_at: now?.format('YYYY-MM-DD'),
