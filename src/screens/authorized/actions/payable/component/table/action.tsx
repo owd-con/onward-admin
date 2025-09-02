@@ -1,5 +1,4 @@
-import { MdMoreVert } from "react-icons/md";
-import { Button, Dropdown, useEnigmaUI } from "@/components";
+import { Button, useEnigmaUI } from "@/components";
 import type { PayableData } from "../type";
 import PaymentForm from "../form/payment";
 import { FaMoneyCheckAlt } from "react-icons/fa";

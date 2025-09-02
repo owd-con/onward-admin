@@ -1,9 +1,7 @@
 import { statusBadge } from '@/components/utils'; // adjust import path
 import { currencyFormat, dateFormat } from '@/utils/common';
-import React from 'react';
 
 import { FaFileInvoiceDollar } from 'react-icons/fa';
-
 
 export interface PayableDetail {
   id: string;

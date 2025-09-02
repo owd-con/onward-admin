@@ -11,7 +11,7 @@ const RequestPage = () => {
 
   const tableConfig = useMemo(() => {
     return createTableConfig({
-      onReload: () => Table.refetch(), // this will be fixed below
+      // onReload: () => Table.refetch(), // this will be fixed below
     });
   }, []);
 
@@ -19,8 +19,6 @@ const RequestPage = () => {
   //    and refetch() is being referenced inside `tableConfig` before Table exists
 
   const Table = useTable('request', tableConfig);
-
-  console.log('this should not rerender if in the table config click detail ');
 
   return (
     <div className="max-h-screen">

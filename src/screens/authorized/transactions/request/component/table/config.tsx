@@ -11,18 +11,15 @@ import type { RequestData } from '../type';
 import TableActions from './action';
 
 const createTableConfig = ({
-  onClick,
   filter = {
     order_by: '-created_at',
   },
 }: {
-  onClick?: (v: unknown) => void;
   filter?: Record<string, unknown>;
 }) => ({
   ...config,
   url: '/order/request',
   filter,
-  onRowClick: (v: unknown) => onClick?.(v),
   columns: {
     code: {
       title: '# Code',
@@ -215,7 +212,6 @@ const createTableConfig = ({
       },
     },
     action: {
-      noRowClick: true,
       width: 50,
       component: (row: RequestData) => <TableActions row={row} />,
     },
