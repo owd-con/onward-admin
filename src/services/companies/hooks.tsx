@@ -4,7 +4,8 @@ import {
   useLazyShowCompaniesQuery,
   useCreateCompaniesMutation,
   useUpdateCompaniesMutation,
-  useVerifyCompaniesMutation,
+  useAcceptCompaniesMutation,
+  useRejectCompaniesMutation,
   useRemoveCompaniesMutation,
 } from "./api";
 
@@ -14,7 +15,8 @@ export const useCompanies = () => {
   const [triggerShowCompanies, showCompaniesResult] = useLazyShowCompaniesQuery();
   const [createCompaniesMutation, createCompaniesResult] = useCreateCompaniesMutation();
   const [updateCompaniesMutation, updateCompaniesResult] = useUpdateCompaniesMutation();
-  const [verifyCompaniesMutation, verifyCompaniesResult] = useVerifyCompaniesMutation();
+  const [acceptCompaniesMutation, acceptCompaniesResult] = useAcceptCompaniesMutation();
+  const [rejectCompaniesMutation, rejectCompaniesResult] = useRejectCompaniesMutation();
   const [removeCompaniesMutation, removeCompaniesResult] = useRemoveCompaniesMutation();
 
   const getCompanies = async (params: object) => {
@@ -59,7 +61,7 @@ export const useCompanies = () => {
     }
   };
 
-  const verifyCompanies = async ({
+  const acceptCompanies = async ({
     id,
     payload,
   }: {
@@ -67,7 +69,21 @@ export const useCompanies = () => {
     payload: object;
   }) => {
     try {
-      await verifyCompaniesMutation({ id, payload }).unwrap();
+      await acceptCompaniesMutation({ id, payload }).unwrap();
+    } catch (err) {
+      failureWithTimeout(err);
+    }
+  };
+
+  const rejectCompanies = async ({
+    id,
+    payload,
+  }: {
+    id: string | number;
+    payload: object;
+  }) => {
+    try {
+      await rejectCompaniesMutation({ id, payload }).unwrap();
     } catch (err) {
       failureWithTimeout(err);
     }
@@ -96,8 +112,10 @@ export const useCompanies = () => {
     createCompaniesResult,
     updateCompanies,
     updateCompaniesResult,
-    verifyCompanies,
-    verifyCompaniesResult,
+    acceptCompanies,
+    acceptCompaniesResult,
+    rejectCompanies,
+    rejectCompaniesResult,
     removeCompanies,
     removeCompaniesResult,
   };

@@ -1,7 +1,8 @@
-import { Button, useEnigmaUI } from "@/components";
+import { Button, Dropdown, useEnigmaUI } from "@/components";
 import type { CompanyData } from "../type";
-import VerifyForm from "../form/verify";
-import { FaCheck } from "react-icons/fa";
+import { MdMoreVert } from "react-icons/md";
+import RejectForm from "../form/reject";
+import AcceptForm from "../form/accept";
 
 interface TableActionsProps {
   row: CompanyData; // Replace 'any' with a more specific type if available
@@ -11,11 +12,26 @@ interface TableActionsProps {
 const TableActions = ({ row, reload }: TableActionsProps) => {
   const { openModal, closeModal } = useEnigmaUI();
 
-  const handleVerify = () => {
+  const handleAccept = () => {
     openModal({
-      id: "verify-carrier",
+      id: "accept-carrier",
       content: (
-        <VerifyForm
+        <AcceptForm
+          data={row}
+          onClose={() => {
+            closeModal();
+            reload?.();
+          }}
+        />
+      ),
+    });
+  };
+
+  const handleReject = () => {
+    openModal({
+      id: "reject-carrier",
+      content: (
+        <RejectForm
           data={row}
           onClose={() => {
             closeModal();
@@ -28,9 +44,30 @@ const TableActions = ({ row, reload }: TableActionsProps) => {
 
   return (
     <div>
-      <Button onClick={() => handleVerify()} size="xs" shape="circle" variant="success">
-        <FaCheck className="w-4 h-4"/>
-      </Button>
+      <Dropdown
+        position="end"
+        trigger={
+          <Button size="sm" shape="circle" styleType="ghost">
+            <MdMoreVert />
+          </Button>
+        }
+      >
+        <div className="w-40 !text-xs">
+          <Dropdown.Item
+            className="text-xs capitalize font-normal text-success"
+            onSelect={handleAccept}
+          >
+            Appect
+          </Dropdown.Item>
+
+          <Dropdown.Item
+            className="text-xs capitalize font-normal text-error"
+            onSelect={handleReject}
+          >
+            Reject
+          </Dropdown.Item>
+        </div>
+      </Dropdown>
     </div>
   );
 };

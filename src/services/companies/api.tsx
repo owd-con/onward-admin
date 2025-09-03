@@ -21,9 +21,16 @@ export const companiesApi = createApi({
         body: payload,
       }),
     }),
-    verifyCompanies: builder.mutation({
+    acceptCompanies: builder.mutation({
       query: ({ id, payload }) => ({
-        url: `/companies/${id}/verify`,
+        url: `/companies/${id}/accept`,
+        method: "PUT",
+        body: payload,
+      }),
+    }),
+    rejectCompanies: builder.mutation({
+      query: ({ id, payload }) => ({
+        url: `/companies/${id}/reject`,
         method: "PUT",
         body: payload,
       }),
@@ -44,6 +51,7 @@ export const {
   useLazyShowCompaniesQuery,
   useCreateCompaniesMutation,
   useUpdateCompaniesMutation,
-  useVerifyCompaniesMutation,
+  useRejectCompaniesMutation,
+  useAcceptCompaniesMutation,
   useRemoveCompaniesMutation,
 } = companiesApi;

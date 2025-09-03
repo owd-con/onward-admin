@@ -3,31 +3,31 @@ import { Button, Divider, Modal } from "@/components";
 import { useCompanies } from "@/services/companies/hooks";
 import type { CompanyData } from "../type";
 
-interface VerifyFormProps {
+interface AcceptFormProps {
   data?: CompanyData;
   onClose: () => void;
 }
 
-const VerifyForm: React.FC<VerifyFormProps> = ({ data, onClose }) => {
-  const { verifyCompanies, verifyCompaniesResult } = useCompanies();
+const AcceptForm: React.FC<AcceptFormProps> = ({ data, onClose }) => {
+  const { acceptCompanies, acceptCompaniesResult } = useCompanies();
 
   const onSubmit = async () => {
     if (!data?.id) return;
     const payload = {};
-    verifyCompanies({ id: data.id, payload });
+    acceptCompanies({ id: data.id, payload });
   };
 
   useEffect(() => {
-    if (verifyCompaniesResult?.isSuccess) {
+    if (acceptCompaniesResult?.isSuccess) {
       onClose();
     }
-  }, [verifyCompaniesResult]);
+  }, [acceptCompaniesResult]);
 
   return (
     <Modal.Wrapper open onClose={() => onClose()}>
       <Modal.Header>
         <span className="relative before:h-1 before:w-15 before:!bg-success before:absolute before:-bottom-2">
-          Verify Dokumen Carrier
+          Accept Dokumen Carrier
         </span>
       </Modal.Header>
       <Divider />
@@ -38,13 +38,13 @@ const VerifyForm: React.FC<VerifyFormProps> = ({ data, onClose }) => {
           variant="success"
           shape="wide"
           onClick={onSubmit}
-          isLoading={verifyCompaniesResult?.isLoading}
+          isLoading={acceptCompaniesResult?.isLoading}
         >
           Confirm
         </Button>
         <Button
           onClick={() => onClose()}
-          disabled={verifyCompaniesResult?.isLoading}
+          disabled={acceptCompaniesResult?.isLoading}
         >
           Cancel
         </Button>
@@ -53,4 +53,4 @@ const VerifyForm: React.FC<VerifyFormProps> = ({ data, onClose }) => {
   );
 };
 
-export default VerifyForm;
+export default AcceptForm;
