@@ -33,7 +33,7 @@ const PaymentForm = ({data, receivable, onClose }: PaymentFormProps) => {
   const [reference_number, setReferenceNumber] = useState<string>("");
   const [payment_method, setPaymentMethod] = useState<string>("");
   const [paid_at, setPaidAt] = useState<Dayjs | null>(null);
-  const [nominal, setNominal] = useState<number>(0);
+  const [nominal, setNominal] = useState<string>("");
   const [note, setNote] = useState<string>("");
   const [attachment, setAttachment] = useState<string>("");
 
@@ -44,7 +44,7 @@ const PaymentForm = ({data, receivable, onClose }: PaymentFormProps) => {
       receivable_id: receivable?.id ?? '',
       payment_method,
       paid_at: paid_at?.format('YYYY-MM-DD') ?? null,
-      nominal,
+      nominal: Number(nominal),
       note,
       reference_number,
       attachments: attachment ? [attachment]: []
@@ -69,7 +69,7 @@ const PaymentForm = ({data, receivable, onClose }: PaymentFormProps) => {
      const pa = dayjs(data?.paid_at);
 
       setPaymentMethod(data?.payment_method ?? "");
-      setNominal(data?.amount ?? 0);
+      setNominal(data?.amount?.toString() ?? "");
       setNote(data?.note ?? "");
       setReferenceNumber(data?.reference_number ?? "");
       setPaidAt(pa ?? undefined);
@@ -84,6 +84,7 @@ const PaymentForm = ({data, receivable, onClose }: PaymentFormProps) => {
     dispatch(setFallback(""));
   }, []);
 
+
   return (
     <Modal.Wrapper
       open
@@ -97,7 +98,7 @@ const PaymentForm = ({data, receivable, onClose }: PaymentFormProps) => {
         </span>
       </Modal.Header>
       <Divider />
-      <Modal.Body className="space-y-2 lg:space-y-4 overflow-auto scroll-smooth !max-h-[calc(100vh-300px)]">
+      <Modal.Body className="space-y-2 lg:space-y-4 scroll-smooth !max-h-[calc(100vh-300px)]">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-2 ">
           <SelectDropdown<{ label: string; value: string }>
             label="Payment Method"
@@ -132,7 +133,8 @@ const PaymentForm = ({data, receivable, onClose }: PaymentFormProps) => {
             type="currency"
             required
             value={nominal}
-            onChange={(v) => setNominal(Number(v?.target?.value))}
+            prefix="IDR"
+            onChange={(v) => setNominal(v?.target?.value)}
             error={FormState?.errors?.nominal  as string | undefined}
           />
 

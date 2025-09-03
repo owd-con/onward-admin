@@ -1,13 +1,19 @@
 import moment from 'moment';
 
-export const currencyFormat = (value: string | number | null | undefined, usingText = true, nullText = '-'): string => {
-  const prefix = usingText ? 'IDR' : '';
+export const currencyFormat = (
+  value: string | number | null | undefined,
+  usingText = true,
+  prefix: string = "Rp",
+  nullText = "-"
+): string => {
+  const p = usingText ? prefix : "";
 
-  const num = typeof value === 'string' ? parseInt(value.replace(/[^\d]/g, '')) : value;
+  const num =
+    typeof value === "string" ? parseInt(value.replace(/[^\d]/g, "")) : value;
 
   if (isNaN(num as number)) return nullText;
 
-  return `${new Intl.NumberFormat('id-ID').format(num as number)} ${prefix}`;
+  return `${p}${new Intl.NumberFormat("id-ID").format(num as number)}`;
 };
 
 export function dateFormat(v: string | number | Date | null | undefined, format: string = 'DD/MM/YYYY HH:mm', nullText: string = '-'): string {

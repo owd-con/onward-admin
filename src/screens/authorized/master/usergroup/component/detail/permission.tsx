@@ -52,8 +52,6 @@ const DetailPermission = ({data, onClose} :DetailPermissionProps) => {
       }
     });
 
-    console.log(u);
-
     setModules(u);
   }, [getPermissionResult?.isSuccess, data]);
 

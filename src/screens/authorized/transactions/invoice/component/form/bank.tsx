@@ -63,7 +63,7 @@ const BankForm = ({
         </span>
       </Modal.Header>
       <Divider />
-      <Modal.Body className="space-y-2 lg:space-y-4 overflow-auto scroll-smooth !max-h-[calc(100vh-300px)]">
+      <Modal.Body className="space-y-2 lg:space-y-4 scroll-smooth !max-h-[calc(100vh-300px)]">
         <SelectDropdown<any>
           label="Bank"
           placeholder="Select Bank"
