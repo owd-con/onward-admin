@@ -6,6 +6,8 @@ import { Button, useEnigmaUI } from '@/components';
 import DeleteForm from '../../actions/payable/component/form/delete';
 import PaymentForm from '../../actions/payable/component/form/payment';
 import { FaEdit, FaTrashAlt } from 'react-icons/fa';
+import { useSelector } from 'react-redux';
+import type { RootState } from '@/services/store';
 
 type Props = {
   id: string;
@@ -13,6 +15,8 @@ type Props = {
 };
 
 export const PaymentBody : FC<Props> = ({ id, loadPayable }) => {
+  const fallback = useSelector((state: RootState) => state.utils?.fallback);
+
   const { openModal, closeModal } = useEnigmaUI();
 
   const { getInvoicePayment, getInvoicePaymentResult } = useInvoicePayment();
@@ -25,6 +29,12 @@ export const PaymentBody : FC<Props> = ({ id, loadPayable }) => {
     onLoad();
   }, [id]);
 
+  useEffect(() => {
+    if (fallback !== '') {
+      onLoad();
+    }
+  }, [fallback])
+
   const handleDelete = (row:any) => {
     openModal({
       id: "delete-payment",
@@ -32,9 +42,7 @@ export const PaymentBody : FC<Props> = ({ id, loadPayable }) => {
         <DeleteForm
           data={row}
           onClose={() => {
-            loadPayable();
             closeModal();
-            onLoad();
           }}
         />
       ),
@@ -47,10 +55,6 @@ export const PaymentBody : FC<Props> = ({ id, loadPayable }) => {
       content: (
         <PaymentForm
           data={row}
-          onSuccess={() => {
-            onLoad();
-            closeModal();
-          }}
           onClose={() => {
             closeModal();
           }}
@@ -117,7 +121,9 @@ export const InvoicePaymentList = ({ payments, onUpdate, onDelete }: { payments:
               <div className="grid grid-cols-1 gap-4">
                 {payment?.attachments?.map((a: any, key: number) => (
                   <div key={key} className="flex items-center justify-between border-b border-base-200">
-                    <span className="uppercase">{getNameFile(a)}</span>
+                    <span className="uppercase truncate max-w-[120px]" title={getNameFile(a)}>
+                      {getNameFile(a) || '-'}
+                    </span>
                     <a href={a as string} target="_blank" rel="noopener noreferrer" className="btn btn-xs btn-ghost">
                       Download
                     </a>

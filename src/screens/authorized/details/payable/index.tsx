@@ -7,6 +7,8 @@ import { PayableDetailHeader, PayableDetailBody } from './detail';
 import { PaymentBody } from './payment';
 import type { PayableData } from '../../actions/payable/component/type';
 import PaymentForm from '../../actions/payable/component/form/payment';
+import { useSelector } from 'react-redux';
+import type { RootState } from '@/services/store';
 
 type DetailDrawerProps = {
   id: string;
@@ -14,6 +16,8 @@ type DetailDrawerProps = {
 };
 
 const DetailDrawer: FC<DetailDrawerProps> = ({ id, onClose }) => {
+  const fallback = useSelector((state: RootState) => state.utils?.fallback);
+
   const { openModal, closeModal } = useEnigmaUI();
 
   const { showPayable, showPayableResult } = usePayable();
@@ -27,11 +31,6 @@ const DetailDrawer: FC<DetailDrawerProps> = ({ id, onClose }) => {
       content: (
         <PaymentForm
           payable={data}
-          onSuccess={() => {
-            setView('payment');
-            closeModal();
-            onLoad();
-          }}
           onClose={() => {
             closeModal();
           }}
@@ -53,6 +52,12 @@ const DetailDrawer: FC<DetailDrawerProps> = ({ id, onClose }) => {
       setData(showPayableResult?.data?.data);
     }
   }, [showPayableResult]);
+
+  useEffect(() => {
+    if (fallback !== '') {
+      onLoad();
+    }
+  }, [fallback])
 
   if (!data) return null;
 

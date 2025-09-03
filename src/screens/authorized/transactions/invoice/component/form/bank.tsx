@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import {
   Button,
   Divider,
@@ -12,17 +12,18 @@ import { useReceivable } from "@/services/receivable/hooks";
 
 import type { RootState } from "@/services/store";
 import { type ReceivableData} from "../type";
+import { setFallback } from "@/services/utils/slice";
 
 interface BankFormProps {
   data?: ReceivableData;
   onClose: () => void;
-  onSuccess: () => void;
 }
 
 const BankForm = ({
   data,
   onClose,
 }: BankFormProps) => {
+  const dispatch = useDispatch();
   const FormState = useSelector((state: RootState) => state.form);
 
   const [selectedBank, setSelectedBank] = useState<any | null>(null);
@@ -41,8 +42,13 @@ const BankForm = ({
   useEffect(() => {
     if (paymentReceivableResult?.isSuccess) {
       onClose();
+      dispatch(setFallback("invoice"));
     }
   }, [paymentReceivableResult]);
+
+  useEffect(() => {
+    dispatch(setFallback(""));
+  }, []);
 
   return (
     <Modal.Wrapper

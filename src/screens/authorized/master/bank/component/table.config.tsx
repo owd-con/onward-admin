@@ -13,6 +13,17 @@ const createTableConfig = ({
   url: "/payment/bank",
   filter,
   columns: {
+    logo: {
+      title: '',
+      sortable: false,
+      width: 60,
+      component: (row: any) => (
+        <div className="cursor-pointer w-10 h-10 flex items-center justify-center rounded bg-base-200 text-base-content/70">
+          {row.logo ? <img src={row.logo} alt={row.name} className="w-10 h-10 object-contain rounded" /> : <span className="text-sm font-bold">{row.name?.[0] ?? '?'}</span>}
+        </div>
+      ),
+    },
+
     name: {
       title: "Name",
       sortable: true,

@@ -5,10 +5,9 @@ import { FaMoneyCheckAlt } from "react-icons/fa";
 
 interface TableActionsProps {
   row: PayableData; // Replace 'any' with a more specific type if available
-  reload?: () => void;
 }
 
-const TableActions = ({ row, reload }: TableActionsProps) => {
+const TableActions = ({ row }: TableActionsProps) => {
   const { openModal, closeModal } = useEnigmaUI();
 
   const handlePayment = () => {
@@ -17,10 +16,6 @@ const TableActions = ({ row, reload }: TableActionsProps) => {
       content: (
         <PaymentForm
           payable={row}
-          onSuccess={() => {
-            closeModal();
-            reload?.();
-          }}
           onClose={() => {
             closeModal();
           }}

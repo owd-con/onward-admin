@@ -1,19 +1,25 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 
 import { PageBody, PageHeader } from '@/components/layout';
 import useTable from '@/services/table/hooks';
 
 import createTableConfig from '../component/table/config';
 import TableFilter from '../component/table/filter';
+import { useSelector } from 'react-redux';
+import type { RootState } from '@/services/store';
 
 const OrderPage = () => {
+  const fallback = useSelector((state: RootState) => state.utils?.fallback);
+
   const tableConfig = useMemo(() => {
-    return createTableConfig({
-      onReload: () => {
-        Table.boot();
-      },
-    });
+    return createTableConfig({ });
   }, []);
+
+  useEffect(() => {
+    if (fallback !== '') {
+      Table.boot();
+    }
+  }, [fallback])
 
   const Table = useTable('orders', tableConfig);
 

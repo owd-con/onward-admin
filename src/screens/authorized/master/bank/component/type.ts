@@ -3,6 +3,7 @@ export interface BankData {
   name?: string;
   payment_type?: string;
   account_number?: string;
+  logo?: string;
 }
 
 export const paymentTypeOptions: { label: string; value: string }[] = [

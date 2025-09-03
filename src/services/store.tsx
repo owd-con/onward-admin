@@ -11,6 +11,7 @@ import { categoriesApi } from './categories/api';
 import { companiesApi } from './companies/api';
 import { dashboardApi } from './dashboard/api';
 import { ordersApi } from './orders/api';
+import { imagesApi } from './images/api';
 import { invoicePaymentApi } from './invoice_payment/api';
 import { payableApi } from './payable/api';
 import { paymentApi } from './payment/api';
@@ -24,6 +25,8 @@ import { selectApi } from './select/api';
 import { serviceApi } from './service/api';
 import { subscribeApi } from './subscribe/api';
 import { tableApi } from './table/api';
+import { trackingApi } from './tracking/api';
+import { uploaderApi } from './uploader/api';
 import { usergroupApi } from './usergroup/api';
 import { usersApi } from './users/api';
 
@@ -41,6 +44,7 @@ const apiMiddleware: Middleware[] = [
   usersApi.middleware,
   profileApi.middleware,
   tableApi.middleware,
+  imagesApi.middleware,
   invoicePaymentApi.middleware,
   receivableApi.middleware,
   refundApi.middleware,
@@ -58,6 +62,8 @@ const apiMiddleware: Middleware[] = [
   bankApi.middleware,
   permissionApi.middleware,
   selectApi.middleware,
+  trackingApi.middleware,
+  uploaderApi.middleware,
   pricingApi.middleware,
   dashboardApi.middleware,
 ];

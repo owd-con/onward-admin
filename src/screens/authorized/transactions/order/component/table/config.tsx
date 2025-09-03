@@ -7,12 +7,10 @@ import type { OrderData } from '../type';
 import TableActions from './action';
 
 const createTableConfig = ({
-  onReload,
   filter = {
     order_by: '-created_at',
   },
 }: {
-  onReload: () => void;
   filter?: Record<string, unknown>;
 }) => ({
   ...config,
@@ -57,11 +55,11 @@ const createTableConfig = ({
     vendor: {
       title: 'Carrier',
       sortable: true,
-      component: (row: { vendor: { name: string; partner_id: any } }) => {
+      component: (row: { vendor: { name: string; partner: any } }) => {
         const { show } = useDrawerDetail();
 
         return (
-          <div className="text-xs font-normal tracking-wide capitalize cursor-pointer" onClick={() => show({ id: row?.vendor?.partner_id, type: 'company' })}>
+          <div className="text-xs font-normal tracking-wide capitalize cursor-pointer" onClick={() => show({ id: row?.vendor?.partner?.id, type: 'company' })}>
             <span className="font-semibold">{row?.vendor?.name || '-'}</span>
           </div>
         );
@@ -150,7 +148,7 @@ const createTableConfig = ({
     action: {
       noRowClick: true,
       width: 50,
-      component: (row: OrderData) => <TableActions row={row} reload={onReload} />,
+      component: (row: OrderData) => <TableActions row={row} />,
     },
   },
 });

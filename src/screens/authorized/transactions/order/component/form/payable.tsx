@@ -4,14 +4,17 @@ import { usePayable } from "@/services/payable/hooks";
 import type { OrderData } from "../type";
 import { useCompanies } from "@/services/companies/hooks";
 import dayjs from "dayjs";
+import { setFallback } from "@/services/utils/slice";
+import { useDispatch } from "react-redux";
 
 interface PayableFormProps {
   data?: OrderData;
-  onSuccess: () => void;
   onClose: () => void;
 }
 
-const PayableForm: React.FC<PayableFormProps> = ({ data, onClose, onSuccess }) => {
+const PayableForm: React.FC<PayableFormProps> = ({ data, onClose }) => {
+  const dispatch = useDispatch();
+
   const [vendorCompany, setVendorCompany] = useState<any>(null);
 
   const { createPayable, createPayableResult } = usePayable();
@@ -36,13 +39,14 @@ const PayableForm: React.FC<PayableFormProps> = ({ data, onClose, onSuccess }) =
 
   useEffect(() => {
     if (createPayableResult?.isSuccess) {
-      onSuccess();
+      onClose();
+      dispatch(setFallback("order"));
     }
   }, [createPayableResult]);
 
   useEffect(() => {
     if (data) {
-      showCompanies(data?.vendor?.partner_id);
+      showCompanies(data?.vendor?.partner?.id);
     }
   }, [data])
 
@@ -52,6 +56,10 @@ const PayableForm: React.FC<PayableFormProps> = ({ data, onClose, onSuccess }) =
     }
 
   }, [showCompaniesResult])
+
+  useEffect(() => {
+    dispatch(setFallback(""));
+  }, [])
 
   return (
     <Modal.Wrapper open onClose={() => onClose()}>

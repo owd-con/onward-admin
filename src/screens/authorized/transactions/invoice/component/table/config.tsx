@@ -7,12 +7,10 @@ import type { ReceivableData } from '../type';
 import TableActions from './action';
 
 const createTableConfig = ({
-  onReload,
   filter = {
     order_by: '-created_at',
   },
 }: {
-  onReload: () => void;
   filter?: Record<string, unknown>;
 }) => ({
   ...config,
@@ -111,7 +109,7 @@ const createTableConfig = ({
     },
     action: {
       width: 50,
-      component: (row: ReceivableData) => <TableActions row={row} reload={onReload} />,
+      component: (row: ReceivableData) => <TableActions row={row} />,
     },
   },
 });

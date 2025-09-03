@@ -1,6 +1,8 @@
 import { useEffect } from "react";
 import { Button, Divider, Modal } from "@/components";
 import { useInvoicePayment } from "@/services/invoice_payment/hooks";
+import { setFallback } from "@/services/utils/slice";
+import { useDispatch } from "react-redux";
 
 interface DeleteFormProps {
   data?: any;
@@ -8,6 +10,7 @@ interface DeleteFormProps {
 }
 
 const DeleteForm: React.FC<DeleteFormProps> = ({ data, onClose }) => {
+  const dispatch = useDispatch();
   const { removeInvoicePayment, removeInvoicePaymentResult } = useInvoicePayment();
 
   const onSubmit = async () => {
@@ -19,8 +22,13 @@ const DeleteForm: React.FC<DeleteFormProps> = ({ data, onClose }) => {
   useEffect(() => {
     if (removeInvoicePaymentResult?.isSuccess) {
       onClose();
+      dispatch(setFallback("invoice"));
     }
   }, [removeInvoicePaymentResult]);
+
+  useEffect(() => {
+    dispatch(setFallback(""));
+  }, []);
 
   return (
     <Modal.Wrapper open onClose={() => onClose()}>

@@ -2,14 +2,17 @@ import { useEffect } from "react";
 import { Button, Divider, Modal } from "@/components";
 import { useOrders } from "@/services/orders/hooks";
 import type { OrderData } from "../type";
+import { useDispatch } from "react-redux";
+import { setFallback } from "@/services/utils/slice";
 
 interface RefundFormProps {
   data?: OrderData;
-  onSuccess: () => void;
   onClose: () => void;
 }
 
-const RefundForm: React.FC<RefundFormProps> = ({ data, onClose, onSuccess }) => {
+const RefundForm: React.FC<RefundFormProps> = ({ data, onClose }) => {
+  const dispatch = useDispatch();
+
   const { refundOrders, refundOrdersResult } = useOrders();
 
   const onSubmit = async () => {
@@ -20,9 +23,14 @@ const RefundForm: React.FC<RefundFormProps> = ({ data, onClose, onSuccess }) => 
 
   useEffect(() => {
     if (refundOrdersResult?.isSuccess) {
-      onSuccess();
+      onClose();
+      dispatch(setFallback("order"));
     }
   }, [refundOrdersResult]);
+
+  useEffect(() => {
+    dispatch(setFallback(""));
+  }, [])
 
   return (
     <Modal.Wrapper open onClose={() => onClose()}>

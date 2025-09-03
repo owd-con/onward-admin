@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 
 import {
   Button,
@@ -16,15 +16,18 @@ import SelectDropdown from '@/components/select-dropdown';
 import { paymentMethodOptions, type ReceivableData } from "../type";
 import type { Dayjs } from "dayjs";
 import dayjs from "dayjs";
+import { UploaderSingle } from "@/components/file.upload";
+import { setFallback } from "@/services/utils/slice";
 
 interface PaymentFormProps {
   data?: any;
   receivable?: ReceivableData;
   onClose: () => void;
-  onSuccess: () => void;
 }
 
-const PaymentForm = ({data, receivable, onClose, onSuccess }: PaymentFormProps) => {
+const PaymentForm = ({data, receivable, onClose }: PaymentFormProps) => {
+  const dispatch = useDispatch();
+
   const FormState = useSelector((state: RootState) => state.form);
 
   const [reference_number, setReferenceNumber] = useState<string>("");
@@ -32,6 +35,7 @@ const PaymentForm = ({data, receivable, onClose, onSuccess }: PaymentFormProps) 
   const [paid_at, setPaidAt] = useState<Dayjs | null>(null);
   const [nominal, setNominal] = useState<number>(0);
   const [note, setNote] = useState<string>("");
+  const [attachment, setAttachment] = useState<string>("");
 
   const { createInvoicePayment, createInvoicePaymentResult, updateInvoicePayment, updateInvoicePaymentResult } = useInvoicePayment();
 
@@ -42,7 +46,8 @@ const PaymentForm = ({data, receivable, onClose, onSuccess }: PaymentFormProps) 
       paid_at: paid_at?.format('YYYY-MM-DD') ?? null,
       nominal,
       note,
-      reference_number
+      reference_number,
+      attachments: attachment ? [attachment]: []
     };
 
     if (data) {
@@ -54,7 +59,8 @@ const PaymentForm = ({data, receivable, onClose, onSuccess }: PaymentFormProps) 
 
   useEffect(() => {
     if (createInvoicePaymentResult?.isSuccess || updateInvoicePaymentResult?.isSuccess) {
-      onSuccess();
+      onClose();
+      dispatch(setFallback("invoice"));
     }
   }, [createInvoicePaymentResult, updateInvoicePaymentResult]);
 
@@ -62,14 +68,21 @@ const PaymentForm = ({data, receivable, onClose, onSuccess }: PaymentFormProps) 
     if (data) {
      const pa = dayjs(data?.paid_at);
 
-
       setPaymentMethod(data?.payment_method ?? "");
       setNominal(data?.amount ?? 0);
       setNote(data?.note ?? "");
       setReferenceNumber(data?.reference_number ?? "");
       setPaidAt(pa ?? undefined);
+
+      if (data?.attachments?.length > 0) {
+        setAttachment(data?.attachments?.[0])
+      }
     }
   }, [data]);
+
+  useEffect(() => {
+    dispatch(setFallback(""));
+  }, []);
 
   return (
     <Modal.Wrapper
@@ -121,6 +134,15 @@ const PaymentForm = ({data, receivable, onClose, onSuccess }: PaymentFormProps) 
             value={nominal}
             onChange={(v) => setNominal(Number(v?.target?.value))}
             error={FormState?.errors?.nominal  as string | undefined}
+          />
+
+          <UploaderSingle
+            label='Attachment'
+            initialUrl={attachment}
+            hint='Accept PDF / Image file, max (5Mb)'
+            accept='application/pdf,image/*'
+            onChange={(url) => setAttachment(url??'')}
+            errorMsg={FormState?.errors?.attachment as string}
           />
 
           <Input

@@ -6,10 +6,9 @@ import { MdMoreVert } from "react-icons/md";
 
 interface TableActionsProps {
   row: ReceivableData; // Replace 'any' with a more specific type if available
-  reload?: () => void;
 }
 
-const TableActions = ({ row, reload }: TableActionsProps) => {
+const TableActions = ({ row }: TableActionsProps) => {
   const { openModal, closeModal } = useEnigmaUI();
 
   const handleGateway = () => {
@@ -18,10 +17,6 @@ const TableActions = ({ row, reload }: TableActionsProps) => {
       content: (
         <BankForm
           data={row}
-          onSuccess={() => {
-            closeModal();
-            reload?.();
-          }}
           onClose={() => {
             closeModal();
           }}
@@ -36,10 +31,6 @@ const TableActions = ({ row, reload }: TableActionsProps) => {
       content: (
         <PaymentForm
           receivable={row}
-          onSuccess={() => {
-            closeModal();
-            reload?.();
-          }}
           onClose={() => {
             closeModal();
           }}

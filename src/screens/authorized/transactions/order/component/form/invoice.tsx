@@ -4,14 +4,16 @@ import { useReceivable } from "@/services/receivable/hooks";
 import type { OrderData } from "../type";
 import dayjs from "dayjs";
 import { useCompanies } from "@/services/companies/hooks";
+import { setFallback } from "@/services/utils/slice";
+import { useDispatch } from "react-redux";
 
 interface InvoiceFormProps {
   data?: OrderData;
-  onSuccess: () => void;
   onClose: () => void;
 }
 
-const InvoiceForm: React.FC<InvoiceFormProps> = ({ data, onClose, onSuccess }) => {
+const InvoiceForm: React.FC<InvoiceFormProps> = ({ data, onClose }) => {
+  const dispatch = useDispatch();
   const [company, setCompany] = useState<any>(null);
 
   const { createReceivable, createReceivableResult } = useReceivable();
@@ -35,7 +37,8 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({ data, onClose, onSuccess }) =
 
   useEffect(() => {
     if (createReceivableResult?.isSuccess) {
-      onSuccess();
+      onClose();
+      dispatch(setFallback("order"))
     }
   }, [createReceivableResult]);
 
@@ -50,7 +53,11 @@ const InvoiceForm: React.FC<InvoiceFormProps> = ({ data, onClose, onSuccess }) =
       setCompany(showCompaniesResult?.data?.data);
     }
 
-  }, [showCompaniesResult])
+  }, [showCompaniesResult]);
+
+  useEffect(() => {
+    dispatch(setFallback(""))
+  }, [])
 
   return (
     <Modal.Wrapper open onClose={() => onClose()}>

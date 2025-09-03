@@ -8,6 +8,8 @@ import { InvoiceDetailHeader, InvoiceDetailBody } from './detail';
 import { PaymentBody } from './payment';
 import PaymentForm from '../../transactions/invoice/component/form/payment';
 import BankForm from '../../transactions/invoice/component/form/bank';
+import { useSelector } from 'react-redux';
+import type { RootState } from '@/services/store';
 
 type DetailDrawerProps = {
   id: string;
@@ -15,6 +17,8 @@ type DetailDrawerProps = {
 };
 
 const DetailDrawer: FC<DetailDrawerProps> = ({ id, onClose }) => {
+  const fallback = useSelector((state: RootState) => state.utils?.fallback);
+
   const { openModal, closeModal } = useEnigmaUI();
 
   const { showReceivable, showReceivableResult } = useReceivable();
@@ -28,11 +32,6 @@ const DetailDrawer: FC<DetailDrawerProps> = ({ id, onClose }) => {
       content: (
         <BankForm
           data={data}
-          onSuccess={() => {
-            setView('detail');
-            closeModal();
-            onLoad();
-          }}
           onClose={() => {
             closeModal();
           }}
@@ -41,18 +40,12 @@ const DetailDrawer: FC<DetailDrawerProps> = ({ id, onClose }) => {
     });
   };
 
-
   const handlePayment = () => {
     openModal({
       id: "payment-invoice",
       content: (
         <PaymentForm
           receivable={data}
-          onSuccess={() => {
-            setView('payment');
-            closeModal();
-            onLoad();
-          }}
           onClose={() => {
             closeModal();
           }}
@@ -74,6 +67,12 @@ const DetailDrawer: FC<DetailDrawerProps> = ({ id, onClose }) => {
       setData(showReceivableResult?.data?.data);
     }
   }, [showReceivableResult]);
+
+  useEffect(() => {
+    if (fallback !== '') {
+      onLoad();
+    }
+  }, [fallback])
 
   if (!data) return null;
 
@@ -99,7 +98,7 @@ const DetailDrawer: FC<DetailDrawerProps> = ({ id, onClose }) => {
           </Button>
         </div>
 
-        {view === 'detail' ? <InvoiceDetailBody data={data} /> : <PaymentBody id={id} loadReceivable={onLoad} />}
+        {view === 'detail' ? <InvoiceDetailBody data={data} /> : <PaymentBody id={id} />}
       </div>
 
       {(data?.payment_status !== 'paid' && data?.document_status != 'completed') && (

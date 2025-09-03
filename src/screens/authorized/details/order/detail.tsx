@@ -30,6 +30,8 @@ export interface OrderDetail {
   eta_date: string;
   weight: number;
   volume: number;
+  quantity_of_truck: number;
+  quantity_of_container: number;
   total_charges: number;
   associated_services: AssociatedServices;
   document_status: string;
@@ -336,8 +338,8 @@ export const OrderDetailBody = ({ data }: { data: OrderDetail }) => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
           <InfoItem label="Total Volume" value={data.volume?.toString()} />
           <InfoItem label="Total Weight" value={data.weight?.toString()} />
-          {/* {data.service?.mode === 'ROAD' && data.service.alias_name === 'FTL' && <InfoItem label="Quantity of Truck" value={data.quantity_of_truck?.toString()} />}
-          {data.service?.mode === 'SEA' && data.service.alias_name === 'FCL' && <InfoItem label="Quantity of Container" value={data.quantity_of_container?.toString()} />} */}
+          {data.service?.mode === 'ROAD' && data.service.alias_name === 'FTL' && <InfoItem label="Quantity of Truck" value={data.quantity_of_truck?.toString()} />}
+          {data.service?.mode === 'SEA' && data.service.alias_name === 'FCL' && <InfoItem label="Quantity of Container" value={data.quantity_of_container?.toString()} />}
         </div>
       </div>
 
@@ -411,7 +413,7 @@ export const StatusTimeline: React.FC<StatusTimelineProps> = ({ documentStatus }
                 isDisputedLine ? 'bg-error text-error-content' : isActive ? 'bg-primary text-primary-content' : 'bg-base-300 text-base-content/40',
               )}
             >
-              <div className="flex items-center justify-center gap-1">{labelMap[step]}</div>
+              <div className="flex items-center justify-center gap-1">{documentStatus === 'disputed' ? 'Disputed' : labelMap[step]}</div>
             </div>
 
             {/* Bottom line */}

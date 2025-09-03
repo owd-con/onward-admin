@@ -4,14 +4,18 @@ import type { OrderData } from "../type";
 import RefundForn from "../form/refund";
 import InvoiceForm from "../form/invoice";
 import PayableForm from "../form/payable";
+import { FaInfoCircle } from "react-icons/fa";
+import { useDrawerDetail } from "@/screens/authorized/details";
 
 interface TableActionsProps {
   row: OrderData; // Replace 'any' with a more specific type if available
-  reload?: () => void;
 }
 
-const TableActions = ({ row, reload }: TableActionsProps) => {
+const TableActions = ({ row }: TableActionsProps) => {
   const { openModal, closeModal } = useEnigmaUI();
+
+  const { show } = useDrawerDetail();
+
 
   const handleRefund = () => {
     openModal({
@@ -19,10 +23,6 @@ const TableActions = ({ row, reload }: TableActionsProps) => {
       content: (
         <RefundForn
           data={row}
-          onSuccess={() => {
-            closeModal();
-            reload?.();
-          }}
           onClose={() => {
             closeModal();
           }}
@@ -37,10 +37,6 @@ const TableActions = ({ row, reload }: TableActionsProps) => {
       content: (
         <InvoiceForm
           data={row}
-          onSuccess={() => {
-            closeModal();
-            reload?.();
-          }}
           onClose={() => {
             closeModal();
           }}
@@ -55,10 +51,6 @@ const TableActions = ({ row, reload }: TableActionsProps) => {
       content: (
         <PayableForm
           data={row}
-          onSuccess={() => {
-            closeModal();
-            reload?.();
-          }}
           onClose={() => {
             closeModal();
           }}
@@ -67,7 +59,21 @@ const TableActions = ({ row, reload }: TableActionsProps) => {
     });
   };
 
-  if (!(row.invoice_status === 'paid' || (row?.invoice_status === 'pending' && row?.document_status === 'delivered') || (row?.payable_status === 'pending' && row?.document_status === 'delivered'))) return null;
+  const isRefund = row?.invoice_status === 'paid';
+
+  const makePayment = row?.invoice_status === 'pending';
+
+  const payVendor = row?.payable_status === 'pending' && row?.document_status === 'delivered'
+
+  if ((row?.document_status === 'cancelled' || row?.document_status === 'disputed') && (!isRefund || !makePayment || !payVendor)) {
+    return (
+       <div>
+        <Button onClick={() => show({ id: row.id, type: 'order' })} size="xs" shape="circle" styleType="ghost">
+          <FaInfoCircle className="w-4 h-4"/>
+        </Button>
+      </div>
+    )
+  }
 
   return (
     <div>
@@ -80,7 +86,7 @@ const TableActions = ({ row, reload }: TableActionsProps) => {
         }
       >
         <div className="w-40 !text-xs">
-          {row?.invoice_status === 'paid' && (
+          {isRefund && (
             <Dropdown.Item
               className="text-xs capitalize font-normal text-default"
               onSelect={handleRefund}
@@ -89,7 +95,7 @@ const TableActions = ({ row, reload }: TableActionsProps) => {
             </Dropdown.Item>
           )}
 
-          {row?.invoice_status === 'pending' && row?.document_status === 'delivered' && (
+          {makePayment && (
             <Dropdown.Item
               className="text-xs capitalize font-normal text-info"
               onSelect={handleInvoice}
@@ -98,7 +104,7 @@ const TableActions = ({ row, reload }: TableActionsProps) => {
             </Dropdown.Item>
           )}
 
-          {row?.payable_status === 'pending' && row?.document_status === 'delivered' && (
+          {payVendor && (
             <Dropdown.Item
               className="text-xs capitalize font-normal text-warning"
               onSelect={handlePayable}

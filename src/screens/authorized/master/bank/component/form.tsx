@@ -12,6 +12,7 @@ import SelectDropdown from '@/components/select-dropdown';
 import { useBank } from "@/services/bank/hooks";
 import type { RootState } from "@/services/store";
 import { paymentTypeOptions, type BankData } from "./type";
+import { UploaderSingle } from "@/components/file.upload";
 
 interface FormSectionProps {
   data?: BankData;
@@ -21,6 +22,7 @@ interface FormSectionProps {
 const FormSection = ({ data, onClose }: FormSectionProps) => {
   const FormState = useSelector((state: RootState) => state.form);
 
+  const [logo, setLogo] = useState<string>("");
   const [name, setName] = useState<string>("");
   const [payment_type, setPaymentType] = useState<string>("");
   const [account_number, setAccountNumber] = useState<string>("");
@@ -29,6 +31,7 @@ const FormSection = ({ data, onClose }: FormSectionProps) => {
 
   const onSubmit = async () => {
     const payload = {
+      logo,
       name,
       payment_type,
       account_number,
@@ -52,6 +55,7 @@ const FormSection = ({ data, onClose }: FormSectionProps) => {
       setName(data?.name ?? "");
       setPaymentType(data?.payment_type ?? "");
       setAccountNumber(data?.account_number ?? "");
+      setLogo(data?.logo ?? "");
     }
   }, [data]);
 
@@ -70,6 +74,15 @@ const FormSection = ({ data, onClose }: FormSectionProps) => {
       <Divider />
       <Modal.Body className="space-y-2 lg:space-y-4 overflow-auto scroll-smooth !max-h-[calc(100vh-300px)]">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-2 ">
+          <UploaderSingle
+            label='Logo'
+            initialUrl={logo}
+            hint='Image file, max (5Mb)'
+            accept='image/*'
+            onChange={(url) => setLogo(url??'')}
+            errorMsg={FormState?.errors?.attachment as string}
+          />
+
           <Input
             label="Name"
             required
