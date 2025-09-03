@@ -2,7 +2,6 @@ import config from '@/services/table/const';
 import { dateFormat } from '@/utils/common';
 import type { CompanyData } from '../type';
 import TableActions from './action';
-import { statusBadge } from '@/components/utils';
 
 const createTableConfig = ({
   onReload,

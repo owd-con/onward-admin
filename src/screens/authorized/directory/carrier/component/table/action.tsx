@@ -3,7 +3,6 @@ import { MdMoreVert } from "react-icons/md";
 import FormSection from "../form";
 import type { CarrierData } from "../type";
 import DeleteForm from "../form/delete";
-import VerifyForm from "../form/verify";
 
 interface TableActionsProps {
   row: CarrierData; // Replace 'any' with a more specific type if available
@@ -18,21 +17,6 @@ const TableActions = ({ row, reload }: TableActionsProps) => {
       id: "edit-carrier",
       content: (
         <FormSection
-          data={row}
-          onClose={() => {
-            closeModal();
-            reload?.();
-          }}
-        />
-      ),
-    });
-  };
-
-  const handleVerify = () => {
-    openModal({
-      id: "verify-carrier",
-      content: (
-        <VerifyForm
           data={row}
           onClose={() => {
             closeModal();
@@ -78,14 +62,6 @@ const TableActions = ({ row, reload }: TableActionsProps) => {
           >
             Update
           </Dropdown.Item>
-          {!row?.is_verified && (
-            <Dropdown.Item
-              className="text-xs capitalize font-normal text-success"
-              onSelect={handleVerify}
-            >
-              Verifikasi
-            </Dropdown.Item>
-          )}
           <Dropdown.Item
             className="text-xs capitalize font-normal text-error"
             onSelect={handleDelete}
