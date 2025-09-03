@@ -42,7 +42,7 @@ const DashboardPage = () => {
 
         <div className="h-screen flex flex-col gap-4 pb-10">
           <div className="grid grid-cols-2 gap-4">
-            <CounterInvoice />
+            <CounterInvoice omset={data?.summary?.total_omset} />
             <CounterUser />
           </div>
           <div className="flex-grow">

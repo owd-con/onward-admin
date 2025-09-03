@@ -81,7 +81,7 @@ const DetailDrawer: FC<DetailDrawerProps> = ({ id, onClose }) => {
           </Button>
         </div>
 
-        {view === 'detail' ? <PayableDetailBody data={data} /> : <PaymentBody id={id} loadPayable={onLoad} />}
+        {view === 'detail' ? <PayableDetailBody data={data} /> : <PaymentBody id={id} />}
       </div>
       {data?.payment_status !== 'paid' && (
         <div className="p-4 flex gap-3 border-t border-base-200">

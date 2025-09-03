@@ -11,10 +11,9 @@ import type { RootState } from '@/services/store';
 
 type Props = {
   id: string;
-  loadPayable: () => void;
 };
 
-export const PaymentBody : FC<Props> = ({ id, loadPayable }) => {
+export const PaymentBody : FC<Props> = ({ id }) => {
   const fallback = useSelector((state: RootState) => state.utils?.fallback);
 
   const { openModal, closeModal } = useEnigmaUI();

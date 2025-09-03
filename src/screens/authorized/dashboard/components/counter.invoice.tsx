@@ -6,7 +6,7 @@ function inMillion(value: number) {
   return `IDR ${(value / 1000000).toFixed(2)}`;
 }
 
-const CounterInvoice = () => {
+const CounterInvoice = ({omset}: {omset: number}) => {
   const { getInvoice, getInvoiceResult } = useDashboard();
 
   useEffect(() => {
@@ -17,7 +17,7 @@ const CounterInvoice = () => {
 
   return (
     <div className="grid grid-cols-2 gap-4">
-      <StatCard title="Omset" values="200 IDR" desc="in millions" />
+      <StatCard title="Omset" values={inMillion(omset)} desc="in millions" />
       <StatCard title="Receivable" values={inMillion(result?.receivable)} desc="in millions" />
       <StatCard title="Payable" values={inMillion(result?.payable)} desc="in millions" />
       <StatCard title="Overdue" values={inMillion(result?.overdue_receivable)} desc="in millions" />

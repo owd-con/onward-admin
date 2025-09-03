@@ -2,7 +2,7 @@ import { type FC, useEffect, useRef, useState } from 'react';
 
 import { dateFormat } from '@/utils/common';
 import { useTracking } from '@/services/tracking/hooks';
-import { Avatar, Divider, Steps } from '@/components';
+import { Avatar, Divider } from '@/components';
 import { useImages } from '@/services/images/hooks';
 
 type Props = {

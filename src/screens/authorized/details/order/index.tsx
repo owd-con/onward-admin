@@ -9,7 +9,6 @@ import InvoiceForm from '../../transactions/order/component/form/invoice';
 import RefundForm from '../../transactions/order/component/form/refund';
 import PayableForm from '../../transactions/order/component/form/payable';
 import OrderHistory from './history';
-import { setFallback } from '@/services/utils/slice';
 import type { RootState } from '@/services/store';
 import { useSelector } from 'react-redux';
 
