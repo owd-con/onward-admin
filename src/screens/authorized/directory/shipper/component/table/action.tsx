@@ -4,7 +4,6 @@ import { Button, Dropdown, useEnigmaUI } from "@/components";
 import FormSection from "../form";
 import type { ShipperData } from "../type";
 import DeleteForm from "../form/delete";
-import VerifyForm from "../form/verify";
 
 interface TableActionsProps {
   row: ShipperData; // Replace 'any' with a more specific type if available
@@ -19,21 +18,6 @@ const TableActions = ({ row, reload }: TableActionsProps) => {
       id: "edit-shipper",
       content: (
         <FormSection
-          data={row}
-          onClose={() => {
-            closeModal();
-            reload?.();
-          }}
-        />
-      ),
-    });
-  };
-
-  const handleVerify = () => {
-    openModal({
-      id: "verify-shipper",
-      content: (
-        <VerifyForm
           data={row}
           onClose={() => {
             closeModal();
@@ -79,14 +63,6 @@ const TableActions = ({ row, reload }: TableActionsProps) => {
           >
             Update
           </Dropdown.Item>
-          {!row?.is_verified && (
-            <Dropdown.Item
-              className="text-xs capitalize font-normal text-success"
-              onSelect={handleVerify}
-            >
-              Verifikasi
-            </Dropdown.Item>
-          )}
 
           <Dropdown.Item
             className="text-xs capitalize font-normal text-error"
