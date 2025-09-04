@@ -6,7 +6,7 @@ function inMillion(value: number) {
   return `IDR ${(value / 1000000).toFixed(2)}`;
 }
 
-const CounterInvoice = ({omset}: {omset: number}) => {
+const CounterInvoice = ({ omset }: { omset: number }) => {
   const { getInvoice, getInvoiceResult } = useDashboard();
 
   useEffect(() => {

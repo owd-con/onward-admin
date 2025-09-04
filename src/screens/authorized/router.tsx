@@ -208,7 +208,6 @@ const AuthorizedRouter = () => {
     {
       label: 'Signout',
       onClick: () => dispatch(signout()),
-      active: !!useMatch('/transactions/payments'),
       icon: <Power size={20} />,
     },
   ];

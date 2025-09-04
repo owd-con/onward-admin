@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 // dashboard/components/map-panel.tsx
 import { Card } from '@/components/ui/card';
 
@@ -14,7 +15,7 @@ interface SectionProps {
 
 export default function RequestSection({ data, summary }: SectionProps) {
   return (
-    <Card className="h-full w-full !shadow-none border border-base-300">
+    <Card className="h-full w-full !shadow-none border border-base-300 min-h-0 flex flex-1">
       <div className="grid grid-cols-2 text-center border-b border-base-200">
         <div className="stat">
           <div className="stat-title text-sm font-semibold">Active Requests</div>
@@ -25,10 +26,11 @@ export default function RequestSection({ data, summary }: SectionProps) {
           <div className="stat-value text-4xl">{summary?.total_request || 0}</div>
         </div>
       </div>
-      <div className="flex flex-col items-center gap-4 py-4">
+      <div className="flex flex-col items-center gap-4  min-h-0 h-full overflow-x-auto p-4 scrollbar-hide">
         {data && data.length > 0 ? (
-          data.slice(0, 4).map((request: RequestDetail) => <RequestListCard key={request.id} data={request} />)
+          data.map((request: RequestDetail) => <RequestListCard key={request.id} data={request} />)
         ) : (
+          // data.slice(0, 4).map((request: RequestDetail) => <RequestListCard key={request.id} data={request} />)
           <div className="text-sm text-base-content/50 p-4">No requests found.</div>
         )}
       </div>
@@ -44,7 +46,7 @@ export function RequestListCard({ data }: Props) {
   const { show } = useDrawerDetail();
 
   return (
-    <Card className="p-4 hover:bg-base-200 cursor-pointer transition-colors !shadow-none border border-base-300">
+    <Card className="p-4 hover:bg-base-200 cursor-pointer transition-colors !shadow-none border border-base-300 w-full">
       <div className="block" onClick={() => show({ id: data?.id, type: 'request' })}>
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-4">

@@ -1,32 +1,29 @@
-import { useMemo } from "react";
-import { CirclePlus }  from "lucide-react";
-import useTable from "@/services/table/hooks";
-import { Button, useEnigmaUI } from "@/components";
-import {PageHeader, PageBody} from "@/components/layout";
+import { useMemo } from 'react';
+import { CirclePlus } from 'lucide-react';
+import useTable from '@/services/table/hooks';
+import { Button, useEnigmaUI } from '@/components';
+import { PageHeader, PageBody } from '@/components/layout';
 
-import createTableConfig from "../component/table.config";
-import FormSection from "../component/form";
-import TableFilter from "../component/table.filter";
+import createTableConfig from '../component/table.config';
+import FormSection from '../component/form';
+import TableFilter from '../component/table.filter';
 
 const UsersPage = () => {
   const { openModal, closeModal } = useEnigmaUI();
 
   const tableConfig = useMemo(() => {
     return createTableConfig({
-      onClick: (v) => {
-        console.log(v);
-      },
       onReload: () => {
         Table.boot();
       },
     });
   }, []);
 
-  const Table = useTable("users", tableConfig);
+  const Table = useTable('users', tableConfig);
 
   const handleOpen = () => {
     openModal({
-      id: "create-users",
+      id: 'create-users',
       content: (
         <FormSection
           onClose={() => {
@@ -42,13 +39,7 @@ const UsersPage = () => {
     <div className="max-h-screen">
       <PageHeader title="Users">
         <Table.Tools downloadable>
-          <Button
-            size="sm"
-            variant="info"
-            styleType="soft"
-            className="hover:!text-white"
-            onClick={handleOpen}
-          >
+          <Button size="sm" variant="info" styleType="soft" className="hover:!text-white" onClick={handleOpen}>
             <CirclePlus size={18} />
             Create
           </Button>

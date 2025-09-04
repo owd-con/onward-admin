@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { createAction } from '@reduxjs/toolkit';
 import { createApi } from '@reduxjs/toolkit/query/react';
 import { baseQuery } from '../baseQuery';
@@ -49,7 +50,6 @@ export const tableApi = createApi({
     }),
     downloadTableData: builder.query<any, { url: string; table: TableState }>({
       query: ({ url, table }) => {
-        console.log(table);
         return {
           url,
           method: 'GET',

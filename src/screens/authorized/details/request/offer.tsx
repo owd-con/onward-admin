@@ -65,7 +65,7 @@ export const RequestOffersList = ({ offers }: { offers: OfferItem[] }) => {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 w-full">
       {offers.map((offer) => (
         <div key={offer.id} className="border border-base-300 rounded-xl p-4 shadow-sm bg-white flex flex-col gap-2">
           {/* Header */}

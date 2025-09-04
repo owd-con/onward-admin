@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import config from '@/services/table/const';
 import { dateFormat } from '@/utils/common';
 import { CheckCircle, XCircle } from 'lucide-react';
@@ -22,9 +23,13 @@ const getStatusBadge = (status: string) => {
 const createTableConfig = ({
   onReload,
   filter = {
-    order_by: '-created_at'
-  }
-}: { onReload: () => void; onClick: (v: unknown) => void; filter?: Record<string, unknown> }) => ({
+    order_by: '-created_at',
+  },
+}: {
+  onReload: () => void;
+  onClick?: (v: unknown) => void;
+  filter?: Record<string, unknown>;
+}) => ({
   ...config,
   url: '/user',
   filter,
