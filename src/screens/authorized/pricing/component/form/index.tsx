@@ -33,6 +33,10 @@ interface AreaItem {
 const FormSection = ({ data, onClose }: FormSectionProps) => {
   const FormState = useSelector((state: RootState) => state.form);
 
+  // untuk validasi showin selectdropdown atau tidak
+  const [variantData, setVD] = useState<any[]>([]);
+
+
   const [pricing_schema, setPricingSchema] = useState<string>("");
   const [unit, setUnit] = useState<string>("");
   const [price, setPrice] = useState<number>(0);
@@ -41,17 +45,19 @@ const FormSection = ({ data, onClose }: FormSectionProps) => {
   const [note, setNote] = useState<string>("");
   const [selectedCompany, setSelectedCompany] = useState<any | null>(null);
   const [selectedService, setSelectedService] = useState<any | null>(null);
+  const [selectedParent, setSelectedParent] = useState<any | null>(null);
 
   const [routes, setRoutes] = useState<AreaItem[]>([]);
 
   const { showPricing, showPricingResult, createPricing, createPricingResult, updatePricing, updatePricingResult } = usePricing();
   const { getCompanies, getCompaniesResult} = useCompanies();
-  const { getService, getServiceResult} = useService();
+  const { getService: getServiceType, getServiceResult: getServiceTypeResult} = useService();
+  const { getService: getServiceVariant, getServiceResult: getServiceVariantResult} = useService();
 
   const onSubmit = async () => {
     const payload = {
       company_id: '',
-      service_id: selectedService?.id ?? '',
+      service_id: variantData?.length > 0 ? selectedParent?.id : selectedService?.id,
       pricing_schema,
       unit,
       price,
@@ -114,7 +120,13 @@ const FormSection = ({ data, onClose }: FormSectionProps) => {
       setMinWeight(sp?.min_weight ?? 0);
       setSla(sp?.sla ?? "");
       setNote(sp?.note ?? "");
-      setSelectedService(sp?.service);
+
+      if (sp?.service?.type === 'variant') {
+        setSelectedService(sp?.service.parent);
+        setSelectedParent(sp?.service);
+      } else {
+        setSelectedService(sp?.service);
+      }
 
       const mappedRoutes: AreaItem[] = sp.routes.map((r: any) => ({
         area_id: r?.area?.id,
@@ -136,6 +148,27 @@ const FormSection = ({ data, onClose }: FormSectionProps) => {
     }
   }, [data]);
 
+  const fetchServiceType = (page: number, search?: string) => {
+    getServiceType({ page, search, level: 'type' })
+  }
+
+  const fetchServiceVariant = (page: number, search?: string) => {
+    getServiceVariant({ page, search, level: 'variant', parent_id: selectedService?.id })
+  }
+
+  useEffect(() => {
+    fetchServiceVariant(1)
+  }, [selectedService])
+
+  useEffect(() => {
+    if (getServiceVariantResult?.isSuccess) {
+      setVD(getServiceVariantResult?.data?.data);
+
+      if (!data) {
+        setSelectedParent(null);
+      }
+    }
+  }, [getServiceVariantResult, data])
 
   return (
     <Modal.Wrapper
@@ -168,17 +201,44 @@ const FormSection = ({ data, onClose }: FormSectionProps) => {
           )}
 
           <SelectDropdown<any>
-            label="Service"
+            label="Tipe Service"
             placeholder="Select Service"
             value={selectedService}
             onChange={setSelectedService}
             onClear={() => setSelectedService(null)}
             getLabel={(item) => item.name ?? ''}
-            fetchData={(page: number, search?: string) => getService({ page, search })}
-            hook={getServiceResult}
+            renderItem={(item) => (
+              <div className="flex place-items-center place-content-between">
+                {item.name}
+                <span className="text-base-content/50 capitalize">{item?.mode?.replace('_', ' ')}</span>
+              </div>
+            )}
+            fetchData={fetchServiceType}
+            hook={getServiceTypeResult}
             error={FormState?.errors?.service_id as string | undefined}
             required
           />
+
+          {variantData?.length > 0 && (
+            <SelectDropdown<any>
+              label={selectedService?.name === 'Full Truck Load' ? 'Truck Type': 'Conatiner Type'}
+              placeholder={`Select ${selectedService?.name === 'Full Truck Load' ? 'Truck Type': 'Conatiner Type'}`}
+              value={selectedParent}
+              onChange={setSelectedParent}
+              onClear={() => setSelectedParent(null)}
+              getLabel={(item) => item.name ?? ''}
+              renderItem={(item) => (
+                <div className="flex place-items-center place-content-between">
+                  {item.name}
+                  <span className="text-base-content/50 capitalize">{item?.parent?.name}</span>
+                </div>
+              )}
+              fetchData={fetchServiceVariant}
+              hook={getServiceVariantResult}
+              error={FormState?.errors?.service_id as string | undefined}
+              required
+            />
+          )}
 
           <SelectDropdown<{ label: string; value: string }>
             label="Pricing Schema"

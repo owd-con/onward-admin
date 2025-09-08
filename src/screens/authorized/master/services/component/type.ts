@@ -14,6 +14,7 @@ export const levelOptions: { label: string; value: string }[] = [
 ];
 
 export const modaOptions: { label: string; value: string }[] = [
+  { label: 'Automatic', value: 'Automatic' },
   { label: 'Air', value: 'AIR' },
   { label: 'Sea', value: 'SEA' },
   { label: 'Road', value: 'ROAD' },
