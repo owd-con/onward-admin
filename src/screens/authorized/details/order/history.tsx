@@ -75,7 +75,7 @@ export const OrderHistoryList = ({ trackings, images }: { trackings: OrderTracki
       {trackings.map((i, key) => (
         <div key={key} className="flex items-start gap-3 relative">
           {(key !== trackings?.length - 1) && (
-            <div className="absolute left-1.5 top-5 w-px h-full bg-gray-300" />
+            <div className="absolute left-1.5 top-5 w-px h-full bg-green-300" />
           )}
 
           {/* Circle */}
@@ -83,21 +83,21 @@ export const OrderHistoryList = ({ trackings, images }: { trackings: OrderTracki
             className={`w-4 h-4 rounded-full border-2 flex-shrink-0 ${
               key == 0
                 ? "border-blue-500 bg-blue-500"
-                : "border-gray-400 bg-gray-200"
+                : "border-green-400 bg-green-400"
             }`}
           />
 
           {/* Content */}
-          <div className="flex-1">
-            <div className={`flex justify-between items-center ${key === 0 ? 'text-blue-500': ''}`}>
-              <span className="text-sm font-semibold ">
-                {dateFormat(i?.recorded_at, 'DD/MM/YYYY')}
+          <div className="grid grid-cols-[1fr_auto] w-full">
+            <div>
+              <span className={`text-sm font-semibold capitalize ${key === 0 ? 'text-blue-500': ''}`}>
+                {i?.action}
               </span>
-              <span className="text-sm font-semibold">
-                {dateFormat(i?.recorded_at, 'HH:mm')}
-              </span>
+              <p className="text-xs text-base-content/60">{i?.message}</p>
             </div>
-            <p className="text-xs">{i?.message}</p>
+            <div className='text-base-content/60'>
+              {dateFormat(i?.recorded_at)}
+            </div>
           </div>
         </div>
       ))}
