@@ -7,16 +7,11 @@ import { statusBadge } from '@/components/utils';
 
 const createTableConfig = ({
   onReload,
-  filter = {
-    order_by: '-created_at',
-  },
 }: {
   onReload: () => void;
-  filter?: Record<string, unknown>;
 }) => ({
   ...config,
   url: '/payment/refund',
-  filter,
   columns: {
     code: {
       alias: 'created_at',

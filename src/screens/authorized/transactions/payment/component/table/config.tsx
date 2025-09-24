@@ -21,16 +21,11 @@ const getStatusBadge = (status: string) => {
 
 const createTableConfig = ({
   onReload,
-  filter = {
-    order_by: '-created_at',
-  },
 }: {
   onReload: () => void;
-  filter?: Record<string, unknown>;
 }) => ({
   ...config,
   url: '/payment',
-  filter,
   columns: {
     ref_type: {
       title: 'Ref Type',

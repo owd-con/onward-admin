@@ -10,20 +10,14 @@ import { useDrawerDetail } from '@/screens/authorized/details';
 import type { RequestData } from '../type';
 import TableActions from './action';
 
-const createTableConfig = ({
-  filter = {
-    order_by: '-created_at',
-  },
-}: {
-  filter?: Record<string, unknown>;
-}) => ({
+const createTableConfig = () => ({
   ...config,
   url: '/order/request',
-  filter,
   columns: {
     code: {
       title: '# Code',
       sortable: true,
+      alias: 'created_at',
       component: (row: { id: string; service: { name: string; mode: string; alias_name: string }; code: string }) => {
         const { show } = useDrawerDetail();
 
@@ -58,6 +52,7 @@ const createTableConfig = ({
 
     company: {
       title: 'Shipper',
+      alias: 'company.name',
       sortable: true,
       component: (row: { company: { name: string; id: string } }) => {
         const { show } = useDrawerDetail();

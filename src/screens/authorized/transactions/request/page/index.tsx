@@ -10,9 +10,7 @@ const RequestPage = () => {
   // 🧠 Memoize `show` so that `tableConfig` doesn't change every render
 
   const tableConfig = useMemo(() => {
-    return createTableConfig({
-      // onReload: () => Table.refetch(), // this will be fixed below
-    });
+    return createTableConfig();
   }, []);
 
   // ❌ This line is problematic: Table is used before declared

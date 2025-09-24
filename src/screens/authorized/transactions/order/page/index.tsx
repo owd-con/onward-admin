@@ -12,7 +12,7 @@ const OrderPage = () => {
   const fallback = useSelector((state: RootState) => state.utils?.fallback);
 
   const tableConfig = useMemo(() => {
-    return createTableConfig({ });
+    return createTableConfig();
   }, []);
 
   useEffect(() => {

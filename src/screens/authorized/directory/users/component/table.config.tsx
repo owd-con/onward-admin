@@ -22,17 +22,12 @@ const getStatusBadge = (status: string) => {
 
 const createTableConfig = ({
   onReload,
-  filter = {
-    order_by: '-created_at',
-  },
 }: {
   onReload: () => void;
   onClick?: (v: unknown) => void;
-  filter?: Record<string, unknown>;
 }) => ({
   ...config,
   url: '/user',
-  filter,
   columns: {
     last_name: {
       title: '',

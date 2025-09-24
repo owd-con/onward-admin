@@ -6,16 +6,9 @@ import { MdArrowForward } from 'react-icons/md';
 import type { OrderData } from '../type';
 import TableActions from './action';
 
-const createTableConfig = ({
-  filter = {
-    order_by: '-created_at',
-  },
-}: {
-  filter?: Record<string, unknown>;
-}) => ({
+const createTableConfig = () => ({
   ...config,
   url: '/order',
-  filter,
   columns: {
     code: {
       title: '# Code',

@@ -6,16 +6,9 @@ import { currencyFormat, dateFormat } from '@/utils/common';
 import type { ReceivableData } from '../type';
 import TableActions from './action';
 
-const createTableConfig = ({
-  filter = {
-    order_by: '-created_at',
-  },
-}: {
-  filter?: Record<string, unknown>;
-}) => ({
+const createTableConfig = () => ({
   ...config,
   url: '/invoice/receivable',
-  filter,
   columns: {
     code: {
       alias: 'created_at',
